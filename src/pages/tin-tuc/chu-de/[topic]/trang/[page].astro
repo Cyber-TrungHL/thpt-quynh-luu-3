@@ -1,0 +1,9 @@
+---
+import TopicNews from '@/components/news/TopicNews.astro';
+import { byTopic, topics, type Topic } from '@/lib/articles';
+import { laterPages } from '@/lib/news';
+export const getStaticPaths = () => (Object.keys(topics) as Topic[]).flatMap((topic) =>
+  laterPages(byTopic(topic).length).map((page) => ({ params: { topic, page: String(page) }, props: { topic, page } })));
+const { topic, page } = Astro.props;
+---
+<TopicNews topic={topic} page={page} />

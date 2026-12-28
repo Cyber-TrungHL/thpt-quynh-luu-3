@@ -1,0 +1,166 @@
+{
+  "slug": "phan-thuong-va-danh-hieu",
+  "title": "Phần thưởng và danh hiệu",
+  "html": "<h2>Tập thể nhà trường</h2><table><thead><tr><th>Năm</th><th>Danh hiệu</th><th>Đơn vị trao tặng</th></tr></thead><tbody><tr><td>2025</td><td>Bằng khen của Thủ tướng Chính phủ</td><td>Thủ tướng Chính phủ</td></tr><tr><td>2024</td><td>Trường học hạnh phúc</td><td>Tạp chí Trẻ em Việt Nam</td></tr><tr><td>2016</td><td>Trường THPT đạt chuẩn quốc gia</td><td>UBND tỉnh Nghệ An</td></tr><tr><td></td><td>Tập thể lao động tiên tiến xuất sắc</td><td></td></tr><tr><td></td><td>Trường học thân thiện - học sinh tích cực</td><td></td></tr></tbody></table><h2>Đội tuyển và học sinh</h2><table><thead><tr><th>Năm</th><th>Thành tích</th></tr></thead><tbody><tr><td>2025</td><td>8 giải tại Hội thi Giáo dục quốc phòng và an ninh học sinh THPT cấp tỉnh lần thứ 2</td></tr><tr><td>2025</td><td>Á khoa toàn quốc khối A00 kỳ thi tốt nghiệp THPT</td></tr><tr><td>2024</td><td>Đội tuyển học sinh giỏi môn Toán đứng thứ 2 toàn tỉnh</td></tr><tr><td>2020</td><td>Giải Nhì toàn tỉnh Hội thao quốc phòng an ninh</td></tr></tbody></table><h2>Cá nhân</h2><table><thead><tr><th>Năm</th><th>Danh hiệu</th><th>Người nhận</th></tr></thead><tbody><tr><td>2026</td><td>Huân chương Lao động hạng Ba</td><td>Hồ Trường Sơn</td></tr><tr><td>2026</td><td>Bằng khen của Thủ tướng Chính phủ</td><td>Hồ Mậu Tình</td></tr><tr><td>2024</td><td>Bằng khen của Thủ tướng Chính phủ</td><td>Nguyễn Thị Thu</td></tr><tr><td>2017</td><td>Bằng khen của Thủ tướng Chính phủ</td><td>Hồ Trường Sơn</td></tr></tbody></table>",
+  "images": [
+    {
+      "src": "media/pages/phan-thuong-va-danh-hieu/bang-khen-thu-tuong-2025.webp",
+      "w": 787,
+      "h": 619,
+      "alt": "Bằng khen của Thủ tướng Chính phủ tặng Trường THPT Quỳnh Lưu 3, ngày 27/6/2025",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 2"
+    },
+    {
+      "src": "media/pages/phan-thuong-va-danh-hieu/chuan-quoc-gia-2016.webp",
+      "w": 787,
+      "h": 619,
+      "alt": "Bằng công nhận Trường THPT Quỳnh Lưu 3 đạt chuẩn quốc gia của UBND tỉnh Nghệ An",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 2"
+    },
+    {
+      "src": "media/pages/phan-thuong-va-danh-hieu/truong-hoc-hanh-phuc-2024.webp",
+      "w": 857,
+      "h": 509,
+      "alt": "Đại diện các trường nhận bằng tại lễ vinh danh Trường học hạnh phúc 2024",
+      "caption": "Lễ vinh danh Cuộc thi viết và bình chọn “Trường học Hạnh phúc” năm 2024. Ảnh: hoinhabao.vn",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 47"
+    }
+  ],
+  "attachments": [],
+  "sourceUrl": "http://thptquynhluu3.edu.vn/phan-thuong-va-danh-hieu",
+  "structured": {
+    "school": [
+      {
+        "year": 2025,
+        "award": "Bằng khen của Thủ tướng Chính phủ",
+        "issuer": "Thủ tướng Chính phủ",
+        "decision": "1368/QĐ-TTg",
+        "date": "2025-06-27",
+        "image": "media/pages/phan-thuong-va-danh-hieu/bang-khen-thu-tuong-2025.webp",
+        "reason": "Đã có thành tích xuất sắc trong nghiên cứu khoa học, ứng dụng công nghệ thông tin, đa dạng hóa các hình thức giảng dạy, nâng cao chất lượng giáo dục học sinh vùng ven biển và học sinh đồng bào công giáo phía Đông Bắc huyện Quỳnh Lưu, tỉnh Nghệ An.",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 2"
+      },
+      {
+        "year": 2024,
+        "award": "Trường học hạnh phúc",
+        "issuer": "Tạp chí Trẻ em Việt Nam",
+        "detail": "Top 100, xếp thứ 30 trong gần 1.000 trường tham gia bình chọn",
+        "image": "media/pages/phan-thuong-va-danh-hieu/truong-hoc-hanh-phuc-2024.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/hoat-dong-nha-truong/truong-thpt-quynh-luu-3-tu-hao-voi-danh-hieu-truong-hoc-hanh-phuc-nam-2024-391399"
+      },
+      {
+        "year": 2016,
+        "award": "Trường THPT đạt chuẩn quốc gia",
+        "issuer": "UBND tỉnh Nghệ An",
+        "decision": null,
+        "date": "2016-10-20",
+        "image": "media/pages/phan-thuong-va-danh-hieu/chuan-quoc-gia-2016.webp",
+        "corroboration": "https://baonghean.vn/en/print/10120409.html",
+        "note": "Số quyết định viết tay trên bằng, ảnh quá mờ để chép chắc chắn (có thể là 5163/QĐ-UBND). Ngày theo Báo Nghệ An.",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 2"
+      },
+      {
+        "year": null,
+        "award": "Tập thể lao động tiên tiến xuất sắc",
+        "issuer": null,
+        "note": "“Những năm gần đây”, không ghi năm",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 12"
+      },
+      {
+        "year": null,
+        "award": "Trường học thân thiện - học sinh tích cực",
+        "issuer": null,
+        "note": "“Những năm gần đây”, không ghi năm",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 12"
+      }
+    ],
+    "teamsAndPupils": [
+      {
+        "year": 2025,
+        "award": "8 giải tại Hội thi Giáo dục quốc phòng và an ninh học sinh THPT cấp tỉnh lần thứ 2",
+        "issuer": null,
+        "detail": "1 giải Nhất, 1 giải Nhì, 1 giải Ba, 5 giải Khuyến khích",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ket-qua-hoi-thi-gdqp-an-cap-tinh-nam-hoc-2024-2025-396754"
+      },
+      {
+        "year": 2025,
+        "award": "Á khoa toàn quốc khối A00 kỳ thi tốt nghiệp THPT",
+        "issuer": null,
+        "detail": "Hồ Thị Khánh Linh, lớp 12A1, 29,75 điểm; đồng thời là thủ khoa toàn tỉnh",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/vinh-danh-va-chuc-mung-ket-qua-tuyet-voi-cua-tap-the-gv-va-hs-k49-truong-thpt-quynh-luu-3-trong--399150"
+      },
+      {
+        "year": 2024,
+        "award": "Đội tuyển học sinh giỏi môn Toán đứng thứ 2 toàn tỉnh",
+        "issuer": null,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/hoat-dong-nha-truong/vinh-danh-hoc-sinh-dat-thanh-tich-cao-trong-cuoc-thi-hoc-sinh-gioi-cap-tinh-nam-hoc-2024-2025-389978"
+      },
+      {
+        "year": 2020,
+        "award": "Giải Nhì toàn tỉnh Hội thao quốc phòng an ninh",
+        "issuer": null,
+        "note": "Học kỳ 1 năm học 2020-2021",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/hoat-dong-nha-truong/dau-an-hoc-ky-1-nam-hoc-2020-2021-truong-thpt-quynh-luu-3-386287"
+      }
+    ],
+    "individuals": [
+      {
+        "year": 2026,
+        "award": "Huân chương Lao động hạng Ba",
+        "issuer": "Chủ tịch nước",
+        "recipient": "Hồ Trường Sơn",
+        "role": "Hiệu trưởng",
+        "note": "Trao tại lễ khai giảng 5/9/2026",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/le-khai-giang-nam-hoc-moi-tai-truong-thpt-quynh-luu-3-414688",
+        "sourceNote": "Lễ khai giảng 5/9/2026"
+      },
+      {
+        "year": 2026,
+        "award": "Bằng khen của Thủ tướng Chính phủ",
+        "issuer": "Thủ tướng Chính phủ",
+        "recipient": "Hồ Mậu Tình",
+        "role": "Phó Hiệu trưởng",
+        "note": "Trao tại lễ khai giảng 5/9/2026",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/le-khai-giang-nam-hoc-moi-tai-truong-thpt-quynh-luu-3-414688",
+        "sourceNote": "Lễ khai giảng 5/9/2026"
+      },
+      {
+        "year": 2024,
+        "award": "Bằng khen của Thủ tướng Chính phủ",
+        "issuer": "Thủ tướng Chính phủ",
+        "recipient": "Nguyễn Thị Thu",
+        "role": "Tổ trưởng chuyên môn",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 110"
+      },
+      {
+        "year": 2017,
+        "award": "Bằng khen của Thủ tướng Chính phủ",
+        "issuer": "Thủ tướng Chính phủ",
+        "recipient": "Hồ Trường Sơn",
+        "role": "Hiệu trưởng (theo kỷ yếu)",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 110"
+      }
+    ],
+    "contradictions": [
+      "Tỷ lệ học sinh giỏi tỉnh 2020-2021: 72% (bài học kỳ 1) hoặc 71,4% (bài tổng kết); 20/28 = 71,4%."
+    ],
+    "gaps": [
+      "Trang gốc trống. Không nguồn nào của trường nêu huân chương tặng tập thể nhà trường.",
+      "Kỷ yếu tr. 105-112 còn danh sách bằng khen cấp bộ, tỉnh của từng giáo viên; chưa nhập."
+    ]
+  },
+  "flags": [],
+  "htmlSource": {
+    "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+    "sourceNote": "Kỷ yếu 50 năm (2025), tr. 2, 7, 12, 110"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "hinh-anh",
+  "title": "Hình ảnh",
+  "html": "<p>Góc Tấm gương Người tốt - Việc tốt! Em Hồ Văn Tính, học sinh lớp 12A4 bị mất 1 chỉ vàng, em Đào Xuân Hoàng, học sinh lớp 11A2 nhặt đc đã trả lại cho em Tính. Đoàn trường tuyên dương tấm gương người tốt việc tốt em Đào Xuân Hoàng, học sinh lớp 11A2 với hành động tuyệt vời nhặt được của rơi trả lại người đánh mất.</p>",
+  "images": [
+    {
+      "src": "media/pages/hinh-anh/386605-1.webp",
+      "w": 279,
+      "h": 312,
+      "alt": "Hình trang trí vòng hoa với dòng chữ Người tốt - Việc tốt"
+    },
+    {
+      "src": "media/pages/hinh-anh/386605-2.webp",
+      "w": 960,
+      "h": 1280,
+      "alt": "Hai học sinh mặc đồng phục, một em cầm chiếc nhẫn vàng nhặt được trên tay"
+    }
+  ],
+  "attachments": [],
+  "sourceUrl": "http://thptquynhluu3.edu.vn/hinh-anh",
+  "structured": {
+    "albums": [
+      {
+        "title": "Góc người tốt - việc tốt",
+        "date": "2024-06-13",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/hinh-anh/goc-nguoi-tot-viec-tot-386605",
+        "images": [
+          "media/pages/hinh-anh/386605-1.webp",
+          "media/pages/hinh-anh/386605-2.webp"
+        ]
+      }
+    ],
+    "homepageSlider": [
+      {
+        "src": "media/brand/slider-1.webp",
+        "w": 960,
+        "h": 722,
+        "alt": "Cán bộ, giáo viên cùng các đại biểu mang hoa trên sân khấu lễ Hội ngộ - Tri ân 20/11/2020"
+      },
+      {
+        "src": "media/brand/slider-2.webp",
+        "w": 960,
+        "h": 720,
+        "alt": "Lễ Hội ngộ - Tri ân 20/11/2020 trên sân khấu trước dãy nhà cao tầng"
+      },
+      {
+        "src": "media/brand/slider-3.webp",
+        "w": 1600,
+        "h": 914,
+        "alt": "Thầy cô và học sinh cùng hát trên sân khấu lễ Gặp mặt tri ân 20/11/2019"
+      },
+      {
+        "src": "media/brand/slider-4.webp",
+        "w": 1600,
+        "h": 1040,
+        "alt": "Nhóm học sinh đàn guitar và hát trong lễ Gặp mặt tri ân 20/11/2019"
+      }
+    ],
+    "gaps": [
+      "Mục Hình ảnh trên trang cũ chỉ có một bài, không có album thật."
+    ]
+  },
+  "flags": []
+}

@@ -1,0 +1,8 @@
+---
+import AllNews from '@/components/news/AllNews.astro';
+import { articles } from '@/lib/articles';
+import { FIRST_PAGE_SIZE, laterPages } from '@/lib/news';
+export const getStaticPaths = () => laterPages(articles.length, FIRST_PAGE_SIZE).map((page) => ({ params: { page: String(page) }, props: { page } }));
+const { page } = Astro.props;
+---
+<AllNews page={page} />

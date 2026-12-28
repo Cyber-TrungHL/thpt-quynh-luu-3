@@ -1,0 +1,28 @@
+---
+/* Contact sheet. The first photo widens so that no row is left with a hole, in two or in three columns. */
+import type { Media } from '@/lib/articles';
+import { url } from '@/lib/site';
+import Picture from '../Picture.astro';
+interface Props { images: Media[]; /** number of photos that come earlier in the lightbox, for the labels */ offset?: number; total?: number; /** a single photo fills the column, for timetables */ wide?: boolean }
+const { images, offset = 0, total = offset + images.length, wide = false } = Astro.props;
+const n = images.length;
+// Posters and scanned pages are upright: a landscape crop would cut off their text.
+const upright = n > 1 && images.every((m) => m.h > m.w);
+const cols = n === 1 ? '' : n === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
+const first = n < 3 || upright ? '' : [
+  n % 2 ? 'max-sm:col-span-2 max-sm:aspect-[3/2]' : '',
+  n % 3 === 1 ? 'sm:col-span-3 sm:aspect-[16/9]' : n % 3 === 2 ? 'sm:col-span-2 sm:aspect-auto' : '',
+].join(' ');
+---
+<ul class:list={['grid gap-1.5', cols]}>
+  {images.map((m, i) => (
+    <li class:list={['relative overflow-hidden bg-mist', n > 1 && (upright ? 'aspect-[3/4]' : 'aspect-[4/3]'), i === 0 && first]}>
+      <a href={url(m.src)} data-lightbox data-w={m.w} data-h={m.h} data-caption={m.alt || undefined} aria-label={`Phóng to ảnh ${offset + i + 1} trên ${total}${m.alt ? `: ${m.alt}` : ''}`}
+        style={n === 1 && !wide ? `max-width:min(100%,${m.w}px)` : undefined}
+        class:list={['group block focus-visible:-outline-offset-4', n > 1 ? 'absolute inset-0' : !wide && 'max-w-2xl']}>
+        <Picture media={m} alt="" sizes={wide ? '100vw' : i === 0 && n !== 2 ? '(min-width: 1024px) 50rem, 100vw' : '(min-width: 1024px) 18rem, 50vw'}
+          class:list={['w-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]', n > 1 ? `h-full object-cover ${upright ? 'object-top' : 'object-[50%_35%]'}` : 'h-auto'].flat().filter(Boolean).join(' ')} />
+      </a>
+    </li>
+  ))}
+</ul>

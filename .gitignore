@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+*.log
+shots/
+__pycache__/
+# One-off import tooling. It names pages of the old site that expose private data, so it stays local.
+scripts/import/

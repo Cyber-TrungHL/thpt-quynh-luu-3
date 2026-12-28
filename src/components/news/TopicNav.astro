@@ -1,0 +1,18 @@
+---
+import { topics } from '@/lib/articles';
+import { topicPath } from '@/lib/news';
+import { url } from '@/lib/site';
+interface Props { current?: string }
+const { current } = Astro.props;
+const links = [
+  { label: 'Tất cả tin', href: '/tin-tuc', here: !current },
+  ...Object.entries(topics).map(([slug, t]) => ({ label: t.label, href: topicPath(slug), here: slug === current })),
+];
+---
+<nav aria-label="Chủ đề tin" class="border-b border-line">
+  <ul class="flex flex-wrap gap-x-6 lg:gap-x-9">
+    {links.map((l) => (
+      <li><a href={url(l.href)} aria-current={l.here ? 'true' : undefined} class="-mb-px flex min-h-12 items-center border-b-[3px] border-transparent font-medium transition-colors hover:text-brand aria-[current]:border-brand aria-[current]:font-semibold sm:min-h-14">{l.label}</a></li>
+    ))}
+  </ul>
+</nav>

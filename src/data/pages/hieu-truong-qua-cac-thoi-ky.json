@@ -1,0 +1,225 @@
+{
+  "slug": "hieu-truong-qua-cac-thoi-ky",
+  "title": "Hiệu trưởng qua các thời kỳ",
+  "html": "<table><thead><tr><th>Hiệu trưởng</th><th>Thời gian</th></tr></thead><tbody><tr><td>Hoàng Văn Tiếp</td><td>1975 - 1993</td></tr><tr><td>Hồ Sỹ Lý</td><td>1993 - 2004</td></tr><tr><td>Hồ Sỹ Giáp</td><td>2005 - 2010</td></tr><tr><td>Nguyễn Đình Phượng</td><td>2010 - 2018</td></tr><tr><td>Nguyễn Bá Tình</td><td>6/2019 - 5/2023</td></tr><tr><td>Hồ Trường Sơn</td><td>6/2023 - nay</td></tr></tbody></table><h2>Phó hiệu trưởng</h2><table><thead><tr><th>Phó hiệu trưởng</th><th>Thời gian</th></tr></thead><tbody><tr><td>Hồ Minh Phượng</td><td>1979 - 1984</td></tr><tr><td>Hồ Hoạt</td><td>1984 - 2002</td></tr><tr><td>Hồ Sỹ Giáp</td><td>2002 - 2004</td></tr><tr><td>Nguyễn Đình Phượng</td><td>2004 - 2010</td></tr><tr><td>Trần Thị Hồng</td><td>2006 - nay</td></tr><tr><td>Lê Đức Thục</td><td>2007 - 2010</td></tr><tr><td>Nguyễn Bá Tình</td><td>2010 - 5/2019</td></tr><tr><td>Hồ Trường Sơn</td><td>2010 - 5/2019</td></tr><tr><td>Hồ Mậu Tình</td><td>8/2019 - nay</td></tr><tr><td>Vũ Văn Tân</td><td>10/2019 - nay</td></tr></tbody></table>",
+  "images": [
+    {
+      "src": "media/pages/hieu-truong-qua-cac-thoi-ky/1.webp",
+      "w": 279,
+      "h": 388,
+      "alt": "Chân dung thầy Hoàng Văn Tiếp",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 55"
+    },
+    {
+      "src": "media/pages/hieu-truong-qua-cac-thoi-ky/2.webp",
+      "w": 279,
+      "h": 388,
+      "alt": "Chân dung thầy Hồ Sỹ Lý",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 55"
+    },
+    {
+      "src": "media/pages/hieu-truong-qua-cac-thoi-ky/3.webp",
+      "w": 282,
+      "h": 388,
+      "alt": "Chân dung thầy Hồ Sỹ Giáp",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 55"
+    },
+    {
+      "src": "media/pages/hieu-truong-qua-cac-thoi-ky/4.webp",
+      "w": 277,
+      "h": 388,
+      "alt": "Chân dung thầy Nguyễn Đình Phượng",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 55"
+    },
+    {
+      "src": "media/pages/hieu-truong-qua-cac-thoi-ky/5.webp",
+      "w": 278,
+      "h": 388,
+      "alt": "Chân dung thầy Nguyễn Bá Tình",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 55"
+    },
+    {
+      "src": "media/pages/hieu-truong-qua-cac-thoi-ky/6.webp",
+      "w": 282,
+      "h": 388,
+      "alt": "Chân dung thầy Hồ Trường Sơn",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+      "sourceNote": "Kỷ yếu 50 năm (2025), tr. 55"
+    }
+  ],
+  "attachments": [],
+  "sourceUrl": "http://thptquynhluu3.edu.vn/hieu-truong-qua-cac-thoi-ky",
+  "structured": {
+    "principals": [
+      {
+        "order": 1,
+        "name": "Hoàng Văn Tiếp",
+        "from": "1975",
+        "to": "1993",
+        "current": false,
+        "termAsPrinted": "1975-1993",
+        "conflict": null,
+        "photo": "media/pages/hieu-truong-qua-cac-thoi-ky/1.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "order": 2,
+        "name": "Hồ Sỹ Lý",
+        "from": "1993",
+        "to": "2004",
+        "current": false,
+        "termAsPrinted": "1993-2005",
+        "conflict": "Danh sách tr. 152 ghi 1993-2004; chú thích ảnh tr. 55 ghi 1993-2005. Bài 45 năm: thầy Hồ Sỹ Giáp được bổ nhiệm thay năm 2005.",
+        "photo": "media/pages/hieu-truong-qua-cac-thoi-ky/2.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "order": 3,
+        "name": "Hồ Sỹ Giáp",
+        "from": "2005",
+        "to": "2010",
+        "current": false,
+        "termAsPrinted": "2005-2010",
+        "conflict": null,
+        "photo": "media/pages/hieu-truong-qua-cac-thoi-ky/3.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "order": 4,
+        "name": "Nguyễn Đình Phượng",
+        "from": "2010",
+        "to": "2018",
+        "current": false,
+        "termAsPrinted": "2010-2019",
+        "conflict": "Danh sách tr. 152 ghi 2010-2018; chú thích ảnh tr. 55 ghi 2010-2019. Bài 45 năm: bổ nhiệm tháng 4/2010.",
+        "photo": "media/pages/hieu-truong-qua-cac-thoi-ky/4.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "order": 5,
+        "name": "Nguyễn Bá Tình",
+        "from": "2019-06",
+        "to": "2023-05",
+        "current": false,
+        "termAsPrinted": "2019-2023",
+        "conflict": null,
+        "photo": "media/pages/hieu-truong-qua-cac-thoi-ky/5.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "order": 6,
+        "name": "Hồ Trường Sơn",
+        "from": "2023-06",
+        "to": null,
+        "current": true,
+        "termAsPrinted": "2023-nay",
+        "conflict": null,
+        "photo": "media/pages/hieu-truong-qua-cac-thoi-ky/6.webp",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      }
+    ],
+    "vicePrincipals": [
+      {
+        "name": "Hồ Minh Phượng",
+        "from": "1979",
+        "to": "1984",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Hồ Hoạt",
+        "from": "1984",
+        "to": "2002",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Hồ Sỹ Giáp",
+        "from": "2002",
+        "to": "2004",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Nguyễn Đình Phượng",
+        "from": "2004",
+        "to": "2010",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Trần Thị Hồng",
+        "from": "2006",
+        "to": null,
+        "current": true,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Lê Đức Thục",
+        "from": "2007",
+        "to": "2010",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Nguyễn Bá Tình",
+        "from": "2010",
+        "to": "2019-05",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Hồ Trường Sơn",
+        "from": "2010",
+        "to": "2019-05",
+        "current": false,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Hồ Mậu Tình",
+        "from": "2019-08",
+        "to": null,
+        "current": true,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      },
+      {
+        "name": "Vũ Văn Tân",
+        "from": "2019-10",
+        "to": null,
+        "current": true,
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+      }
+    ],
+    "gaps": [
+      "Không nguồn nào nêu ai phụ trách từ khi thầy Nguyễn Đình Phượng thôi chức (2018 hoặc 2019) đến 6/2019.",
+      "Năm bắt đầu của thầy Hồ Minh Phượng (1979) lấy từ chú thích ảnh tr. 56; danh sách tr. 152 để trống.",
+      "Danh sách tr. 152 cho hai phó hiệu trưởng thôi chức 5/2019, không nói thầy Hồ Trường Sơn làm gì từ 6/2019 đến 5/2023."
+    ]
+  },
+  "flags": [],
+  "htmlSource": {
+    "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+    "sourceNote": "Kỷ yếu 50 năm (2025), tr. 152"
+  }
+}

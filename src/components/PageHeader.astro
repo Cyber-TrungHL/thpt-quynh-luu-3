@@ -1,0 +1,20 @@
+---
+import { url } from '@/lib/site';
+interface Props { title: string; intro?: string; crumbs?: { label: string; href: string }[] }
+const { title, intro, crumbs = [] } = Astro.props;
+---
+<header class="wrap pt-8 md:pt-12">
+  <nav aria-label="Đường dẫn" class="text-sm text-muted">
+    <ol class="flex flex-wrap gap-x-2">
+      {[{ label: 'Trang chủ', href: '/' }, ...crumbs].map((c) => (
+        <li class="flex gap-x-2"><a href={url(c.href)} class="py-1 hover:text-brand hover:underline">{c.label}</a><span aria-hidden="true" class="py-1">/</span></li>
+      ))}
+      <li class="py-1" aria-current="page">{title}</li>
+    </ol>
+  </nav>
+  <div class="mt-6 grid gap-x-12 gap-y-5 border-b-2 border-ink pb-8 md:mt-10 md:pb-10 lg:grid-cols-[2fr_1fr] lg:items-end">
+    <h1 class="display-lg">{title}</h1>
+    {intro && <p class="max-w-xl text-lg text-muted">{intro}</p>}
+  </div>
+  <slot />
+</header>

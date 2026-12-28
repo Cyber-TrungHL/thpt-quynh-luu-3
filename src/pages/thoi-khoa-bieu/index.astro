@@ -1,0 +1,87 @@
+---
+import { Download, Eye } from '@lucide/astro';
+import Gallery from '@/components/news/Gallery.astro';
+import Lightbox from '@/components/news/Lightbox.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { articleUrl, formatDate } from '@/lib/articles';
+import { articleBody, articleMedia, fileKind, schoolYear, timetables, viewerUrl } from '@/lib/news';
+import { school, url } from '@/lib/site';
+
+// Timetables for pupils and for teachers often come out as two posts on the same day.
+const newest = timetables[0];
+const current = timetables.filter((a) => a === newest || (a.date && a.date === newest?.date)).map((article) => {
+  const { lead, gallery } = articleMedia(article);
+  return { article, body: articleBody(article.html), photos: lead ? [lead, ...gallery] : gallery };
+});
+const older = timetables.slice(current.length);
+const years = [...new Set(older.map(schoolYear))].sort((a, b) => (b ?? '').localeCompare(a ?? ''));
+// Photos only matter when there is no file to download; next to a file they are just decoration.
+const showsPhotos = current.some((c) => !c.article.attachments.length && c.photos.length + c.body.photos > 0);
+---
+<Base title="Thời khóa biểu" description="Thời khóa biểu mới nhất và các thời khóa biểu trước của Trường THPT Quỳnh Lưu 3, Nghệ An.">
+  <PageHeader title="Thời khóa biểu" />
+  {!newest && (
+    <div class="wrap pt-10">
+      <h2 class="display-md">Chưa có thời khóa biểu nào</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">Học sinh và phụ huynh có thể hỏi giáo viên chủ nhiệm hoặc gọi trường theo số <a href={school.phoneHref} class="link whitespace-nowrap">{school.phone}</a>.</p>
+    </div>
+  )}
+  <div class:list={['wrap grid gap-3 pt-8 md:pt-12', current.length > 1 && 'lg:grid-cols-2']}>
+    {current.map(({ article: a, body, photos }) => (
+      <section class="min-w-0">
+        <div class:list={['grid gap-x-16 gap-y-8 bg-sky p-6 text-indigo-deep sm:p-10 lg:p-14', current.length === 1 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end']}>
+          <div>
+            <h2 class="text-[clamp(2rem,4.4vw,4rem)] leading-[1.1] text-indigo"><a href={articleUrl(a)} class="decoration-2 underline-offset-8 hover:underline">{a.title}</a></h2>
+            {a.date && <p class="mt-4 text-lg">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
+          </div>
+          {a.attachments.length > 0 && (
+            <ul class="space-y-6">
+              {a.attachments.map((f) => (
+                <li>
+                  <p class="font-medium [overflow-wrap:anywhere]">{f.name}</p>
+                  <div class="mt-3 flex flex-wrap gap-3">
+                    <a href={url(f.url)} download class="btn btn-primary"><Download size={20} aria-hidden="true" />Tải về ({fileKind(f)})<span class="sr-only"> tệp {f.name}</span></a>
+                    {viewerUrl(f) && <a href={viewerUrl(f)} target="_blank" rel="noopener" class="btn border-[1.5px] border-indigo hover:bg-indigo hover:text-white"><Eye size={20} aria-hidden="true" />Xem trên trình duyệt<span class="sr-only"> tệp {f.name} (mở tab mới)</span></a>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {a.attachments.length === 0 && (
+          <div class="space-y-6 pt-6">
+            {body.html && <div class="prose" set:html={body.html} />}
+            {photos.map((m, i) => <Gallery images={[m]} offset={body.photos + i} total={body.photos + photos.length} wide />)}
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+  {older.length > 0 && (
+    <section class="wrap mt-16 md:mt-24">
+      <h2 class="display-md">Các thời khóa biểu trước</h2>
+      {years.map((year) => (
+        <div class="mt-8 grid gap-x-12 gap-y-2 border-t-2 border-ink pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+          <h3 class="text-xl">{year ? `Năm học ${year.replace('-', '–')}` : 'Chưa rõ năm học'}</h3>
+          <ul class="divide-y divide-line">
+            {older.filter((a) => schoolYear(a) === year).map((a) => (
+              <li class="grid items-center gap-x-6 py-2 sm:grid-cols-[1fr_auto]">
+                <div>
+                  <a href={articleUrl(a)} class="flex min-h-11 items-center font-semibold hover:text-brand hover:underline">{a.title}</a>
+                  {a.date && <p class="-mt-1.5 pb-1 text-sm text-muted">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
+                </div>
+                {a.attachments.length > 0 && (
+                  <ul class="flex flex-wrap gap-x-5 [overflow-wrap:anywhere]">
+                    {a.attachments.map((f) => <li><a href={url(f.url)} download aria-label={a.attachments.length > 1 ? `${f.name}, tải về` : `${fileKind(f)}, tải về ${a.title}`} class="flex min-h-11 items-center gap-2 hover:text-brand"><Download size={18} aria-hidden="true" class="shrink-0 text-brand" />{a.attachments.length > 1 ? f.name : fileKind(f)}</a></li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
+  {showsPhotos && <Lightbox />}
+</Base>

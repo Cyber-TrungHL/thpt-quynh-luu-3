@@ -1,0 +1,29 @@
+---
+import { nav, school, url } from '@/lib/site';
+const about = nav.find((n) => n.children)!.children!;
+const rest = nav.filter((n) => !n.children);
+---
+<footer class="on-dark mt-24 bg-indigo-deep text-white">
+  <div class="wrap pb-8 pt-14 md:pt-20">
+    <p class="display-lg max-w-[14ch] font-display font-extrabold">{school.name}</p>
+    <div class="mt-12 grid gap-10 border-t border-white/25 pt-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+      <address class="space-y-3 not-italic">
+        <p class="max-w-sm">{school.address}<span class="block text-sm text-white/75">{school.addressBefore}</span></p>
+        <p><a href={school.phoneHref} class="inline-block py-1 font-display text-3xl font-bold [font-stretch:80%] hover:text-sun">{school.phone}</a><br /><a href={`mailto:${school.email}`} class="inline-block py-1 hover:text-sun">{school.email}</a></p>
+        <ul class="flex flex-wrap gap-3 pt-2">
+          <li><a href={school.facebook} class="btn btn-light">Facebook Đoàn trường</a></li>
+          <li><a href={school.elearning} class="btn btn-light">E-learning</a></li>
+        </ul>
+      </address>
+      <nav aria-label="Nhà trường (chân trang)">
+        <h2 class="text-xl">Nhà trường</h2>
+        <ul class="mt-2">{about.map((c) => <li><a href={url(c.href)} class="block py-1.5 text-white/85 hover:text-sun">{c.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Tra cứu (chân trang)">
+        <h2 class="text-xl">Tra cứu</h2>
+        <ul class="mt-2">{rest.map((c) => <li><a href={url(c.href)} class="block py-1.5 text-white/85 hover:text-sun">{c.label}</a></li>)}</ul>
+      </nav>
+    </div>
+    <p class="mt-14 text-sm text-white/75">© {new Date().getFullYear()} {school.name}. Trực thuộc {school.authority}.</p>
+  </div>
+</footer>

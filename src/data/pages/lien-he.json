@@ -1,0 +1,82 @@
+{
+  "slug": "lien-he",
+  "title": "Liên hệ",
+  "html": "<p><strong>Trường THPT Quỳnh Lưu 3</strong></p><p>Địa chỉ: Xóm 2, Xã Quỳnh Lương, Huyện Quỳnh Lưu, Nghệ An (nay thuộc xã Quỳnh Anh, tỉnh Nghệ An)</p><p>Điện thoại: 0238.3651.612</p><p>Email: c3quynhluu3@nghean.edu.vn</p>",
+  "images": [],
+  "attachments": [],
+  "sourceUrl": "http://thptquynhluu3.edu.vn/lien-he",
+  "structured": {
+    "addressAsPublished": "Xóm 2, Xã Quỳnh Lương, Huyện Quỳnh Lưu, Nghệ An",
+    "addressSourceUrl": "http://thptquynhluu3.edu.vn/",
+    "currentCommune": {
+      "name": "Xã Quỳnh Anh, tỉnh Nghệ An",
+      "steps": [
+        {
+          "date": "2024-12-01",
+          "change": "Xã Quỳnh Minh và xã Quỳnh Lương nhập thành xã Minh Lương",
+          "sourceUrl": "https://hcc.nghean.gov.vn/tin-tong-hop/nghi-quyet-so-1243-nq-ubtvqh-sap-xep-don-vi-hanh-chinh-tinh-nghe-an-1652.html",
+          "law": "Nghị quyết 1243/NQ-UBTVQH15"
+        },
+        {
+          "date": "2025-07-01",
+          "change": "Các xã Minh Lương, Quỳnh Bảng, Quỳnh Đôi, Quỳnh Thanh, Quỳnh Yên nhập thành xã Quỳnh Anh",
+          "sourceUrl": "https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-nghi-quyet-so-1678-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-nghe-an-nam-2025-2301.html",
+          "law": "Nghị quyết 1678/NQ-UBTVQH15"
+        }
+      ],
+      "usedBySchool": "Kỷ yếu và thư cảm ơn 16/11/2025 của trường ghi Quỳnh Anh - Nghệ An"
+    },
+    "addressToConfirm": "Trang cũ vẫn ghi địa chỉ trước sáp nhập; cần trường xác nhận tên xóm hiện nay.",
+    "phone": {
+      "display": "0238.3651.612",
+      "tel": "+842383651612",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/"
+    },
+    "email": {
+      "value": "c3quynhluu3@nghean.edu.vn",
+      "note": "Trên tiêu đề thư, không có ở trang Liên hệ",
+      "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/4fe17b6a5d4144b5afd38cbab574a206-401736",
+      "sourceNote": "Thư cảm ơn 16/11/2025 (ảnh)"
+    },
+    "website": "http://thptquynhluu3.edu.vn",
+    "facebook": {
+      "url": "https://www.facebook.com/profile.php?id=100064054542557",
+      "name": "Trường THPT Quỳnh Lưu 3",
+      "note": "Link do người quản trị cung cấp; trang cũ chỉ nhắc tên Fanpage, không gắn link"
+    },
+    "youtube": null,
+    "map": null,
+    "locationAsDescribed": [
+      {
+        "text": "Phía Tây giáp sông Mơ, phía đông cách bờ biển hơn 1km",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/hoat-dong-nha-truong/lich-su-45-nam-xay-dung-va-phat-trien-truong-thpt-quynh-luu-3-1975-2020-386291",
+        "sourceNote": "Lịch sử 45 năm (1975-2020)"
+      },
+      {
+        "text": "Làng Văn Thống, cạnh tỉnh lộ 537B",
+        "sourceUrl": "http://thptquynhluu3.edu.vn/tin-tuc-nha-truong/ky-yeu-50-nam-cua-truong-thpt-quynh-luu-3-402650",
+        "sourceNote": "Kỷ yếu 50 năm (2025), tr. 10"
+      }
+    ],
+    "homepageVideo": {
+      "url": "https://www.youtube.com/watch?v=72tXmWeMt8k",
+      "title": "VỀ HỘI KHÓA BẠN ƠI - Thơ Nguyễn Văn Thực - Ngô Phương ngâm thơ",
+      "channel": "Ngô Phương Ngâm Thơ và Ca Nhạc",
+      "note": "Kênh ngâm thơ cá nhân, không phải kênh của trường",
+      "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=72tXmWeMt8k&format=json"
+    },
+    "oldContactForm": [
+      "Họ tên",
+      "Địa chỉ",
+      "Email",
+      "Điện thoại",
+      "Nội dung",
+      "Tệp tin đính kèm"
+    ],
+    "gaps": [
+      "Không có bản đồ, giờ làm việc hay số fax trên trang cũ.",
+      "Số di động của Ban Giám hiệu có trong các thư kêu gọi; không chép vào đây."
+    ]
+  },
+  "flags": []
+}

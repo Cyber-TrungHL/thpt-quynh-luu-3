@@ -1,0 +1,22 @@
+---
+import { articleUrl, formatDate, topicOf, topics, type Article } from '@/lib/articles';
+import Picture from './Picture.astro';
+interface Props { article: Article; variant?: 'standard' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean; sizes?: string }
+const { article: a, variant = 'standard', heading: H = 'h3', showTopic = true, sizes = '(min-width: 1024px) 25rem, (min-width: 640px) 50vw, 100vw' } = Astro.props;
+---
+<article class:list={['group relative', variant === 'row' ? 'grid grid-cols-[1fr_7rem] gap-4 sm:grid-cols-[1fr_9rem]' : 'flex flex-col']}>
+  {a.cover && (
+    <div class:list={['overflow-hidden bg-mist', variant === 'row' ? 'order-2 aspect-[4/3] self-start' : 'mb-4 aspect-[3/2]']}>
+      <Picture media={a.cover} alt="" sizes={variant === 'row' ? '9rem' : sizes} class="h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" />
+    </div>
+  )}
+  <div class:list={[variant === 'row' && !a.cover && 'col-span-2']}>
+    <H class:list={['transition-colors group-hover:text-brand', variant === 'row' ? 'text-lg leading-[1.25]' : 'text-[1.375rem] leading-[1.2]']}>
+      <a href={articleUrl(a)} class="stretched">{a.title}</a>
+    </H>
+    {variant === 'standard' && a.excerpt && <p class="mt-2 line-clamp-2 text-muted">{a.excerpt}</p>}
+    <p class="mt-2 text-sm text-muted">
+      {a.date && <time datetime={a.date}>{formatDate(a.date)}</time>}{a.date && showTopic && ' – '}{showTopic && topics[topicOf(a)].label}
+    </p>
+  </div>
+</article>

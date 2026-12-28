@@ -1,0 +1,178 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import SearchField from '@/components/news/SearchField.astro';
+import Base from '@/layouts/Base.astro';
+import { topics } from '@/lib/articles';
+import { topicPath } from '@/lib/news';
+import { nav, school, url } from '@/lib/site';
+---
+<Base title="Tìm kiếm" description="Tìm tin tức, thông báo và thời khóa biểu của Trường THPT Quỳnh Lưu 3.">
+  <PageHeader title="Tìm kiếm" />
+  <div class="wrap grid gap-x-16 gap-y-12 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div class="min-w-0">
+      <SearchField label="Nhập từ khóa, có dấu hoặc không dấu">
+        <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <label for="chu-de" class="font-medium">Chủ đề</label>
+          <select id="chu-de" name="chu-de" class="min-h-12 border border-ink bg-white px-3">
+            <option value="">Tất cả</option>
+            {Object.entries(topics).map(([slug, t]) => <option value={slug}>{t.label}</option>)}
+          </select>
+        </div>
+      </SearchField>
+      <noscript><p class="mt-6 bg-mist p-5">Trình duyệt đang tắt JavaScript nên chưa tìm được. Có thể xem <a href={url('/tin-tuc')} class="link">tất cả tin</a>.</p></noscript>
+      <p id="search-status" aria-live="polite" class="mt-8 min-h-7 text-lg"></p>
+      <ol id="search-results" class="mt-2 divide-y divide-line"></ol>
+      <button type="button" id="search-more" hidden class="btn btn-outline mt-8">Xem thêm kết quả</button>
+      <div id="search-empty" hidden class="mt-2 max-w-2xl text-muted">
+        <p>Thử dùng ít từ hơn, kiểm tra lại chính tả hoặc chọn chủ đề “Tất cả”. Nếu vẫn chưa thấy, gọi trường theo số <a href={school.phoneHref} class="link whitespace-nowrap">{school.phone}</a>.</p>
+      </div>
+    </div>
+    <nav aria-labelledby="muc-chinh" class="border-t-2 border-ink pt-5 lg:self-start">
+      <h2 id="muc-chinh" class="text-xl">Xem theo mục</h2>
+      <ul class="mt-2">
+        {[...Object.entries(topics).map(([slug, t]) => ({ label: t.label, href: topicPath(slug) })), ...nav.filter((n) => !n.children && !n.href.startsWith('/tin-tuc'))].map((l) => (
+          <li><a href={url(l.href)} class="flex min-h-11 items-center hover:text-brand hover:underline">{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <template id="search-result">
+    <li class="group relative py-6">
+      <h2 class="text-[1.375rem] transition-colors group-hover:text-brand"><a class="stretched"></a></h2>
+      <p data-excerpt class="mt-2 max-w-3xl text-muted"></p>
+      <p data-meta class="mt-2 text-sm text-muted"></p>
+    </li>
+  </template>
+</Base>
+<style is:global>
+  #search-results mark { background: var(--color-sky); color: var(--color-ink); }
+</style>
+<script>
+  import { foldWords } from '@/lib/text';
+  import type { SearchEntry } from '../search-index.json';
+
+  interface Indexed extends SearchEntry { title: string; excerpt: string; topic: string }
+  const STEP = 20;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = $<HTMLInputElement>('q'), select = $<HTMLSelectElement>('chu-de'), form = input.form!;
+  const status = $('search-status'), list = $('search-results'), more = $('search-more'), empty = $('search-empty');
+  const template = $<HTMLTemplateElement>('search-result');
+  const topicLabel = new Map([...select.options].map((o) => [o.value, o.text]));
+  const split = (query: string) => foldWords(query.normalize('NFC')).split(' ').filter(Boolean);
+
+  let index: Promise<Indexed[]> | undefined;
+  /** Loaded on first use. A failed download is forgotten, so the next search tries again. */
+  const load = () => (index ??= fetch(form.dataset.index!)
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<SearchEntry[]>; })
+    .then((entries) => entries.map((x) => {
+      const t = x.t.normalize('NFC'), e = x.e.normalize('NFC');
+      return { ...x, t, e, title: ' ' + foldWords(t), excerpt: ' ' + foldWords(e), topic: ' ' + foldWords(topicLabel.get(x.k) ?? '') };
+    }))
+    .catch((error) => { index = undefined; throw error; }));
+
+  function search(entries: Indexed[], query: string, words: string[], topic: string): Indexed[] {
+    if (!words.length) return [];
+    const phrase = ' ' + words.join(' ');
+    const typed = query.normalize('NFC').toLowerCase();
+    const found = (text: string) => words.every((w) => text.includes(' ' + w));
+    return entries
+      .filter((x) => !topic || x.k === topic)
+      .map((x) => ({
+        x,
+        score: x.title.includes(phrase) ? (x.t.toLowerCase().replace(/\u00a0/g, ' ').includes(typed) ? 5 : 4)
+          : found(x.title) ? 3
+          : x.excerpt.includes(phrase) ? 2
+          : found(x.title + x.excerpt + x.topic) ? 1 : 0,
+      }))
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score || (b.x.d ?? '').localeCompare(a.x.d ?? ''))
+      .map((r) => r.x);
+  }
+
+  /** Fills `el` with `text`, wrapping matches in <mark>. `folded` is `text` folded, after one extra space. */
+  function highlight(el: Element, text: string, folded: string, words: string[]) {
+    const marked = new Uint8Array(text.length);
+    for (const w of words) {
+      for (let at = folded.indexOf(' ' + w); at >= 0; at = folded.indexOf(' ' + w, at + 1)) {
+        // Short words count only when whole: "da" should not light up the start of "đấu".
+        if (w.length > 2 || (folded[at + w.length + 1] ?? ' ') === ' ') marked.fill(1, at, at + w.length);
+      }
+    }
+    // A phrase reads as one highlight, not as separate words.
+    for (let i = 1; i < text.length - 1; i++) if (/\s/.test(text[i]!) && marked[i - 1] && marked[i + 1]) marked[i] = 1;
+    for (let from = 0, i = 1; i <= text.length; i++) {
+      if (i < text.length && marked[i] === marked[from]) continue;
+      const piece = text.slice(from, i);
+      if (marked[from]) {
+        const mark = document.createElement('mark');
+        mark.textContent = piece;
+        el.append(mark);
+      } else el.append(piece);
+      from = i;
+    }
+  }
+
+  let results: Indexed[] = [];
+  let words: string[] = [];
+  function append() {
+    const start = list.childElementCount;
+    for (const x of results.slice(start, start + STEP)) {
+      const item = template.content.cloneNode(true) as DocumentFragment;
+      const link = item.querySelector('a')!;
+      link.href = x.u;
+      highlight(link, x.t, x.title, words);
+      highlight(item.querySelector('[data-excerpt]')!, x.e, x.excerpt, words);
+      item.querySelector('[data-meta]')!.textContent = [x.d?.split('-').reverse().join('/'), topicLabel.get(x.k)].filter(Boolean).join(' – ');
+      list.append(item);
+    }
+    more.hidden = list.childElementCount >= results.length;
+    return list.children[start]?.querySelector('a');
+  }
+
+  let run = 0;
+  async function update() {
+    const mine = ++run;
+    const query = input.value.trim();
+    const params = new URLSearchParams();
+    if (query) params.set('q', query);
+    if (select.value) params.set('chu-de', select.value);
+    history.replaceState(null, '', location.pathname + (query || select.value ? `?${params}` : ''));
+
+    let entries: Indexed[] = [];
+    if (query) {
+      const slow = setTimeout(() => { if (mine === run) status.textContent = 'Đang tìm…'; }, 300);
+      try {
+        entries = await load();
+      } catch {
+        if (mine !== run) return;
+        list.replaceChildren();
+        more.hidden = empty.hidden = true;
+        status.textContent = 'Không tải được dữ liệu tìm kiếm. Kiểm tra kết nối mạng rồi bấm nút tìm lần nữa.';
+        return;
+      } finally {
+        clearTimeout(slow);
+      }
+      if (mine !== run) return; // a newer search has started
+    }
+    words = split(query);
+    results = search(entries, query, words, select.value);
+    list.replaceChildren();
+    append();
+    empty.hidden = !query || results.length > 0;
+    const where = select.value ? ` trong mục ${topicLabel.get(select.value)}` : '';
+    status.textContent = !query ? '' : results.length ? `Có ${results.length} bài khớp với “${query}”${where}.` : `Không có bài nào khớp với “${query}”${where}.`;
+  }
+
+  let timer = 0;
+  input.addEventListener('focus', () => { load().catch(() => {}); }, { once: true });
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(update, 200); });
+  select.addEventListener('change', update);
+  form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(); });
+  more.addEventListener('click', () => append()?.focus());
+
+  const initial = new URLSearchParams(location.search);
+  input.value = initial.get('q') ?? input.value;
+  const wanted = initial.get('chu-de') ?? '';
+  if (topicLabel.has(wanted)) select.value = wanted;
+  if (input.value) update();
+</script>

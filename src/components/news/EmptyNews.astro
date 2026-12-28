@@ -1,0 +1,10 @@
+---
+import { school, url } from '@/lib/site';
+interface Props { topic?: string }
+const { topic } = Astro.props;
+---
+<div class="max-w-2xl py-6">
+  <h2 class="display-md">{topic ? `Chưa có bài nào trong mục ${topic}` : 'Chưa có bài nào'}</h2>
+  <p class="mt-4 text-lg text-muted">Thầy cô, phụ huynh và học sinh cần thông tin có thể gọi trường theo số <a href={school.phoneHref} class="link whitespace-nowrap">{school.phone}</a> hoặc xem <a href={school.facebook} class="link">trang Facebook của Đoàn trường</a>.</p>
+  {topic && <a href={url('/tin-tuc')} class="btn btn-dark mt-7">Xem tất cả tin</a>}
+</div>

@@ -1,0 +1,31 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import { url } from '@/lib/site';
+interface Props { base: string; page: number; pages: number }
+const { base, page, pages } = Astro.props;
+const href = (n: number) => url(n === 1 ? base : `${base}/trang/${n}`);
+const near = [1, page - 1, page, page + 1, pages].filter((n) => n >= 1 && n <= pages);
+const shown = [...new Set(near)].sort((a, b) => a - b);
+// A gap of one page is shown as that page; dots only stand for two or more.
+const items = shown.flatMap((n, i) => {
+  const gap = n - (shown[i - 1] ?? n);
+  return gap === 2 ? [n - 1, n] : gap > 2 ? [0, n] : [n];
+});
+const cell = 'flex h-12 min-w-12 items-center justify-center gap-2 px-3 font-semibold transition-colors';
+---
+{pages > 1 && (
+  <nav aria-label="Phân trang" class="mt-16 border-t-2 border-ink pt-4">
+    <ul class="flex items-center justify-between gap-2 sm:justify-start">
+      {page > 1 && <li><a href={href(page - 1)} rel="prev" class:list={[cell, 'hover:text-brand sm:-ml-3']}><ArrowLeft size={20} aria-hidden="true" />Trang trước</a></li>}
+      {items.map((n) => (
+        <li class="hidden sm:block">
+          {n === 0 ? <span class={cell} aria-hidden="true">…</span>
+            : n === page ? <a href={href(n)} aria-current="page" aria-label={`Trang ${n}`} class:list={[cell, 'bg-ink text-white']}>{n}</a>
+            : <a href={href(n)} aria-label={`Trang ${n}`} class:list={[cell, 'hover:bg-mist hover:text-brand']}>{n}</a>}
+        </li>
+      ))}
+      <li class="text-muted sm:hidden" aria-hidden="true">{page} / {pages}</li>
+      {page < pages && <li><a href={href(page + 1)} rel="next" class:list={[cell, 'hover:text-brand']}>Trang sau<ArrowRight size={20} aria-hidden="true" /></a></li>}
+    </ul>
+  </nav>
+)}

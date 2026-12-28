@@ -1,0 +1,125 @@
+---
+import { ArrowLeft, ArrowRight, Link, Share2 } from '@lucide/astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import Attachments from '@/components/news/Attachments.astro';
+import Gallery from '@/components/news/Gallery.astro';
+import Lightbox from '@/components/news/Lightbox.astro';
+import Picture from '@/components/Picture.astro';
+import Base from '@/layouts/Base.astro';
+import { articles, articlePath, articleUrl, formatDate, topicOf, topics } from '@/lib/articles';
+import { articleBody, articleMedia, related, topicPath } from '@/lib/news';
+import { school, url } from '@/lib/site';
+
+export const getStaticPaths = () => articles.map((article, i) => ({
+  params: { entry: articlePath(article).split('/').pop()! },
+  props: { article, newer: articles[i - 1], older: articles[i + 1] },
+}));
+const { article: a, newer, older } = Astro.props;
+
+const topic = topics[topicOf(a)];
+const { lead, gallery } = articleMedia(a);
+const body = articleBody(a.html);
+const more = related(a);
+const zoomable = (lead ? 1 : 0) + body.photos + gallery.length;
+const description = a.excerpt || `${topic.label}, ${school.name}, Nghệ An.`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const absolute = (path: string) => new URL(url(path), Astro.site).href;
+const organization = { '@type': 'EducationalOrganization', name: school.name, url: absolute('/') };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: a.title,
+  description,
+  articleSection: topic.label,
+  inLanguage: 'vi',
+  mainEntityOfPage: pageUrl,
+  ...(a.date && { datePublished: a.date }),
+  ...(a.cover && { image: [absolute(a.cover.src)] }),
+  author: organization,
+  publisher: { ...organization, logo: { '@type': 'ImageObject', url: absolute('/media/brand/logo.png') } },
+};
+const crumbs = [{ label: 'Trang chủ', href: '/' }, { label: 'Tin tức', href: '/tin-tuc' }, { label: topic.label, href: topicPath(topicOf(a)) }];
+const neighbours = [
+  newer && { article: newer, label: 'Bài mới hơn', rel: 'next' },
+  older && { article: older, label: 'Bài cũ hơn', rel: 'prev' },
+].filter((n) => !!n);
+---
+<Base title={a.title} description={description} image={a.cover?.src} type="article" published={a.date}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  <article>
+    <header class="wrap pt-8 md:pt-12">
+      <nav aria-label="Đường dẫn" class="text-sm text-muted">
+        <ol class="flex flex-wrap gap-x-2">
+          {crumbs.map((c, i) => (
+            <li class="flex gap-x-2"><a href={url(c.href)} class="py-1 hover:text-brand hover:underline">{c.label}</a>{i < crumbs.length - 1 && <span aria-hidden="true" class="py-1">/</span>}</li>
+          ))}
+        </ol>
+      </nav>
+      <h1 class:list={['mt-5 max-w-[30ch] md:mt-8', a.title.length > 70 ? 'text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.12]' : 'display-lg']}>{a.title}</h1>
+      {a.date && <p class="mt-5 text-muted">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
+    </header>
+    <div class="wrap mt-8 grid gap-x-16 gap-y-16 md:mt-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div class="min-w-0 space-y-10">
+        {lead && (
+          <a href={url(lead.src)} data-lightbox data-w={lead.w} data-h={lead.h} data-caption={lead.alt || undefined} aria-label={`Phóng to ảnh 1 trên ${zoomable}${lead.alt ? `: ${lead.alt}` : ''}`} style={`max-width:${lead.w}px`} class="block bg-mist">
+            <Picture media={lead} alt="" eager sizes="(min-width: 1024px) 56rem, 100vw" class="h-auto w-full" />
+          </a>
+        )}
+        {body.html && <div class="prose" set:html={body.html} />}
+        {a.flags.includes('personal-data') && (
+          <p class="max-w-2xl bg-mist p-5">Bài này có thêm thông tin cá nhân nên phần đó không đăng ở đây. Nếu cần tra cứu, xin gọi trường theo số <a href={school.phoneHref} class="link">{school.phone}</a>.</p>
+        )}
+        <Attachments files={a.attachments} />
+        {gallery.length > 0 && (
+          <section aria-labelledby={gallery.length > 1 ? 'anh' : undefined}>
+            {gallery.length > 1 && <h2 id="anh" class="mb-4 text-2xl">{gallery.length} ảnh</h2>}
+            <Gallery images={gallery} offset={zoomable - gallery.length} total={zoomable} />
+          </section>
+        )}
+        <div class="flex max-w-2xl flex-wrap items-center gap-3">
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener" class="btn btn-dark"><Share2 size={18} aria-hidden="true" />Chia sẻ lên Facebook<span class="sr-only"> (mở tab mới)</span></a>
+          <button type="button" id="copy-link" class="btn btn-outline"><Link size={18} aria-hidden="true" />Sao chép liên kết</button>
+          <p id="copy-status" aria-live="polite" class="w-full font-medium"></p>
+          {a.source === 'facebook' && <p class="w-full text-muted">Bài đăng trên Facebook. <a href={a.sourceUrl} class="link">Xem bài gốc</a></p>}
+        </div>
+      </div>
+      {more.length > 0 && (
+        <aside aria-labelledby="cung-chu-de" class="border-t-2 border-ink pt-5 lg:self-start">
+          <h2 id="cung-chu-de" class="text-2xl">Cùng chủ đề</h2>
+          <ul class="mt-2 divide-y divide-line">
+            {more.map((b) => <li class="py-5"><ArticleCard article={b} variant="row" showTopic={false} /></li>)}
+          </ul>
+          <a href={url(topicPath(topicOf(a)))} class="link inline-block py-2.5">Tất cả tin {topic.label}</a>
+        </aside>
+      )}
+    </div>
+  </article>
+  {neighbours.length > 0 && (
+    <nav aria-label="Bài trước và bài sau" class="wrap mt-16">
+      <ul class="grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line max-md:divide-y max-md:divide-line">
+        {neighbours.map((n) => (
+          <li class:list={['group relative py-6', n.rel === 'prev' ? 'md:col-start-2 md:pl-8 md:text-right' : 'md:pr-8']}>
+            <p class:list={['flex items-center gap-2 text-sm text-muted', n.rel === 'prev' && 'md:justify-end']}>
+              {n.rel === 'next' && <ArrowLeft size={18} aria-hidden="true" />}{n.label}{n.rel === 'prev' && <ArrowRight size={18} aria-hidden="true" />}
+            </p>
+            <a href={articleUrl(n.article)} rel={n.rel} class="stretched mt-1 block font-display text-xl font-bold leading-snug transition-colors [font-stretch:85%] group-hover:text-brand">{n.article.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  {zoomable > 0 && <Lightbox />}
+</Base>
+<script>
+  const status = document.getElementById('copy-status')!;
+  document.getElementById('copy-link')!.addEventListener('click', async () => {
+    const link = location.href.split('#')[0]!;
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(link);
+      status.textContent = 'Đã sao chép liên kết.';
+    } catch {
+      status.textContent = `Trình duyệt không cho sao chép tự động. Liên kết của bài: ${link}`;
+    }
+  });
+</script>

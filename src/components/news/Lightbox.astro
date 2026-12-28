@@ -1,0 +1,107 @@
+---
+/* One dialog for every `a[data-lightbox]` on the page. Without JavaScript those links open the image file. */
+import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from '@lucide/astro';
+const btn = 'grid h-12 w-12 place-items-center text-white transition-colors hover:bg-white hover:text-ink';
+---
+<dialog id="lightbox" aria-label="Xem ảnh" class="on-dark m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-indigo-deep p-0 text-white backdrop:bg-indigo-deep">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-4 px-2 sm:px-4">
+      <p data-count aria-live="polite" class="px-2 tabular-nums"></p>
+      <div class="flex">
+        <button type="button" data-zoom aria-pressed="false" aria-label="Phóng to" class:list={[btn, 'group']}><ZoomIn size={24} aria-hidden="true" class="group-aria-pressed:hidden" /><ZoomOut size={24} aria-hidden="true" class="hidden group-aria-pressed:block" /></button>
+        <button type="button" data-close aria-label="Đóng" class={btn}><X size={26} aria-hidden="true" /></button>
+      </div>
+    </div>
+    <div class="relative min-h-0 flex-1">
+      <div data-stage class="flex h-full w-full overflow-auto overscroll-contain px-0 sm:px-20">
+        <img data-image alt="" class="m-auto h-auto max-h-full w-auto max-w-full" />
+      </div>
+      <button type="button" data-prev aria-label="Ảnh trước" class:list={[btn, 'absolute left-0 top-1/2 h-16 -translate-y-1/2 bg-indigo-deep/80 sm:left-4']}><ChevronLeft size={30} aria-hidden="true" /></button>
+      <button type="button" data-next aria-label="Ảnh sau" class:list={[btn, 'absolute right-0 top-1/2 h-16 -translate-y-1/2 bg-indigo-deep/80 sm:right-4']}><ChevronRight size={30} aria-hidden="true" /></button>
+    </div>
+    <p data-caption class="min-h-12 px-4 py-3 text-center"></p>
+  </div>
+</dialog>
+<style is:global>
+  html:has(#lightbox[open]) { overflow: hidden; }
+  #lightbox [data-stage].zoomed { padding-inline: 0; }
+  #lightbox [data-stage].zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+  #lightbox[data-can-zoom] [data-stage]:not(.zoomed) img { cursor: zoom-in; }
+  #lightbox:not([data-can-zoom]) [data-zoom] { visibility: hidden; }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
+  const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-${name}]`)!;
+  const stage = part('stage'), image = part<HTMLImageElement>('image'), zoomButton = part('zoom');
+  let index = 0;
+  let opener: HTMLElement | null = null;
+
+  function zoom(on: boolean, x = 0.5, y = 0.5) {
+    // One image pixel per screen pixel, but at least twice the fitted size: enough to read a scanned timetable.
+    const width = Math.min(image.naturalWidth, Math.max(image.naturalWidth / devicePixelRatio, image.clientWidth * 2));
+    image.style.width = on ? `${width}px` : '';
+    stage.classList.toggle('zoomed', on);
+    zoomButton.setAttribute('aria-pressed', String(on));
+    zoomButton.setAttribute('aria-label', on ? 'Thu nhỏ' : 'Phóng to');
+    if (on) {
+      stage.tabIndex = 0; // so the arrow keys can move around the enlarged image
+      stage.scrollTo({ left: image.offsetWidth * x - stage.clientWidth / 2, top: image.offsetHeight * y - stage.clientHeight / 2 });
+    } else stage.removeAttribute('tabindex');
+  }
+  const measure = () => {
+    if (!stage.classList.contains('zoomed')) dialog.toggleAttribute('data-can-zoom', image.naturalWidth > image.clientWidth * 1.15);
+  };
+  function show(i: number) {
+    index = (i + links.length) % links.length;
+    const link = links[index]!;
+    zoom(false);
+    image.width = Number(link.dataset.w);
+    image.height = Number(link.dataset.h);
+    image.src = link.href;
+    image.alt = link.dataset.caption || `Ảnh ${index + 1}`;
+    part('caption').textContent = link.dataset.caption ?? '';
+    part('count').textContent = `Ảnh ${index + 1} trên ${links.length}`;
+    if (links.length > 1) new Image().src = links[(index + 1) % links.length]!.href;
+    measure();
+  }
+
+  links.forEach((link, i) => link.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    opener = link;
+    dialog.showModal();
+    show(i);
+    part('close').focus();
+  }));
+  part('prev').hidden = part('next').hidden = links.length < 2;
+  part('prev').addEventListener('click', () => show(index - 1));
+  part('next').addEventListener('click', () => show(index + 1));
+  part('close').addEventListener('click', () => dialog.close());
+  zoomButton.addEventListener('click', () => {
+    zoom(!stage.classList.contains('zoomed'));
+    if (stage.classList.contains('zoomed')) stage.focus();
+  });
+  image.addEventListener('load', measure);
+  addEventListener('resize', measure);
+  image.addEventListener('click', (e) => {
+    if (!dialog.hasAttribute('data-can-zoom')) return;
+    zoom(!stage.classList.contains('zoomed'), e.offsetX / image.offsetWidth, e.offsetY / image.offsetHeight);
+  });
+  stage.addEventListener('click', (e) => { if (e.target === stage) dialog.close(); });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  dialog.addEventListener('keydown', (e) => {
+    if (links.length < 2 || stage.classList.contains('zoomed')) return;
+    if (e.key === 'ArrowLeft') show(index - 1);
+    else if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  let startX: number | null = null;
+  stage.addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0]!.clientX : null; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const pinched = (visualViewport?.scale ?? 1) > 1.01;
+    if (startX === null || pinched || links.length < 2 || stage.classList.contains('zoomed')) return;
+    const dx = e.changedTouches[0]!.clientX - startX;
+    if (Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+</script>

@@ -1,0 +1,97 @@
+---
+import { ChevronDown, Menu, Search, X } from '@lucide/astro';
+import { nav, school, url } from '@/lib/site';
+const path = Astro.url.pathname.replace(/\/$/, '');
+const same = (href: string) => path === url(href).replace(/\/$/, '');
+// The most specific menu entry wins, so "Tuyển sinh" does not also light up "Tin tức".
+const all = nav.flatMap((n) => [n, ...(n.children ?? [])]);
+const best = all.filter((n) => same(n.href) || path.startsWith(url(n.href))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+const active = (item: (typeof nav)[number]) => [item, ...(item.children ?? [])].some((n) => n.href === best);
+const top = 'relative flex h-18 items-center gap-1 px-3.5 font-medium transition-colors hover:text-brand after:absolute after:inset-x-3.5 after:bottom-0 after:h-1';
+---
+<header class="sticky top-0 z-40 border-b border-line bg-white">
+  <div class="wrap flex h-18 items-center justify-between gap-4">
+    <a href={url('/')} class="flex items-center gap-3">
+      <img src={url('/media/brand/logo-192.webp')} alt="" width="48" height="48" class="h-12 w-12" />
+      <span class="font-display text-xl font-extrabold tracking-tight [font-stretch:85%]">THPT Quỳnh Lưu 3</span>
+    </a>
+    <div class="flex items-center">
+      <nav aria-label="Menu chính" class="hidden lg:block">
+        <ul class="flex items-center">
+          {nav.map((item) => (
+            <li class="group/nav relative" data-dropdown={item.children ? '' : undefined}>
+              {item.children ? (
+                <button type="button" aria-expanded="false" class:list={[top, active(item) && 'after:bg-brand']}>
+                  {item.label}<ChevronDown size={16} aria-hidden="true" class="transition-transform group-data-[open]/nav:rotate-180" />
+                </button>
+              ) : (
+                <a href={url(item.href)} aria-current={same(item.href) ? 'page' : undefined} class:list={[top, active(item) && 'after:bg-brand']}>{item.label}</a>
+              )}
+              {item.children && (
+                <ul class="on-dark invisible absolute left-0 top-full min-w-64 bg-indigo-deep py-3 text-white opacity-0 transition-[opacity,visibility] duration-150 group-data-[open]/nav:visible group-data-[open]/nav:opacity-100">
+                  {item.children.map((c) => (
+                    <li><a href={url(c.href)} aria-current={same(c.href) ? 'page' : undefined} class="block px-5 py-2.5 hover:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:text-sun">{c.label}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a href={url('/tim-kiem')} class="grid h-12 w-12 place-items-center transition-colors hover:text-brand" aria-label="Tìm kiếm"><Search size={22} aria-hidden="true" /></a>
+      <button type="button" id="menu-open" class="-mr-3 grid h-12 w-12 place-items-center lg:hidden" aria-label="Mở menu" aria-haspopup="dialog"><Menu size={26} aria-hidden="true" /></button>
+    </div>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-sky p-0 text-indigo-deep">
+  <div class="wrap flex h-18 items-center justify-between">
+    <p class="font-display text-xl font-extrabold tracking-tight [font-stretch:85%]">{school.short}</p>
+    <button type="button" id="menu-close" class="-mr-3 grid h-12 w-12 place-items-center" aria-label="Đóng menu"><X size={26} aria-hidden="true" /></button>
+  </div>
+  <nav aria-label="Menu trên điện thoại" class="wrap pb-12 pt-2">
+    <ul>
+      {nav.map((item) => (
+        <li class="border-t border-indigo-deep/35">
+          {item.children ? (
+            <>
+              <p class="pt-4 font-display text-3xl font-bold [font-stretch:80%]">{item.label}</p>
+              <ul class="grid grid-cols-2 gap-x-4 pb-3 pt-1">
+                {item.children.map((c) => <li><a href={url(c.href)} aria-current={same(c.href) ? 'page' : undefined} class="flex min-h-11 items-center aria-[current=page]:font-bold aria-[current=page]:underline">{c.label}</a></li>)}
+              </ul>
+            </>
+          ) : (
+            <a href={url(item.href)} aria-current={same(item.href) ? 'page' : undefined} class="block py-4 font-display text-3xl font-bold [font-stretch:80%] aria-[current=page]:underline">{item.label}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="border-t border-indigo-deep/35 pt-5"><a href={school.phoneHref} class="inline-flex min-h-11 items-center font-semibold">Gọi trường: {school.phone}</a></p>
+  </nav>
+</dialog>
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('[data-dropdown]')];
+  const set = (el: HTMLElement, open: boolean) => {
+    el.toggleAttribute('data-open', open);
+    el.querySelector('button')?.setAttribute('aria-expanded', String(open));
+  };
+  const closeAll = (except?: HTMLElement) => items.forEach((i) => i !== except && set(i, false));
+  for (const el of items) {
+    const btn = el.querySelector('button')!;
+    // A mouse opens on hover, so its click must not toggle the menu shut again.
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { closeAll(el); set(el, true); } });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(el, false); });
+    btn.addEventListener('click', (e) => {
+      if ((e as PointerEvent).pointerType === 'mouse') return;
+      closeAll(el);
+      set(el, !el.hasAttribute('data-open'));
+    });
+    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget as Node)) set(el, false); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.hasAttribute('data-open')) { set(el, false); btn.focus(); } });
+  }
+  document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest('[data-dropdown]')) closeAll(); });
+
+  const menu = document.getElementById('menu') as HTMLDialogElement;
+  document.getElementById('menu-open')!.addEventListener('click', () => menu.showModal());
+  document.getElementById('menu-close')!.addEventListener('click', () => menu.close());
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches && menu.open) menu.close(); });
+</script>

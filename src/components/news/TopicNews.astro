@@ -1,0 +1,25 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { byTopic, topics, type Topic } from '@/lib/articles';
+import { pageCount, pageItems, topicPath } from '@/lib/news';
+import CardGrid from './CardGrid.astro';
+import EmptyNews from './EmptyNews.astro';
+import Pagination from './Pagination.astro';
+import TopicNav from './TopicNav.astro';
+interface Props { topic: Topic; page: number }
+const { topic, page } = Astro.props;
+const { label, intro } = topics[topic];
+const list = byTopic(topic);
+const items = pageItems(list, page);
+const title = page === 1 ? label : `${label}, trang ${page}`;
+const crumbs = [{ label: 'Tin tức', href: '/tin-tuc' }, ...(page === 1 ? [] : [{ label, href: topicPath(topic) }])];
+---
+<Base title={title} description={`${intro} Trường THPT Quỳnh Lưu 3, Nghệ An.`} image={items.find((a) => a.cover)?.cover?.src}>
+  <PageHeader title={title} intro={page === 1 ? intro : undefined} crumbs={crumbs}><TopicNav current={topic} /></PageHeader>
+  <div class="wrap pt-8 md:pt-12">
+    {items.length === 0 && <EmptyNews topic={label} />}
+    <CardGrid articles={items} showTopic={false} />
+    <Pagination base={topicPath(topic)} page={page} pages={pageCount(list.length)} />
+  </div>
+</Base>

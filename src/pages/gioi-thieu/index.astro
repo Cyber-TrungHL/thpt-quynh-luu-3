@@ -1,0 +1,137 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Picture from '@/components/Picture.astro';
+import data from '@/data/pages/gioi-thieu.json';
+import { school, url } from '@/lib/site';
+
+const { leadership, departments, keyNumbers, provincialExcellentPupils } = data.structured;
+const photo = (name: string) => data.images.find((i) => i.src.endsWith(`/${name}.webp`))!;
+const gate = photo('cong-truong');
+const stone = photo('bia-da');
+const ceremony = photo('hoc-sinh-du-le');
+const lesson = photo('gio-hoc-nhom');
+const staff = photo('tap-the-can-bo');
+
+const inYear = (y: string) => (y.includes('-') ? `năm học ${y.replace('-', '–')}` : `năm ${y}`);
+/** The file lists each figure newest first, so `find` returns the latest one. */
+const figure = (label: string) => {
+  const k = keyNumbers.find((n) => n.label === label)!;
+  return { value: k.value.toLocaleString('vi-VN'), year: inYear(k.year) };
+};
+const pupils = figure('Học sinh');
+const teachers = figure('Cán bộ, giáo viên');
+const passRate = figure('Tỷ lệ đỗ tốt nghiệp THPT (%)');
+const prizes = provincialExcellentPupils[0];
+const facts = [
+  { label: 'Học sinh vào lớp 10', ...figure('Học sinh khối 10 nhập học') },
+  { label: 'Lớp học', ...figure('Lớp học') },
+  { label: 'Tỷ lệ đỗ tốt nghiệp THPT', ...passRate, value: `${passRate.value}%` },
+  { label: 'Bài thi tốt nghiệp đạt điểm 10', ...figure('Bài thi tốt nghiệp đạt điểm 10') },
+  { label: 'Giải học sinh giỏi cấp tỉnh', value: String(prizes.total), year: inYear(prizes.year) },
+  { label: 'Giáo viên giỏi cấp tỉnh', ...figure('Giáo viên giỏi cấp tỉnh') },
+  { label: 'Cán bộ, giáo viên có bằng thạc sĩ', ...figure('Thạc sĩ') },
+];
+const asOf = leadership.asOf.split('-').reverse().join('/');
+
+const teams = departments.map((d) => ({ ...d, name: d.name.replace(' - ', ' – '), detail: d.subjects?.join(', ') ?? d.note?.replace('GDQP&AN', 'Giáo dục quốc phòng và an ninh') }));
+const more = [
+  { label: 'Lịch sử', href: '/lich-su', note: 'Từ phân hiệu ở xã Quỳnh Bảng năm 1974 đến nay' },
+  { label: 'Thành tích', href: '/thanh-tich', note: 'Phần thưởng của trường, kết quả của thầy cô và học sinh' },
+  { label: 'Các đời hiệu trưởng', href: '/hieu-truong', note: 'Từ năm 1975' },
+  { label: 'Thư viện ảnh', href: '/hinh-anh', note: 'Trường, lớp và các hoạt động' },
+];
+const intro = `Trường trung học phổ thông ở vùng ven biển Quỳnh Lưu, trực thuộc ${school.authority}, thành lập năm ${school.founded}.`;
+---
+<Base title="Giới thiệu" description={`${school.name}: ${pupils.value} học sinh, ${teachers.value} cán bộ, giáo viên (${pupils.year}). Ban giám hiệu, các tổ chuyên môn và số liệu chính của trường.`} image={gate.src}>
+  <PageHeader title="Giới thiệu" intro={intro} />
+
+  <section aria-label="Quy mô nhà trường" class="mt-8 grid md:mt-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+    <Picture media={gate} eager sizes="(min-width: 1024px) 67vw, 100vw" class="h-full w-full object-cover" />
+    <dl class="flex flex-col justify-center gap-8 bg-sky py-10 pl-[clamp(1rem,4vw,3rem)] pr-[max(clamp(1rem,4vw,3rem),calc((100vw-88rem)/2+3rem))] text-indigo sm:max-lg:flex-row sm:max-lg:justify-start sm:max-lg:gap-16">
+      {[{ ...pupils, label: 'học sinh' }, { ...teachers, label: 'cán bộ, giáo viên' }].map((n) => (
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-lg text-indigo-deep"><span class="font-semibold">{n.label}</span><br />{n.year}</dt>
+          <dd class="font-display text-[clamp(3.75rem,6.6vw,6.75rem)] font-extrabold leading-[1.06] tracking-[-0.035em] [font-stretch:72%] first-letter:uppercase">{n.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="so-lieu" class="wrap mt-16 grid gap-x-16 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div>
+      <h2 id="so-lieu" class="display-lg">Số liệu gần nhất</h2>
+      <Picture media={ceremony} sizes="(min-width: 1024px) 40vw, 100vw" class="mt-8 h-auto w-full" />
+      <Picture media={lesson} sizes="40vw" class="mt-3 h-auto w-full max-lg:hidden" />
+    </div>
+    <dl class="border-t-2 border-ink">
+      {facts.map((f) => (
+        <div class="grid grid-cols-[7.5rem_1fr] items-center gap-x-5 border-b border-line py-3 sm:grid-cols-[11rem_1fr]">
+          <dt class="order-2"><span class="block text-lg font-semibold leading-snug">{f.label}</span><span class="text-muted">{f.year}</span></dt>
+          <dd class="font-display text-5xl font-extrabold leading-[1.1] tracking-tight text-indigo [font-stretch:72%] sm:text-7xl">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="ban-giam-hieu" class="wrap mt-16 grid gap-x-12 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+    <figure>
+      <Picture media={staff} sizes="(min-width: 1024px) 55vw, 100vw" class="h-auto w-full" />
+      <figcaption class="mt-3 text-sm text-muted">{staff.caption?.replace(' - ', '–').replace('Lưu 3', 'Lưu\u00a03')}</figcaption>
+    </figure>
+    <div>
+      <h2 id="ban-giam-hieu" class="display-lg">Ban giám hiệu</h2>
+      <dl class="mt-6 border-t-2 border-ink">
+        <div class="border-b border-line py-4"><dt class="text-muted">Hiệu trưởng</dt><dd class="font-display text-3xl font-bold leading-tight [font-stretch:82%]">{leadership.principal}</dd></div>
+        <div class="border-b border-line py-4"><dt class="text-muted">Phó hiệu trưởng</dt>{leadership.vicePrincipals.map((name) => <dd class="mt-1 font-display text-2xl font-bold leading-tight [font-stretch:82%]">{name}</dd>)}</div>
+      </dl>
+      <p class="mt-4 text-sm text-muted">Theo kỷ yếu 50 năm của trường, tháng {asOf}.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="cac-to" class="on-dark mt-16 bg-indigo text-white md:mt-24">
+    <div class="wrap grid gap-x-16 gap-y-8 py-14 md:py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <div>
+        <h2 id="cac-to" class="display-lg">Sáu tổ của trường</h2>
+        <p class="mt-4 max-w-sm text-white/80">Theo kỷ yếu 50 năm của trường, năm 2025.</p>
+      </div>
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-white/30 text-sm text-white/80">
+            <th scope="col" class="pb-3 pr-4 font-medium">Tổ</th>
+            <th scope="col" class="w-[34%] pb-3 pr-4 font-medium">Tổ trưởng</th>
+            <th scope="col" class="w-16 whitespace-nowrap pb-3 text-right font-medium">Số người</th>
+          </tr>
+        </thead>
+        <tbody>
+          {teams.map((d) => (
+            <tr class="border-b border-white/30">
+              <th scope="row" class="py-4 pr-4 align-baseline font-normal"><span class="block font-display text-xl font-bold leading-tight [font-stretch:85%] sm:text-2xl">{d.name}</span>{d.detail && <span class="mt-1 block text-white/80 max-sm:text-sm">{d.detail}</span>}</th>
+              <td class="py-4 pr-4 align-baseline">{d.head}</td>
+              <td class="py-4 text-right align-baseline">{d.members ? <span class="font-display text-4xl font-bold leading-none text-sun [font-stretch:78%]">{d.members}</span> : <><span aria-hidden="true">–</span><span class="sr-only">chưa có số liệu</span></>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="xem-them" class="wrap mt-16 grid gap-x-12 gap-y-10 md:mt-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
+    <figure>
+      <Picture media={stone} sizes="(min-width: 1024px) 55vw, 100vw" class="h-auto w-full" />
+      <figcaption class="mt-3 text-sm text-muted">Bia đá trong sân trường khắc dòng chữ “{data.structured.motto.text}”.</figcaption>
+    </figure>
+    <div>
+      <h2 id="xem-them" class="display-lg">Tìm hiểu thêm</h2>
+      <ul class="mt-6 border-t-2 border-ink">
+        {more.map((l) => (
+          <li class="group relative border-b border-line py-4">
+            <a href={url(l.href)} class="stretched flex items-center justify-between font-display text-2xl font-bold transition-colors [font-stretch:82%] group-hover:text-brand">{l.label}<ArrowRight size={22} aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1" /></a>
+            <p class="mt-1 text-muted">{l.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

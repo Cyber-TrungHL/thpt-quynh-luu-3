@@ -1,0 +1,94 @@
+---
+import Lightbox from '@/components/news/Lightbox.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Picture from '@/components/Picture.astro';
+import facebook from '@/data/facebook-photos.json';
+import photos from '@/data/gallery.json';
+import Base from '@/layouts/Base.astro';
+import { articles, articleUrl } from '@/lib/articles';
+import { justify } from '@/lib/justify';
+import { url } from '@/lib/site';
+
+type Photo = { src: string; w: number; h: number; alt: string; articleId?: string; year: string; album: string };
+const list: Photo[] = photos;
+const byId = new Map(articles.map((a) => [a.id, a]));
+const posts = new Map(facebook.map((p) => [p.src, p.postUrl]));
+const years = [...new Set(list.map((p) => p.year))].map((year) => {
+  const ofYear = list.filter((p) => p.year === year);
+  const albums = [...new Set(ofYear.map((p) => p.album))].map((title) => {
+    const items = ofYear.filter((p) => p.album === title);
+    const rows = { s: justify(items, 2.1, 1), m: justify(items, 2.7, 1.3), l: justify(items, 2.6, 2) };
+    const cells = items.map((photo, i) => {
+      const at = { s: rows.s[i]!, m: rows.m[i]!, l: rows.l[i]! };
+      const article = photo.articleId ? byId.get(photo.articleId) : undefined;
+      return {
+        photo,
+        link: article ? { href: articleUrl(article), text: `Đọc bài: ${article.title}` } : { href: posts.get(photo.src), text: 'Xem bài đăng trên Facebook' },
+        style: (['s', 'm', 'l'] as const).map((k) => `--${k}:calc((100% - ${at[k].count - 1} * var(--gap)) * ${at[k].share.toFixed(5)} - .05px)`).join(';'),
+        sizes: `(min-width: 1024px) ${Math.ceil(at.l.share * 76)}vw, (min-width: 640px) ${Math.ceil(at.m.share * 94)}vw, ${Math.ceil(at.s.share * 92)}vw`,
+      };
+    });
+    return { title, cells };
+  });
+  return { year, id: `nam-hoc-${year}`, label: year.replace('-', '–'), count: ofYear.length, albums };
+});
+const first = list[0]!;
+---
+<Base title="Thư viện ảnh" description="Ảnh các hoạt động, lễ khai giảng, hội thi và thể thao của Trường THPT Quỳnh Lưu 3, xếp theo năm học." image={first.src}>
+  <PageHeader title="Thư viện ảnh" intro={`${list.length} ảnh trường và Đoàn trường đã đăng, xếp theo năm học. Bấm vào ảnh để xem lớn và mở bài đăng đi kèm.`}>
+    <nav aria-label="Năm học" class="border-b border-line">
+      <ul class="flex flex-wrap gap-x-6 lg:gap-x-9">
+        {years.map((y) => <li><a href={`#${y.id}`} class="flex min-h-12 items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-brand sm:min-h-14">{y.label}<span class="font-normal text-muted">({y.count})</span></a></li>)}
+      </ul>
+    </nav>
+  </PageHeader>
+  {years.map((y) => (
+    <section aria-labelledby={y.id} class="wrap pt-10 md:pt-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] lg:gap-x-10">
+      <h2 id={y.id} class="scroll-mt-24 self-start text-[clamp(3rem,15vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-indigo [font-stretch:72%] lg:sticky lg:top-26 lg:text-[clamp(3.5rem,6.4vw,6.25rem)]"><span class="sr-only">Năm học </span>{y.label.split('–')[0]}–<br class="max-lg:hidden" />{y.label.split('–')[1]}</h2>
+      <div class="mt-5 space-y-12 lg:mt-2 lg:space-y-16">
+        {y.albums.map((album) => (
+          <section>
+            <h3 class="border-b-2 border-ink pb-3 text-2xl">{album.title}</h3>
+            <ul class="rows mt-3">
+              {album.cells.map(({ photo, link, style, sizes }) => (
+                <li class="bg-mist" style={style}>
+                  <a href={url(photo.src)} data-lightbox data-w={photo.w} data-h={photo.h} data-caption={photo.alt} data-more={link.href} data-more-text={link.href && link.text} class="group block overflow-hidden focus-visible:-outline-offset-4">
+                    <span class="sr-only">Phóng to ảnh: </span>
+                    <Picture media={photo} sizes={sizes} eager={photo === first} class="h-auto w-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  ))}
+  <Lightbox />
+</Base>
+<style>
+  .rows { --gap: 6px; display: flex; flex-wrap: wrap; gap: var(--gap); }
+  .rows > li { width: var(--s); }
+  @media (min-width: 40rem) { .rows > li { width: var(--m); } }
+  @media (min-width: 64rem) { .rows > li { width: var(--l); } }
+</style>
+<script>
+  // The shared lightbox shows only a caption; this adds a link to the article or Facebook post of the photo on screen.
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const image = dialog.querySelector<HTMLImageElement>('[data-image]')!;
+  const photos = new Map([...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')].map((a) => [a.href, a]));
+  const line = document.createElement('p');
+  line.className = 'min-h-14 px-4 pb-4 text-center';
+  const link = document.createElement('a');
+  link.className = 'inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4 hover:text-sun';
+  line.append(link);
+  dialog.querySelector('[data-caption]')!.after(line);
+  const update = () => {
+    const { more, moreText } = photos.get(image.src)?.dataset ?? {};
+    link.hidden = !more;
+    if (!more) return;
+    link.href = more;
+    link.textContent = moreText ?? '';
+  };
+  new MutationObserver(update).observe(image, { attributes: true, attributeFilter: ['src'] });
+</script>

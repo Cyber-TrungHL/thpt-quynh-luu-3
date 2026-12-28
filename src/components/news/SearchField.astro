@@ -1,0 +1,15 @@
+---
+/* Works as a plain GET form, so it also serves pages without the search script (404). */
+import { Search } from '@lucide/astro';
+import { url } from '@/lib/site';
+interface Props { label?: string }
+const { label = 'Từ khóa' } = Astro.props;
+---
+<form role="search" action={url('/tim-kiem')} method="get" data-index={url('/search-index.json')}>
+  <label for="q" class="font-medium">{label}</label>
+  <div class="mt-2 flex border-2 border-ink focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-ink">
+    <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" class="min-h-14 w-full min-w-0 bg-white px-4 text-xl outline-none sm:min-h-16 sm:text-2xl" />
+    <button type="submit" class="flex shrink-0 items-center gap-2 bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-deep focus-visible:-outline-offset-6 focus-visible:outline-white sm:px-8"><Search size={22} aria-hidden="true" /><span class="max-sm:sr-only">Tìm</span></button>
+  </div>
+  <slot />
+</form>
