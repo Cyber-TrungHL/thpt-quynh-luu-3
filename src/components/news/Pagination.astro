@@ -11,21 +11,22 @@ const items = shown.flatMap((n, i) => {
   const gap = n - (shown[i - 1] ?? n);
   return gap === 2 ? [n - 1, n] : gap > 2 ? [0, n] : [n];
 });
-const cell = 'flex h-12 min-w-12 items-center justify-center gap-2 px-3 font-semibold transition-colors';
+const cell = 'flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 text-[.9375rem] font-semibold transition-colors';
+const button = 'border border-line bg-white hover:border-navy hover:bg-mist';
 ---
 {pages > 1 && (
-  <nav aria-label="Phân trang" class="mt-16 border-t-2 border-ink pt-4">
-    <ul class="flex items-center justify-between gap-2 sm:justify-start">
-      {page > 1 && <li><a href={href(page - 1)} rel="prev" class:list={[cell, 'hover:text-brand sm:-ml-3']}><ArrowLeft size={20} aria-hidden="true" />Trang trước</a></li>}
+  <nav aria-label="Phân trang" class="mt-10 md:mt-12">
+    <ul class="flex items-center justify-between gap-2 sm:justify-center">
+      {page > 1 && <li><a href={href(page - 1)} rel="prev" class:list={[cell, button]}><ArrowLeft size={20} aria-hidden="true" />Trang trước</a></li>}
       {items.map((n) => (
         <li class="hidden sm:block">
           {n === 0 ? <span class={cell} aria-hidden="true">…</span>
-            : n === page ? <a href={href(n)} aria-current="page" aria-label={`Trang ${n}`} class:list={[cell, 'bg-ink text-white']}>{n}</a>
-            : <a href={href(n)} aria-label={`Trang ${n}`} class:list={[cell, 'hover:bg-mist hover:text-brand']}>{n}</a>}
+            : n === page ? <a href={href(n)} aria-current="page" aria-label={`Trang ${n}`} class:list={[cell, 'bg-navy text-white']}>{n}</a>
+            : <a href={href(n)} aria-label={`Trang ${n}`} class:list={[cell, button]}>{n}</a>}
         </li>
       ))}
       <li class="text-muted sm:hidden" aria-hidden="true">{page} / {pages}</li>
-      {page < pages && <li><a href={href(page + 1)} rel="next" class:list={[cell, 'hover:text-brand']}>Trang sau<ArrowRight size={20} aria-hidden="true" /></a></li>}
+      {page < pages && <li><a href={href(page + 1)} rel="next" class:list={[cell, button]}>Trang sau<ArrowRight size={20} aria-hidden="true" /></a></li>}
     </ul>
   </nav>
 )}

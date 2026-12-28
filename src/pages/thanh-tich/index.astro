@@ -1,4 +1,5 @@
 ---
+import { ScrollText, Trophy } from '@lucide/astro';
 import Base from '@/layouts/Base.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import PageHeader from '@/components/PageHeader.astro';
@@ -43,90 +44,96 @@ const related = articles.filter((a) => a.id === '413075' || sources.includes(a.i
 <Base title="Thành tích" description={`Phần thưởng và danh hiệu của ${school.name}, kết quả thi học sinh giỏi cấp tỉnh, giải thưởng của học sinh và thầy cô.`} image={leadPhoto.src}>
   <PageHeader title="Thành tích" intro="Phần thưởng của nhà trường, kết quả thi học sinh giỏi cấp tỉnh, giải thưởng của học sinh và thầy cô." />
 
-  <section aria-labelledby="bang-khen" class="on-dark mt-8 bg-indigo text-white md:mt-10">
-    <div class="wrap grid gap-x-16 gap-y-10 py-10 md:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
-      <Picture media={leadPhoto} eager sizes="(min-width: 1024px) 55vw, 100vw" class="h-auto w-full" />
+  <section aria-labelledby="bang-khen" class="band on-dark">
+    <div class="wrap grid gap-x-12 gap-y-8 py-12 md:py-16 lg:grid-cols-2 lg:items-center">
+      <Picture media={leadPhoto} eager sizes="(min-width: 1024px) 38rem, 100vw" class="h-auto w-full rounded-xl shadow-lift" />
       <div>
         <h2 id="bang-khen">
-          <span class="block text-[clamp(6rem,13vw,11rem)] font-extrabold leading-[.95] tracking-[-0.05em] text-sun [font-stretch:70%]">{lead.year}</span>
-          <span class="display-md mt-4 block">{lead.award}</span>
+          <span class="block text-5xl leading-tight tracking-tight text-gold md:text-6xl">{lead.year}</span>
+          <span class="display-lg mt-1 block">{lead.award}</span>
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-white/90">“{lead.reason}”</p>
-        <p class="mt-5 border-t border-white/30 pt-4 text-white/80">Quyết định {lead.decision}, ngày {formatDate(lead.date ?? null)}</p>
+        <p class="mt-4 leading-relaxed text-white/90 md:text-lg">“{lead.reason}”</p>
+        <p class="mt-5 inline-flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-[.9375rem]"><ScrollText size={22} aria-hidden="true" class="shrink-0 text-gold" />Quyết định {lead.decision}, ngày {formatDate(lead.date ?? null)}</p>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="danh-hieu" class="wrap mt-16 md:mt-24">
-    <h2 id="danh-hieu" class="display-lg border-b-2 border-ink pb-4">Danh hiệu của trường</h2>
-    {others.map((a) => {
-      const pic = image(a.image);
-      const article = articleOf(a.sourceUrl);
-      return (
-        <article class="grid gap-x-12 gap-y-4 border-b border-line py-8 md:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,5fr)]">
-          <p class="font-display text-7xl font-extrabold leading-none tracking-tight text-indigo [font-stretch:72%] lg:text-8xl">{a.year}</p>
-          <div>
-            <h3 class="display-md">{a.award}</h3>
-            <p class="mt-2 text-lg text-muted">{a.issuer}</p>
-            {a.detail && <p class="mt-3 text-lg">{a.detail}.</p>}
-            {article && <p class="mt-4"><a href={articleUrl(article)} class="link inline-block py-2">Đọc bài về danh hiệu này</a></p>}
-          </div>
-          {pic && (
-            <figure>
-              <Picture media={pic} sizes="(min-width: 768px) 40vw, 100vw" class="h-auto w-full" />
-              {pic.caption && <figcaption class="mt-3 text-sm text-muted">{pic.caption}</figcaption>}
-            </figure>
-          )}
-        </article>
-      );
-    })}
-    <p class="mt-6 max-w-3xl text-lg text-muted">Theo kỷ yếu 50 năm (2025), những năm gần đây trường còn đạt các danh hiệu “{undated.join('” và “')}”.</p>
+  <section aria-labelledby="danh-hieu" class="wrap py-14 md:py-20">
+    <h2 id="danh-hieu" class="display-lg">Danh hiệu của trường</h2>
+    {/* Column widths follow the shapes of the two photos, so both come out the same height uncropped. */}
+    <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)]">
+      {others.map((a) => {
+        const pic = image(a.image);
+        const article = articleOf(a.sourceUrl);
+        return (
+          <article class="card flex flex-col overflow-hidden">
+            <div class="p-5 sm:p-6">
+              <p class="text-4xl font-bold leading-tight tracking-tight text-brand">{a.year}</p>
+              <h3 class="display-md mt-1">{a.award}</h3>
+              <p class="mt-1 text-muted">{a.issuer}</p>
+              {a.detail && <p class="mt-3">{a.detail}.</p>}
+              {article && <p class="mt-1"><a href={articleUrl(article)} class="link inline-block py-2">Đọc bài về danh hiệu này</a></p>}
+            </div>
+            {pic && (
+              <figure class="contents">
+                <Picture media={pic} sizes="(min-width: 768px) 50vw, 100vw" class="-order-1 h-auto w-full" />
+                {pic.caption && <figcaption class="mt-auto px-5 pb-5 text-sm text-muted sm:px-6">{pic.caption}</figcaption>}
+              </figure>
+            )}
+          </article>
+        );
+      })}
+    </div>
+    <p class="mt-6 max-w-3xl text-muted">Theo kỷ yếu 50 năm (2025), những năm gần đây trường còn đạt các danh hiệu “{undated.join('” và “')}”.</p>
   </section>
 
-  <section aria-labelledby="hoc-sinh-gioi" class="mt-16 bg-mist md:mt-24">
+  <section aria-labelledby="hoc-sinh-gioi" class="bg-mist">
     <div class="wrap py-14 md:py-20">
       <h2 id="hoc-sinh-gioi" class="display-lg">Học sinh giỏi cấp tỉnh</h2>
-      <p class="mt-4 max-w-2xl text-lg text-muted">Số giải của học sinh trường trong bốn năm học có số liệu.</p>
-      <table class="mt-8 w-full border-collapse text-left md:table-fixed">
-        <thead>
-          <tr class="border-b-2 border-ink align-bottom text-sm max-sm:text-xs">
-            <th scope="col" class="py-3 pr-2 font-semibold md:w-[18%] lg:w-[15%]">Năm học</th>
-            <th scope="col" class="py-3 pr-2 font-semibold md:w-[46%] lg:w-[49%]">Tổng số giải</th>
-            {['Nhất', 'Nhì', 'Ba', 'Khuyến khích'].map((h) => <th scope="col" class="py-3 pl-2 text-right font-semibold">{h}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {results.map((r, i) => (
-            <>
-              {missing[i].length > 0 && <tr class="border-b border-line"><td colspan="6" class="py-4 text-muted">{missing[i].join(', ')}: chưa có số liệu</td></tr>}
-              <tr class="border-b border-line">
-                <th scope="row" class="whitespace-nowrap py-4 pr-3 font-semibold max-sm:text-sm">{span(start(r.year))}</th>
-                <td class="py-4 pr-2">
-                  <span class="flex items-center gap-4">
-                    <span class="w-[1.1em] shrink-0 font-display text-4xl font-extrabold leading-none tabular-nums text-indigo [font-stretch:76%] md:text-5xl">{r.total}</span>
-                    <span class="hidden flex-1 md:block" aria-hidden="true"><span class="block h-5 bg-indigo" style={`width:${(r.total / most) * 100}%`} /></span>
-                  </span>
-                </td>
-                {prizes.map((p) => <td class="py-4 pl-2 text-right text-lg tabular-nums">{r[p]}</td>)}
-              </tr>
-            </>
-          ))}
-        </tbody>
-      </table>
+      <p class="mt-1.5 max-w-2xl text-muted">Số giải của học sinh trường trong bốn năm học có số liệu.</p>
+      <div class="card mt-6 px-4 py-2 sm:px-6">
+        <table class="w-full border-collapse text-left md:table-fixed">
+          <thead>
+            <tr class="border-b border-line align-bottom text-sm text-muted max-sm:text-xs">
+              <th scope="col" class="py-3 pr-2 font-semibold md:w-[18%] lg:w-[15%]">Năm học</th>
+              <th scope="col" class="py-3 pr-2 font-semibold md:w-[44%] lg:w-[47%]">Tổng số giải</th>
+              {['Nhất', 'Nhì', 'Ba', 'Khuyến khích'].map((h) => <th scope="col" class="py-3 pl-2 text-right font-semibold">{h}</th>)}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {results.map((r, i) => (
+              <>
+                {missing[i].length > 0 && <tr><td colspan="6" class="py-4 text-muted">{missing[i].join(', ')}: chưa có số liệu</td></tr>}
+                <tr>
+                  <th scope="row" class="whitespace-nowrap py-4 pr-3 font-semibold max-sm:text-sm">{span(start(r.year))}</th>
+                  <td class="py-4 pr-2">
+                    <span class="flex items-center gap-4">
+                      <span class="w-[1.3em] shrink-0 text-2xl font-bold leading-none tabular-nums text-navy md:text-3xl">{r.total}</span>
+                      <span class="hidden h-3 flex-1 overflow-hidden rounded-full bg-mist md:block" aria-hidden="true"><span class="block h-full rounded-full bg-gradient-to-r from-navy to-blue" style={`width:${(r.total / most) * 100}%`} /></span>
+                    </span>
+                  </td>
+                  {prizes.map((p) => <td class="py-4 pl-2 text-right tabular-nums">{r[p]}</td>)}
+                </tr>
+              </>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="hoc-sinh" class="wrap mt-16 grid gap-x-16 gap-y-6 md:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+  <section aria-labelledby="hoc-sinh" class="wrap py-14 md:py-20">
     <h2 id="hoc-sinh" class="display-lg">Đội tuyển và học sinh</h2>
-    <ul class="border-t-2 border-ink">
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
       {teamsAndPupils.map((a) => {
         const article = articleOf(a.sourceUrl);
         return (
-          <li class="grid grid-cols-[4rem_1fr] gap-x-4 border-b border-line py-5 sm:grid-cols-[7rem_1fr]">
-            <p class="font-display text-2xl font-bold text-indigo [font-stretch:78%] sm:text-3xl">{a.year}</p>
+          <li class="card flex gap-4 p-5">
+            <Trophy size={26} aria-hidden="true" class="mt-0.5 shrink-0 text-brand" />
             <div>
-              <h3 class="text-xl sm:text-2xl">{article ? <a href={articleUrl(article)} class="link">{a.award}</a> : a.award}</h3>
-              {a.detail && <p class="mt-2 text-muted">{a.detail}</p>}
+              <p class="text-xl font-bold leading-snug text-brand">{a.year}</p>
+              <h3 class="mt-1 text-lg">{article ? <a href={articleUrl(article)} class="underline decoration-brand/50 underline-offset-4 transition-colors hover:text-brand">{a.award}</a> : a.award}</h3>
+              {a.detail && <p class="mt-1.5 text-[.9375rem] text-muted">{a.detail}</p>}
             </div>
           </li>
         );
@@ -134,31 +141,33 @@ const related = articles.filter((a) => a.id === '413075' || sources.includes(a.i
     </ul>
   </section>
 
-  <section aria-labelledby="thay-co" class="wrap mt-16 grid gap-x-12 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-end">
-    <figure class="max-lg:order-2">
-      <Picture media={ceremony} sizes="(min-width: 1024px) 48vw, 100vw" class="h-auto w-full" />
-      <figcaption class="mt-3 text-sm text-muted">Trao Huân chương Lao động hạng Ba và Bằng khen của Thủ tướng Chính phủ tại lễ khai giảng ngày 5/9/2026.</figcaption>
-    </figure>
-    <div>
-      <h2 id="thay-co" class="display-lg">Thầy cô</h2>
-      <ul class="mt-6 border-t-2 border-ink">
-        {individuals.map((a) => (
-          <li class="grid grid-cols-[4rem_1fr] gap-x-4 border-b border-line py-4">
-            <p class="font-display text-2xl font-bold text-indigo [font-stretch:78%]">{a.year}</p>
-            <div>
-              <h3 class="text-xl">{a.award}</h3>
-              <p class="mt-1"><span class="font-semibold">{a.recipient}</span>{roleOf(a.role) && <span class="text-muted">, {roleOf(a.role).toLowerCase()}</span>}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+  <section aria-labelledby="thay-co" class="bg-soft">
+    <div class="wrap grid gap-x-10 gap-y-8 py-14 md:py-20 lg:grid-cols-2 lg:items-center">
+      <figure class="max-lg:order-2">
+        <Picture media={ceremony} sizes="(min-width: 1024px) 38rem, 100vw" class="h-auto w-full rounded-xl" />
+        <figcaption class="mt-3 text-sm text-muted">Trao Huân chương Lao động hạng Ba và Bằng khen của Thủ tướng Chính phủ tại lễ khai giảng ngày 5/9/2026.</figcaption>
+      </figure>
+      <div>
+        <h2 id="thay-co" class="display-lg">Thầy cô</h2>
+        <ul class="card mt-5 divide-y divide-line px-5 sm:px-6">
+          {individuals.map((a) => (
+            <li class="grid grid-cols-[3.5rem_1fr] gap-x-4 py-4">
+              <p class="text-lg font-bold leading-snug text-brand">{a.year}</p>
+              <div>
+                <h3 class="text-lg leading-snug">{a.award}</h3>
+                <p class="mt-1 text-[.9375rem]"><span class="font-semibold">{a.recipient}</span>{roleOf(a.role) && <span class="text-muted">, {roleOf(a.role).toLowerCase()}</span>}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="bai-viet" class="wrap mt-16 md:mt-24">
-    <h2 id="bai-viet" class="display-lg border-b-2 border-ink pb-4">Bài viết liên quan</h2>
-    <ul class="grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
-      {related.map((a) => <li class="border-b border-line py-5"><ArticleCard article={a} variant="row" showTopic={false} /></li>)}
+  <section aria-labelledby="bai-viet" class="wrap pb-16 pt-14 md:pb-24 md:pt-20">
+    <h2 id="bai-viet" class="display-lg">Bài viết liên quan</h2>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {related.map((a) => <li><ArticleCard article={a} variant="row" showTopic={false} /></li>)}
     </ul>
   </section>
 </Base>

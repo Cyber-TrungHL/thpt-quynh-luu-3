@@ -9,10 +9,20 @@ const links = [
   ...Object.entries(topics).map(([slug, t]) => ({ label: t.label, href: topicPath(slug), here: slug === current })),
 ];
 ---
-<nav aria-label="Chủ đề tin" class="border-b border-line">
-  <ul class="flex flex-wrap gap-x-6 lg:gap-x-9">
+<nav aria-label="Chủ đề tin" class="topics -mx-(--edge) overflow-x-auto px-(--edge) lg:mx-0 lg:overflow-visible lg:px-0">
+  <ul class="flex w-max gap-x-6 md:max-lg:gap-x-4 lg:gap-x-8">
     {links.map((l) => (
-      <li><a href={url(l.href)} aria-current={l.here ? 'true' : undefined} class="-mb-px flex min-h-12 items-center border-b-[3px] border-transparent font-medium transition-colors hover:text-brand aria-[current]:border-brand aria-[current]:font-semibold sm:min-h-14">{l.label}</a></li>
+      <li><a href={url(l.href)} aria-current={l.here ? 'true' : undefined} class="relative flex min-h-12 items-center whitespace-nowrap text-[.9375rem] font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-t hover:text-brand focus-visible:-outline-offset-3 aria-[current]:text-brand aria-[current]:after:bg-brand">{l.label}</a></li>
     ))}
   </ul>
 </nav>
+<style>
+  /* --edge is the side padding of `wrap`, so the row scrolls right up to the edge of the screen. */
+  .topics { --edge: clamp(1rem, 4vw, 2.5rem); scrollbar-width: none; }
+</style>
+<script>
+  // On phones and tablets the row scrolls sideways: bring the current topic into view.
+  const row = document.querySelector<HTMLElement>('.topics');
+  const here = row?.querySelector<HTMLElement>('[aria-current]');
+  if (row && here) row.scrollLeft = here.offsetLeft - (row.clientWidth - here.offsetWidth) / 2;
+</script>

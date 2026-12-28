@@ -1,21 +1,21 @@
 ---
 import SearchField from '@/components/news/SearchField.astro';
 import Base from '@/layouts/Base.astro';
-import { nav, url } from '@/lib/site';
+import { pages, url } from '@/lib/site';
 ---
 <Base title="Không tìm thấy trang" description="Trang này không còn hoặc địa chỉ bị gõ sai.">
   <meta slot="head" name="robots" content="noindex" />
-  <div class="wrap grid gap-x-16 gap-y-14 pt-12 md:pt-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+  <div class="wrap grid gap-x-16 gap-y-14 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
     <div>
-      <h1 class="display-lg max-w-[14ch]">Không tìm thấy trang này</h1>
-      <p class="mt-6 max-w-xl text-lg text-muted">Địa chỉ có thể bị gõ sai, hoặc bài đã chuyển sang chỗ khác khi trường làm lại trang web. Thử tìm theo tên bài.</p>
+      <h1 class="display-xl max-w-[14ch]">Không tìm thấy trang này</h1>
+      <p class="mt-5 max-w-xl text-lg text-muted">Địa chỉ có thể bị gõ sai, hoặc bài đã chuyển sang chỗ khác khi trường làm lại trang web. Thử tìm theo tên bài.</p>
       <div class="mt-10 max-w-3xl"><SearchField label="Tìm trong trang của trường" /></div>
     </div>
-    <nav aria-labelledby="muc-chinh" class="border-t-2 border-ink pt-5 lg:self-start">
+    <nav aria-labelledby="muc-chinh" class="card p-6 lg:self-start">
       <h2 id="muc-chinh" class="text-xl">Các mục chính</h2>
-      <ul class="mt-2">
-        {[{ label: 'Trang chủ', href: '/' }, ...nav].map((n) => (
-          <li><a href={url(n.href)} class="flex min-h-12 items-center border-b border-line text-lg font-medium hover:text-brand">{n.label}</a></li>
+      <ul class="mt-2 divide-y divide-line">
+        {pages.map((n) => (
+          <li><a href={url(n.href)} class="flex min-h-11 items-center font-medium transition-colors hover:text-brand">{n.label}</a></li>
         ))}
       </ul>
     </nav>

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, Award, GraduationCap, Presentation, School, ScrollText, Star, Trophy, UserPlus, Users } from '@lucide/astro';
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Picture from '@/components/Picture.astro';
@@ -33,6 +33,8 @@ const facts = [
   { label: 'Giáo viên giỏi cấp tỉnh', ...figure('Giáo viên giỏi cấp tỉnh') },
   { label: 'Cán bộ, giáo viên có bằng thạc sĩ', ...figure('Thạc sĩ') },
 ];
+/** One icon for each figure above, in the same order. */
+const factIcons = [UserPlus, School, GraduationCap, Star, Trophy, Award, ScrollText];
 const asOf = leadership.asOf.split('-').reverse().join('/');
 
 const teams = departments.map((d) => ({ ...d, name: d.name.replace(' - ', ' – '), detail: d.subjects?.join(', ') ?? d.note?.replace('GDQP&AN', 'Giáo dục quốc phòng và an ninh') }));
@@ -47,88 +49,93 @@ const intro = `Trường trung học phổ thông ở vùng ven biển Quỳnh L
 <Base title="Giới thiệu" description={`${school.name}: ${pupils.value} học sinh, ${teachers.value} cán bộ, giáo viên (${pupils.year}). Ban giám hiệu, các tổ chuyên môn và số liệu chính của trường.`} image={gate.src}>
   <PageHeader title="Giới thiệu" intro={intro} />
 
-  <section aria-label="Quy mô nhà trường" class="mt-8 grid md:mt-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-    <Picture media={gate} eager sizes="(min-width: 1024px) 67vw, 100vw" class="h-full w-full object-cover" />
-    <dl class="flex flex-col justify-center gap-8 bg-sky py-10 pl-[clamp(1rem,4vw,3rem)] pr-[max(clamp(1rem,4vw,3rem),calc((100vw-88rem)/2+3rem))] text-indigo sm:max-lg:flex-row sm:max-lg:justify-start sm:max-lg:gap-16">
-      {[{ ...pupils, label: 'học sinh' }, { ...teachers, label: 'cán bộ, giáo viên' }].map((n) => (
-        <div class="flex flex-col-reverse">
-          <dt class="mt-1 text-lg text-indigo-deep"><span class="font-semibold">{n.label}</span><br />{n.year}</dt>
-          <dd class="font-display text-[clamp(3.75rem,6.6vw,6.75rem)] font-extrabold leading-[1.06] tracking-[-0.035em] [font-stretch:72%] first-letter:uppercase">{n.value}</dd>
-        </div>
+  <section aria-label="Quy mô nhà trường" class="wrap grid gap-5 py-10 md:py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <Picture media={gate} eager sizes="(min-width: 1024px) 50rem, 100vw" class="h-full w-full rounded-xl object-cover" />
+    <ul class="grid gap-5 sm:max-lg:grid-cols-2">
+      {[{ ...pupils, label: 'học sinh', icon: Users }, { ...teachers, label: 'cán bộ, giáo viên', icon: Presentation }].map(({ icon: Icon, ...n }) => (
+        <li class="card flex items-center gap-5 p-6">
+          <span class="grid size-14 shrink-0 place-items-center rounded-xl bg-mist text-brand"><Icon size={28} aria-hidden="true" /></span>
+          <p><span class="block text-4xl font-bold leading-tight tracking-tight text-navy first-letter:uppercase xl:text-5xl">{n.value}</span> <span class="block font-semibold">{n.label}</span> <span class="block text-[.9375rem] text-muted">{n.year}</span></p>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
-  <section aria-labelledby="so-lieu" class="wrap mt-16 grid gap-x-16 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-    <div>
-      <h2 id="so-lieu" class="display-lg">Số liệu gần nhất</h2>
-      <Picture media={ceremony} sizes="(min-width: 1024px) 40vw, 100vw" class="mt-8 h-auto w-full" />
-      <Picture media={lesson} sizes="40vw" class="mt-3 h-auto w-full max-lg:hidden" />
+  <section aria-labelledby="so-lieu" class="band on-dark">
+    <div class="wrap grid gap-4 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-4">
+      <h2 id="so-lieu" class="display-lg self-center max-sm:mb-2">Số liệu gần nhất</h2>
+      <ul class="contents">
+        {facts.map((f, i) => {
+          const Icon = factIcons[i]!;
+          return (
+            <li class="flex items-start gap-4 rounded-xl border border-white/20 bg-white/10 p-5">
+              <Icon size={30} stroke-width={1.75} aria-hidden="true" class="mt-0.5 shrink-0 text-gold" />
+              <p><span class="block text-3xl font-bold leading-none tabular-nums text-gold lg:text-4xl">{f.value}</span> <span class="mt-2 block text-[.9375rem] font-semibold leading-snug">{f.label}</span> <span class="mt-0.5 block text-sm text-white/85">{f.year}</span></p>
+            </li>
+          );
+        })}
+      </ul>
     </div>
-    <dl class="border-t-2 border-ink">
-      {facts.map((f) => (
-        <div class="grid grid-cols-[7.5rem_1fr] items-center gap-x-5 border-b border-line py-3 sm:grid-cols-[11rem_1fr]">
-          <dt class="order-2"><span class="block text-lg font-semibold leading-snug">{f.label}</span><span class="text-muted">{f.year}</span></dt>
-          <dd class="font-display text-5xl font-extrabold leading-[1.1] tracking-tight text-indigo [font-stretch:72%] sm:text-7xl">{f.value}</dd>
-        </div>
-      ))}
-    </dl>
   </section>
 
-  <section aria-labelledby="ban-giam-hieu" class="wrap mt-16 grid gap-x-12 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+  <section aria-labelledby="ban-giam-hieu" class="wrap grid gap-x-10 gap-y-8 py-14 md:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
     <figure>
-      <Picture media={staff} sizes="(min-width: 1024px) 55vw, 100vw" class="h-auto w-full" />
+      <Picture media={staff} sizes="(min-width: 1024px) 45rem, 100vw" class="h-auto w-full rounded-xl" />
       <figcaption class="mt-3 text-sm text-muted">{staff.caption?.replace(' - ', '–').replace('Lưu 3', 'Lưu\u00a03')}</figcaption>
     </figure>
     <div>
       <h2 id="ban-giam-hieu" class="display-lg">Ban giám hiệu</h2>
-      <dl class="mt-6 border-t-2 border-ink">
-        <div class="border-b border-line py-4"><dt class="text-muted">Hiệu trưởng</dt><dd class="font-display text-3xl font-bold leading-tight [font-stretch:82%]">{leadership.principal}</dd></div>
-        <div class="border-b border-line py-4"><dt class="text-muted">Phó hiệu trưởng</dt>{leadership.vicePrincipals.map((name) => <dd class="mt-1 font-display text-2xl font-bold leading-tight [font-stretch:82%]">{name}</dd>)}</div>
+      <dl class="card mt-5 divide-y divide-line px-6">
+        <div class="py-5"><dt class="text-sm text-muted">Hiệu trưởng</dt><dd class="mt-0.5 text-2xl font-bold leading-snug">{leadership.principal}</dd></div>
+        <div class="py-5"><dt class="text-sm text-muted">Phó hiệu trưởng</dt>{leadership.vicePrincipals.map((name) => <dd class="mt-1.5 text-lg font-semibold leading-snug">{name}</dd>)}</div>
       </dl>
       <p class="mt-4 text-sm text-muted">Theo kỷ yếu 50 năm của trường, tháng {asOf}.</p>
     </div>
   </section>
 
-  <section aria-labelledby="cac-to" class="on-dark mt-16 bg-indigo text-white md:mt-24">
-    <div class="wrap grid gap-x-16 gap-y-8 py-14 md:py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+  <section aria-labelledby="cac-to" class="bg-mist">
+    <div class="wrap grid gap-x-10 gap-y-8 py-14 md:py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
       <div>
         <h2 id="cac-to" class="display-lg">Sáu tổ của trường</h2>
-        <p class="mt-4 max-w-sm text-white/80">Theo kỷ yếu 50 năm của trường, năm 2025.</p>
+        <p class="mt-2 max-w-sm text-muted">Theo kỷ yếu 50 năm của trường, năm 2025.</p>
+        <Picture media={ceremony} sizes="(min-width: 1024px) 25rem, 100vw" class="mt-6 h-auto w-full rounded-xl" />
+        <Picture media={lesson} sizes="25rem" class="mt-4 h-auto w-full rounded-xl max-lg:hidden" />
       </div>
-      <table class="w-full border-collapse text-left">
-        <thead>
-          <tr class="border-b border-white/30 text-sm text-white/80">
-            <th scope="col" class="pb-3 pr-4 font-medium">Tổ</th>
-            <th scope="col" class="w-[34%] pb-3 pr-4 font-medium">Tổ trưởng</th>
-            <th scope="col" class="w-16 whitespace-nowrap pb-3 text-right font-medium">Số người</th>
-          </tr>
-        </thead>
-        <tbody>
-          {teams.map((d) => (
-            <tr class="border-b border-white/30">
-              <th scope="row" class="py-4 pr-4 align-baseline font-normal"><span class="block font-display text-xl font-bold leading-tight [font-stretch:85%] sm:text-2xl">{d.name}</span>{d.detail && <span class="mt-1 block text-white/80 max-sm:text-sm">{d.detail}</span>}</th>
-              <td class="py-4 pr-4 align-baseline">{d.head}</td>
-              <td class="py-4 text-right align-baseline">{d.members ? <span class="font-display text-4xl font-bold leading-none text-sun [font-stretch:78%]">{d.members}</span> : <><span aria-hidden="true">–</span><span class="sr-only">chưa có số liệu</span></>}</td>
+      <div class="card self-start px-4 py-2 sm:px-6">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-line text-sm text-muted">
+              <th scope="col" class="py-3 pr-4 font-medium">Tổ</th>
+              <th scope="col" class="w-[34%] py-3 pr-4 font-medium">Tổ trưởng</th>
+              <th scope="col" class="w-16 whitespace-nowrap py-3 text-right font-medium">Số người</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {teams.map((d) => (
+              <tr>
+                <th scope="row" class="py-4 pr-4 align-baseline font-normal"><span class="block font-bold leading-snug sm:text-lg">{d.name}</span>{d.detail && <span class="mt-1 block text-sm text-muted">{d.detail}</span>}</th>
+                <td class="py-4 pr-4 align-baseline max-sm:text-[.9375rem]">{d.head}</td>
+                <td class="py-4 text-right align-baseline">{d.members ? <span class="text-2xl font-bold leading-none text-brand">{d.members}</span> : <><span aria-hidden="true">–</span><span class="sr-only">chưa có số liệu</span></>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="xem-them" class="wrap mt-16 grid gap-x-12 gap-y-10 md:mt-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
+  <section aria-labelledby="xem-them" class="wrap grid gap-x-10 gap-y-8 pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-2 lg:items-center">
     <figure>
-      <Picture media={stone} sizes="(min-width: 1024px) 55vw, 100vw" class="h-auto w-full" />
+      <Picture media={stone} sizes="(min-width: 1024px) 38rem, 100vw" class="h-auto w-full rounded-xl" />
       <figcaption class="mt-3 text-sm text-muted">Bia đá trong sân trường khắc dòng chữ “{data.structured.motto.text}”.</figcaption>
     </figure>
     <div>
       <h2 id="xem-them" class="display-lg">Tìm hiểu thêm</h2>
-      <ul class="mt-6 border-t-2 border-ink">
+      <ul class="mt-5 grid gap-3">
         {more.map((l) => (
-          <li class="group relative border-b border-line py-4">
-            <a href={url(l.href)} class="stretched flex items-center justify-between font-display text-2xl font-bold transition-colors [font-stretch:82%] group-hover:text-brand">{l.label}<ArrowRight size={22} aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1" /></a>
-            <p class="mt-1 text-muted">{l.note}</p>
+          <li class="card card-link group relative px-5 py-4">
+            <a href={url(l.href)} class="stretched flex items-center justify-between gap-4 text-lg font-bold transition-colors group-hover:text-brand">{l.label}<ArrowRight size={20} aria-hidden="true" class="shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-1" /></a>
+            <p class="mt-0.5 pr-9 text-[.9375rem] text-muted">{l.note}</p>
           </li>
         ))}
       </ul>

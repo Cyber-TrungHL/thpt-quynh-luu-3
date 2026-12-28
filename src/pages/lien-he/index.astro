@@ -1,5 +1,6 @@
 ---
-import { ArrowUpRight, Mail, MapPin } from '@lucide/astro';
+import { Mail, MapPin, Phone } from '@lucide/astro';
+import FacebookIcon from '@/components/FacebookIcon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Picture from '@/components/Picture.astro';
 import contact from '@/data/pages/lien-he.json';
@@ -8,36 +9,43 @@ import { school } from '@/lib/site';
 
 const gate = { src: 'media/brand/cong-truong.webp', w: 1105, h: 640, alt: 'Cổng Trường THPT Quỳnh Lưu 3, thầy cô và học sinh đứng phía trước' };
 const { phone, email, facebook } = contact.structured;
-// OpenStreetMap has no entry for the school, so a pin would be a guess: send people to a search instead.
-const mapSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Trường THPT Quỳnh Lưu 3 Nghệ An')}`;
+// On a narrow phone the address may break after the @, not in the middle of the domain.
+const [mailbox, domain] = email.value.split('@');
+const badge = 'grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-brand';
 const before = school.addressBefore.charAt(0).toLowerCase() + school.addressBefore.slice(1);
 ---
 <Base title="Liên hệ" description={`Điện thoại ${phone.display}, email và địa chỉ của Trường THPT Quỳnh Lưu 3, xã Quỳnh Anh, tỉnh Nghệ An.`} image={gate.src}>
   <PageHeader title="Liên hệ" />
-  <section aria-label="Điện thoại, email và Facebook" class="mt-8 bg-sky text-indigo md:mt-12">
-    <div class="wrap pb-10 pt-6 md:pb-14 md:pt-10">
-      <a href={`tel:${phone.tel}`} class="group block font-display font-extrabold tabular-nums tracking-[-0.035em] transition-colors [font-stretch:70%] hover:text-indigo-deep">
-        <span class="sr-only">Gọi trường: </span><span class="block whitespace-nowrap py-2 text-[clamp(3rem,16.1vw,14.5rem)] leading-[1.02] decoration-brand decoration-[.05em] underline-offset-[.12em] group-hover:underline">{phone.display}</span>
-      </a>
-      <p class="text-lg text-indigo-deep">Bấm vào số để gọi cho trường.</p>
-      <ul class="mt-8 grid border-t-2 border-indigo md:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-12">
-        <li class="max-lg:border-b max-lg:border-indigo/35">
-          <a href={`mailto:${email.value}`} class="flex min-h-18 items-center gap-4 py-4 font-display text-[clamp(1.375rem,2.7vw,2.5rem)] font-bold leading-tight decoration-2 underline-offset-8 [font-stretch:80%] [overflow-wrap:anywhere] hover:underline"><Mail size={26} aria-hidden="true" class="shrink-0" /><span><span class="sr-only">Email: </span>{email.value}</span></a>
-        </li>
-        <li>
-          <a href={facebook.url} class="flex min-h-18 items-center gap-4 py-4 font-display text-[clamp(1.375rem,2.7vw,2.5rem)] font-bold leading-tight decoration-2 underline-offset-8 [font-stretch:80%] hover:underline"><ArrowUpRight size={26} aria-hidden="true" class="shrink-0" />Facebook Đoàn trường</a>
-        </li>
-      </ul>
-    </div>
+  <section aria-label="Điện thoại, email và Facebook" class="wrap py-10 md:py-14">
+    <ul class="grid gap-5 lg:grid-cols-3">
+      <li class="card card-link group relative flex items-center gap-4 p-6">
+        <span class={badge}><Phone size={24} aria-hidden="true" /></span>
+        <div class="min-w-0">
+          <a href={`tel:${phone.tel}`} class="stretched block whitespace-nowrap text-2xl font-bold leading-tight tabular-nums tracking-tight transition-colors group-hover:text-brand"><span class="sr-only">Gọi trường: </span>{phone.display}</a>
+          <p class="mt-1 text-[.9375rem] text-muted">Bấm vào số để gọi cho trường.</p>
+        </div>
+      </li>
+      <li class="card card-link group relative flex items-center gap-4 p-6">
+        <span class={badge}><Mail size={24} aria-hidden="true" /></span>
+        <a href={`mailto:${email.value}`} class="stretched min-w-0 text-lg font-bold leading-snug transition-colors [overflow-wrap:anywhere] group-hover:text-brand"><span class="sr-only">Email: </span>{mailbox}@<wbr />{domain}</a>
+      </li>
+      <li class="card card-link group relative flex items-center gap-4 p-6">
+        <span class={badge}><FacebookIcon size={24} /></span>
+        <a href={facebook.url} class="stretched min-w-0 text-lg font-bold leading-snug transition-colors group-hover:text-brand">Facebook Đoàn trường</a>
+      </li>
+    </ul>
   </section>
 
-  <section aria-labelledby="dia-chi" class="wrap mt-16 grid gap-x-12 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
-    <div>
-      <h2 id="dia-chi" class="display-lg">{school.address}</h2>
-      <p class="mt-4 text-lg text-muted">({before})</p>
-      <p class="mt-4 max-w-md text-lg">Trường ở làng Văn Thống, cạnh tỉnh lộ 537B. Từ tháng 7/2025, xã Quỳnh Lương cũ thuộc xã Quỳnh Anh.</p>
-      <a href={mapSearch} target="_blank" rel="noopener" class="btn btn-primary mt-7"><MapPin size={20} aria-hidden="true" />Tìm trường trên Google Maps<span class="sr-only"> (mở tab mới)</span></a>
+  <section aria-labelledby="dia-chi" class="bg-mist">
+    <div class="wrap grid gap-x-10 gap-y-8 pb-16 pt-12 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <h2 id="dia-chi" class="display-lg">{school.address}</h2>
+        <p class="mt-2 text-muted">({before})</p>
+        <p class="mt-4 max-w-md">Trường ở làng Văn Thống, cạnh tỉnh lộ 537B. Từ tháng 7/2025, xã Quỳnh Lương cũ thuộc xã Quỳnh Anh.</p>
+        <a href={school.mapSearch} target="_blank" rel="noopener" class="btn btn-primary mt-6"><MapPin size={20} aria-hidden="true" />Tìm trường trên Google Maps<span class="sr-only"> (mở tab mới)</span></a>
+        <Picture media={gate} sizes="(min-width: 1024px) 31rem, 100vw" class="mt-8 h-auto w-full rounded-xl" />
+      </div>
+      <iframe src={school.mapEmbed} title="Bản đồ Google: đường đến Trường THPT Quỳnh Lưu 3" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="block h-96 w-full rounded-xl border-0 bg-white shadow-card lg:h-full lg:min-h-[34rem]"></iframe>
     </div>
-    <Picture media={gate} sizes="(min-width: 1024px) 55vw, 100vw" class="h-auto w-full max-lg:order-first" />
   </section>
 </Base>

@@ -1,27 +1,30 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, Award, CalendarDays, FileText, Medal, Megaphone, Search, Star, Trophy } from '@lucide/astro';
 import Base from '@/layouts/Base.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
+import Laurel from '@/components/Laurel.astro';
 import Picture from '@/components/Picture.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import about from '@/data/pages/gioi-thieu.json';
 import { articles, articleUrl, formatDate, topicOf, topics } from '@/lib/articles';
 import { school, url } from '@/lib/site';
 
 const byId = (id: string) => articles.find((a) => a.id === id);
 const withPhoto = articles.filter((a) => a.cover && a.cover.w >= 900);
 const lead = withPhoto[0];
-const latest = articles.filter((a) => a !== lead).slice(0, 5);
+const latest = articles.filter((a) => a !== lead).slice(0, 4);
 
 const timetable = articles.find((a) => a.category === 'thoi-khoa-bieu');
 const lookups = [
-  { label: 'Thời khóa biểu', href: '/thoi-khoa-bieu', note: timetable?.title },
-  { label: 'Tuyển sinh', href: '/tin-tuc/chu-de/tuyen-sinh', note: 'Tuyển sinh lớp 10 và các kỳ thi' },
-  { label: 'Văn bản', href: '/van-ban', note: 'Công văn và tài chính công khai' },
-  { label: 'E-learning', href: school.elearning, note: 'Lớp học trực tuyến của trường' },
+  { icon: Megaphone, label: 'Tuyển sinh', href: '/tin-tuc/chu-de/tuyen-sinh', note: 'Tuyển sinh lớp 10 và các kỳ thi trong năm' },
+  { icon: CalendarDays, label: 'Thời khóa biểu', href: '/thoi-khoa-bieu', note: timetable?.title },
+  { icon: FileText, label: 'Văn bản', href: '/van-ban', note: 'Lịch thi, thông báo và tệp tải về' },
+  { icon: Search, label: 'Tìm kiếm', href: '/tim-kiem', note: 'Tìm bài viết, thông báo theo từ khóa' },
 ];
 
 // Figures from the school's own announcement (article 419664).
 const awardsArticle = byId('419664');
-const awards = [['Giải Nhất', 1], ['Giải Nhì', 17], ['Giải Ba', 7], ['Giải Khuyến khích', 16]] as const;
+const awards = [[Trophy, 'Giải Nhất', 1], [Medal, 'Giải Nhì', 17], [Award, 'Giải Ba', 7], [Star, 'Giải Khuyến khích', 16]] as const;
 
 // Hand-picked: pupils and teachers doing things, rather than meeting-room photos. The first one is shown large.
 const life = [['fb-20261226-1', 'media/facebook/23.webp'], ['414688', 'media/articles/414688/4.webp'], ['415031'], ['412813'], ['417489']].flatMap(([id, photo]) => {
@@ -41,86 +44,104 @@ const milestones = [
 ];
 const hero = { src: 'media/home/hero.webp', w: 1401, h: 890, alt: 'Thầy cô Trường THPT Quỳnh Lưu 3 trước tòa nhà chính, tháng 6 năm 2025' };
 const spans = ['md:col-span-7 md:row-span-2', 'md:col-span-5', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
+const { motto } = about.structured;
 ---
 <Base image={hero.src}>
-  <section class="grid lg:min-h-[min(43rem,calc(100dvh-4.5rem))] lg:grid-cols-[calc(max(0px,(100vw-88rem)/2)+clamp(24rem,33vw,30rem))_minmax(0,1fr)]">
-    <div class="flex flex-col justify-between gap-10 bg-sky py-10 pl-[max(clamp(1rem,4vw,3rem),calc((100vw-88rem)/2+3rem))] pr-6 text-indigo lg:py-14">
-      <h1 class="font-extrabold">
-        <span class="block text-2xl font-bold md:text-3xl">Trường THPT</span>
-        <span class="mt-2 block whitespace-nowrap text-[clamp(5rem,32vw,10rem)] leading-[1.06] tracking-[-0.035em] [font-stretch:74%] lg:text-[clamp(6rem,10.4vw,10.5rem)]">Quỳnh<br />Lưu 3</span>
-      </h1>
+  <section aria-labelledby="ten-truong" class="relative overflow-hidden bg-gradient-to-br from-soft via-white to-mist">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      <span class="absolute -left-44 -top-44 size-80 rounded-full bg-brand/7 lg:size-88"></span>
+      <span class="absolute -left-32 -top-32 size-56 rounded-full bg-brand/8 lg:size-64"></span>
+      <span class="disc absolute left-[calc(56vw-2.75rem)] bg-sky"></span>
+      <span class="disc absolute left-[56vw] bg-[linear-gradient(115deg,#1b4881,#2a6fc0)]"></span>
+      <span class="stripes absolute right-[2vw] top-8 size-36 rounded-full max-lg:hidden"></span>
+      <span class="dots absolute bottom-24 right-3 h-44 w-32 max-lg:hidden"></span>
+    </div>
+    <div class="wrap relative grid items-center gap-x-12 gap-y-10 pb-28 pt-10 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:pb-32">
       <div>
-        <p class="max-w-md text-lg leading-relaxed text-indigo-deep">Dạy và học ở vùng ven biển Quỳnh Lương, nay là xã Quỳnh Anh, Nghệ An, từ năm {school.founded}.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href={url('/thoi-khoa-bieu')} class="btn btn-primary">Xem thời khóa biểu</a>
-          <a href={url('/tin-tuc/chu-de/tuyen-sinh')} class="btn border-[1.5px] border-indigo hover:bg-indigo hover:text-white">Tuyển sinh lớp 10</a>
+        <h1 id="ten-truong"><span class="eyebrow block text-lg lg:text-xl">{school.name}</span><span class="display-xl mt-2 block">Nơi khởi nguồn <br class="max-sm:hidden" />của tương lai</span></h1>
+        <p class="mt-4 max-w-md text-lg text-muted">Dạy và học ở vùng ven biển Quỳnh Lương, nay là xã Quỳnh Anh, Nghệ An, từ năm {school.founded}.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={url('/tin-tuc')} class="btn btn-primary"><ArrowRight size={18} aria-hidden="true" />Tin tức mới</a>
+          <a href={url('/gioi-thieu')} class="btn btn-outline">Giới thiệu trường</a>
+        </div>
+      </div>
+      <div class="relative">
+        <span aria-hidden="true" class="absolute -bottom-9 -left-9 size-36 rounded-full bg-blue/18 max-sm:hidden"></span>
+        <div class="relative aspect-[5/4] overflow-hidden rounded-2xl bg-mist shadow-lift">
+          {/* Wider than the box: the 5:4 crop scales the photo up. */}
+          <Picture media={hero} eager sizes="(min-width: 1280px) 48rem, (min-width: 1024px) 62vw, 126vw" class="hero-photo h-full w-full object-cover object-[47%_40%]" />
         </div>
       </div>
     </div>
-    <div class="relative aspect-[3/2] overflow-hidden lg:aspect-auto">
-      <Picture media={hero} eager sizes="(min-width: 1024px) 67vw, 100vw" class="hero-photo absolute inset-0 h-full w-full object-cover object-[47%_40%]" />
-    </div>
   </section>
 
-  <nav aria-label="Tra cứu nhanh" class="wrap">
-    <ul class="grid border-b border-line sm:grid-cols-2 lg:grid-cols-4">
-      {lookups.map((l) => (
-        <li class="group relative border-line py-6 pr-6 max-sm:border-t sm:max-lg:border-t lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
-          <a href={url(l.href)} class="stretched flex items-center justify-between font-display text-2xl font-bold transition-colors [font-stretch:82%] group-hover:text-brand">{l.label}<ArrowRight size={22} aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1" /></a>
-          {l.note && <p class="mt-1 line-clamp-2 text-sm text-muted">{l.note}</p>}
+  <nav aria-label="Tra cứu nhanh" class="wrap relative z-10 -mt-16">
+    <ul class="card grid shadow-lift sm:grid-cols-2 lg:grid-cols-4">
+      {lookups.map(({ icon: Icon, label, href, note }) => (
+        <li class="group relative flex gap-3.5 px-5 py-4 before:absolute before:border-line max-sm:before:inset-x-5 max-sm:before:top-0 max-sm:not-first:before:border-t sm:max-lg:nth-[n+3]:before:inset-x-5 sm:max-lg:nth-[n+3]:before:top-0 sm:max-lg:nth-[n+3]:before:border-t lg:py-5 lg:before:inset-y-5 lg:before:left-0 lg:not-first:before:border-l">
+          <Icon size={24} aria-hidden="true" class="mt-0.5 shrink-0 text-brand" />
+          <div><a href={url(href)} class="stretched font-bold transition-colors group-hover:text-brand">{label}</a>{note && <p class="mt-0.5 text-sm text-muted">{note}</p>}</div>
         </li>
       ))}
     </ul>
   </nav>
 
-  <section aria-labelledby="tin-moi" class="wrap mt-16 md:mt-24">
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-4">
-      <h2 id="tin-moi" class="display-lg">Tin mới</h2>
-      <a href={url('/tin-tuc')} class="link py-2">Tất cả tin</a>
-    </div>
-    <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      {lead && (
-        <article class="group relative">
-          <div class="aspect-[3/2] overflow-hidden bg-mist"><Picture media={lead.cover!} alt="" sizes="(min-width: 1024px) 50vw, 100vw" class="h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" /></div>
-          <h3 class="display-md mt-5 transition-colors group-hover:text-brand"><a href={articleUrl(lead)} class="stretched">{lead.title}</a></h3>
-          <p class="mt-3 max-w-2xl text-lg text-muted">{lead.excerpt}</p>
-          <p class="mt-3 text-sm text-muted"><time datetime={lead.date ?? undefined}>{formatDate(lead.date)}</time> – {topics[topicOf(lead)].label}</p>
-        </article>
-      )}
-      <ul class="divide-y divide-line border-line max-lg:border-t">
-        {latest.map((a) => <li class="py-5 lg:first:pt-0"><ArticleCard article={a} variant="row" /></li>)}
-      </ul>
+  <section aria-labelledby="tin-moi" class="-mt-16 bg-soft pb-16 pt-32 md:pb-20 md:pt-34">
+    <div class="wrap">
+      <SectionHead id="tin-moi" title="Tin tức & sự kiện" caps text="Chuyện dạy, chuyện học và hoạt động của thầy trò trong trường." link={{ label: 'Xem tất cả', href: '/tin-tuc' }} />
+      <div class="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1.36fr)_minmax(0,1fr)]">
+        {lead && (
+          <article class="card card-link group relative flex flex-col overflow-hidden">
+            <div class="aspect-[3/2] overflow-hidden bg-mist lg:aspect-auto lg:min-h-80 lg:flex-1 lg:basis-0"><Picture media={lead.cover!} alt="" sizes="(min-width: 1024px) 45rem, 100vw" class="h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" /></div>
+            <div class="p-5 md:p-6">
+              <h3 class="display-md transition-colors group-hover:text-brand"><a href={articleUrl(lead)} class="stretched">{lead.title}</a></h3>
+              <p class="mt-2 line-clamp-2 text-muted">{lead.excerpt}</p>
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+                <p class="flex items-center gap-2"><CalendarDays size={16} aria-hidden="true" /><time datetime={lead.date ?? undefined}>{formatDate(lead.date)}</time></p>
+                <p class="tag">{topics[topicOf(lead)].label}</p>
+              </div>
+            </div>
+          </article>
+        )}
+        <ul class="grid auto-rows-fr gap-4">
+          {latest.map((a) => <li><ArticleCard article={a} variant="row" /></li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
   {awardsArticle && (
-    <section aria-labelledby="hoc-sinh-gioi" class="on-dark mt-20 bg-indigo text-white md:mt-28">
-      <div class="wrap grid gap-x-16 gap-y-10 py-14 md:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
-        <h2 id="hoc-sinh-gioi" class="flex flex-wrap items-end gap-x-8 gap-y-2">
-          <span class="block text-[clamp(8rem,24vw,20rem)] font-extrabold leading-[.8] tracking-[-0.05em] text-sun [font-stretch:70%]">41</span>
-          <span class="display-md max-w-[13ch] pb-1">giải học sinh giỏi cấp tỉnh năm học 2026–2027</span>
-        </h2>
-        <div>
-          <dl class="border-t border-white/30">
-            {awards.map(([label, n]) => (
-              <div class="flex items-baseline justify-between border-b border-white/30 py-3"><dt class="text-lg">{label}</dt><dd class="font-display text-4xl font-bold tabular-nums [font-stretch:78%]">{n}</dd></div>
-            ))}
-          </dl>
-          <a href={articleUrl(awardsArticle)} class="btn btn-light mt-7">Đọc bài vinh danh</a>
+    <section aria-labelledby="hoc-sinh-gioi" class="band on-dark">
+      <div class="wrap grid items-center gap-x-14 gap-y-10 py-14 md:py-18 lg:grid-cols-2">
+        <div class="mx-auto flex items-center justify-center gap-2 text-center sm:gap-4">
+          <Laurel class="h-40 shrink-0 text-white/22 sm:h-52" />
+          <div>
+            <h2 id="hoc-sinh-gioi"><span class="block text-7xl leading-none text-gold sm:text-8xl">41</span><span class="mt-3 block max-w-[17ch] text-lg leading-snug sm:max-w-[23ch] sm:text-xl">giải học sinh giỏi cấp tỉnh năm học 2026–2027</span></h2>
+            <a href={articleUrl(awardsArticle)} class="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[.9375rem] font-semibold text-gold underline-offset-4 hover:underline">Đọc bài vinh danh</a>
+          </div>
+          <Laurel class="h-40 shrink-0 -scale-x-100 text-white/22 sm:h-52" />
         </div>
+        <ul class="grid grid-cols-2 gap-3 sm:gap-4">
+          {awards.map(([Icon, label, n]) => (
+            <li class="flex items-start gap-3 rounded-xl border border-white/20 bg-white/10 p-4 sm:gap-4 sm:p-6">
+              <Icon size={34} stroke-width={1.75} aria-hidden="true" class="mt-0.5 shrink-0 text-gold max-sm:size-7" />
+              <p><span class="block text-3xl font-bold leading-none tabular-nums text-gold sm:text-4xl">{n}</span> <span class="mt-1.5 block text-[.9375rem] leading-snug text-white/95">{label}</span></p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
 
   {life.length === 5 && (
-    <section aria-labelledby="san-truong" class="wrap mt-20 md:mt-28">
-      <h2 id="san-truong" class="display-lg">Đời sống ở trường</h2>
-      <ul class="mt-8 grid gap-3 md:auto-rows-[17rem] md:grid-cols-12">
+    <section aria-labelledby="san-truong" class="wrap py-16 md:py-20">
+      <SectionHead id="san-truong" eyebrow="Đời sống học đường" title="Hoạt động phong trào" caps link={{ label: 'Xem thư viện ảnh', href: '/hinh-anh' }} />
+      <ul class="mt-7 grid gap-3 md:auto-rows-[15.5rem] md:grid-cols-12">
         {life.map(({ article: a, media }, i) => (
-          <li class:list={['on-dark group relative overflow-hidden bg-indigo max-md:aspect-[3/2]', spans[i]]}>
-            <Picture media={media} alt="" sizes={i === 0 || i === 4 ? '(min-width: 768px) 58vw, 100vw' : '(min-width: 768px) 42vw, 100vw'} class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-indigo-deep/95 via-indigo-deep/75 to-transparent px-5 pb-5 pt-20 text-white">
-              <h3 class:list={['line-clamp-3', i === 0 ? 'text-2xl md:text-3xl' : 'text-xl']}><a href={articleUrl(a)} class="stretched">{a.title}</a></h3>
+          <li class:list={['on-dark group relative overflow-hidden rounded-xl bg-navy max-md:aspect-[3/2]', spans[i]]}>
+            <Picture media={media} alt="" sizes={i === 0 || i === 4 ? '(min-width: 1280px) 45rem, (min-width: 768px) 58vw, 100vw' : '(min-width: 1280px) 32rem, (min-width: 768px) 42vw, 100vw'} class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/70 to-transparent px-5 pb-4 pt-20 text-white">
+              <h3 class:list={['line-clamp-3', i === 0 ? 'text-xl md:text-2xl' : 'text-base md:text-lg']}><a href={articleUrl(a)} class="stretched">{a.title}</a></h3>
             </div>
           </li>
         ))}
@@ -128,40 +149,43 @@ const spans = ['md:col-span-7 md:row-span-2', 'md:col-span-5', 'md:col-span-5', 
     </section>
   )}
 
-  <section aria-labelledby="lich-su" class="mt-20 bg-mist md:mt-28">
-    <Picture media={assembly} sizes="100vw" class="aspect-[3/2] w-full object-cover object-[50%_62%] md:aspect-[5/2]" />
-    <div class="wrap py-14 md:py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="lich-su" class="display-lg max-w-[16ch]">Từ ba dãy nhà cấp 4 đến hơn 2.000 học sinh</h2>
-        <a href={url('/lich-su')} class="link py-2">Đọc lịch sử nhà trường</a>
-      </div>
-      <ol tabindex="0" aria-label="Các mốc chính, cuộn ngang để xem hết" class="mt-10 flex snap-x gap-8 overflow-x-auto pb-6 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:pb-0">
+  <section aria-labelledby="lich-su" class="bg-mist">
+    <Picture media={assembly} sizes="100vw" class="aspect-[3/2] w-full object-cover object-[50%_62%] md:aspect-[27/10]" />
+    <div class="wrap py-14 md:py-18">
+      <SectionHead id="lich-su" eyebrow="Lịch sử & quy mô" title="Từ ba dãy nhà cấp 4 đến ngôi trường hơn 2.000 học sinh" link={{ label: 'Xem lịch sử nhà trường', href: '/lich-su' }} class="[&>div]:max-w-2xl" />
+      <ol class="mt-9 grid lg:grid-cols-5">
         {milestones.map((m) => (
-          <li class="w-64 shrink-0 snap-start border-t-2 border-indigo pt-4 lg:w-auto">
-            <p class="font-display text-6xl font-extrabold tracking-tight text-indigo [font-stretch:72%] xl:text-7xl">{m.year}</p>
-            <h3 class="mt-3 text-xl">{m.title}</h3>
-            <p class="mt-1.5 text-muted">{m.text}</p>
+          <li class="relative pb-8 pl-9 before:absolute before:bottom-0 before:left-[7px] before:top-2 before:w-0.5 before:bg-[#b9cee6] last:pb-0 last:before:hidden lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-9 lg:before:inset-x-0 lg:before:bottom-auto lg:before:top-[7px] lg:before:h-0.5 lg:before:w-auto lg:last:before:block">
+            <span aria-hidden="true" class="absolute left-0 top-2 size-4 rounded-full border-[3px] border-navy bg-white lg:top-0"></span>
+            <p class="text-2xl font-bold leading-tight text-navy md:text-[1.75rem]">{m.year}</p>
+            <h3 class="mt-1.5 text-base">{m.title}</h3>
+            <p class="mt-1 text-[.9375rem] text-muted">{m.text}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section aria-labelledby="bia-da" class="wrap mt-20 grid gap-x-12 gap-y-8 md:mt-28 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center">
-    <Picture media={stone} sizes="(min-width: 768px) 55vw, 100vw" class="h-auto w-full" />
+  <section aria-labelledby="bia-da" class="wrap grid gap-x-14 gap-y-8 py-16 md:py-22 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center">
+    <Picture media={stone} sizes="(min-width: 1280px) 42rem, (min-width: 1024px) 55vw, 100vw" class="h-auto w-full rounded-xl" />
     <div>
-      <h2 id="bia-da" class="display-lg">Nơi khởi nguồn của tương lai</h2>
-      <p class="mt-5 max-w-md text-lg text-muted">Dòng chữ khắc trên bia đá trong sân trường.</p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href={url('/gioi-thieu')} class="btn btn-dark">Giới thiệu trường</a>
+      <h2 id="bia-da" class="display-lg">Dòng chữ trên bia đá</h2>
+      <p class="mt-4 text-lg text-muted">Tấm bia trong sân trường khắc câu “{motto.text}”. Năm học 2025–2026, trường có 42 lớp với 2.032 học sinh.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={url('/lich-su')} class="btn btn-dark"><ArrowRight size={18} aria-hidden="true" />Lịch sử trường</a>
         <a href={url('/thanh-tich')} class="btn btn-outline">Thành tích</a>
       </div>
     </div>
   </section>
 </Base>
 <style>
+  .disc { width: min(80vw, 75rem); aspect-ratio: 1; top: 44%; translate: 0 -50%; border-radius: 50%; }
+  .dots { background: radial-gradient(circle, rgb(255 255 255 / .4) 1.6px, transparent 1.7px) 0 0 / 20px 20px; }
+  .stripes { background: repeating-linear-gradient(135deg, rgb(255 255 255 / .28) 0 1.5px, transparent 1.5px 9px); }
+  /* Stacked layout: the disc sits behind the photo instead of beside the text. */
+  @media (max-width: 63.99rem) { .disc { width: 120vw; top: auto; bottom: -38vw; translate: none; } }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-photo { animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    @keyframes settle { from { transform: scale(1.07); } }
+    .hero-photo { animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    @keyframes settle { from { transform: scale(1.05); } }
   }
 </style>

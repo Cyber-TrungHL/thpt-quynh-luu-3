@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight, Link, Share2 } from '@lucide/astro';
+import { ArrowLeft, ArrowRight, CalendarDays, Link, Share2 } from '@lucide/astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import Attachments from '@/components/news/Attachments.astro';
 import Gallery from '@/components/news/Gallery.astro';
@@ -47,32 +47,38 @@ const neighbours = [
 <Base title={a.title} description={description} image={a.cover?.src} type="article" published={a.date}>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   <article>
-    <header class="wrap pt-8 md:pt-12">
-      <nav aria-label="Đường dẫn" class="text-sm text-muted">
-        <ol class="flex flex-wrap gap-x-2">
-          {crumbs.map((c, i) => (
-            <li class="flex gap-x-2"><a href={url(c.href)} class="py-1 hover:text-brand hover:underline">{c.label}</a>{i < crumbs.length - 1 && <span aria-hidden="true" class="py-1">/</span>}</li>
-          ))}
-        </ol>
-      </nav>
-      <h1 class:list={['mt-5 max-w-[30ch] md:mt-8', a.title.length > 70 ? 'text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.12]' : 'display-lg']}>{a.title}</h1>
-      {a.date && <p class="mt-5 text-muted">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
+    <header class="relative overflow-hidden border-b border-line bg-gradient-to-r from-soft to-mist">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 max-sm:hidden">
+        <span class="absolute -right-24 -top-40 size-96 rounded-full bg-sky"></span>
+        <span class="absolute -right-10 -top-28 size-72 rounded-full bg-blue/15"></span>
+      </div>
+      <div class="wrap relative pb-8 pt-6 md:pb-11 md:pt-9">
+        <nav aria-label="Đường dẫn" class="text-sm text-muted">
+          <ol class="flex flex-wrap gap-x-2">
+            {crumbs.map((c, i) => (
+              <li class="flex gap-x-2"><a href={url(c.href)} class="py-1 hover:text-brand hover:underline">{c.label}</a>{i < crumbs.length - 1 && <span aria-hidden="true" class="py-1">/</span>}</li>
+            ))}
+          </ol>
+        </nav>
+        <h1 class:list={['mt-3 max-w-[56rem] md:mt-4', a.title.length > 70 ? 'text-[clamp(1.5rem,2.7vw,2.125rem)] leading-[1.3]' : 'display-lg']}>{a.title}</h1>
+        {a.date && <p class="mt-4 flex items-center gap-2 text-[.9375rem] text-muted"><CalendarDays size={17} aria-hidden="true" /><span>Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></span></p>}
+      </div>
     </header>
-    <div class="wrap mt-8 grid gap-x-16 gap-y-16 md:mt-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div class="wrap grid gap-x-12 gap-y-14 py-8 md:py-12 lg:grid-cols-[minmax(0,1fr)_23rem]">
       <div class="min-w-0 space-y-10">
         {lead && (
-          <a href={url(lead.src)} data-lightbox data-w={lead.w} data-h={lead.h} data-caption={lead.alt || undefined} aria-label={`Phóng to ảnh 1 trên ${zoomable}${lead.alt ? `: ${lead.alt}` : ''}`} style={`max-width:${lead.w}px`} class="block bg-mist">
+          <a href={url(lead.src)} data-lightbox data-w={lead.w} data-h={lead.h} data-caption={lead.alt || undefined} aria-label={`Phóng to ảnh 1 trên ${zoomable}${lead.alt ? `: ${lead.alt}` : ''}`} style={`max-width:${lead.w}px`} class="block overflow-hidden rounded-xl bg-mist">
             <Picture media={lead} alt="" eager sizes="(min-width: 1024px) 56rem, 100vw" class="h-auto w-full" />
           </a>
         )}
         {body.html && <div class="prose" set:html={body.html} />}
         {a.flags.includes('personal-data') && (
-          <p class="max-w-2xl bg-mist p-5">Bài này có thêm thông tin cá nhân nên phần đó không đăng ở đây. Nếu cần tra cứu, xin gọi trường theo số <a href={school.phoneHref} class="link">{school.phone}</a>.</p>
+          <p class="max-w-2xl rounded-xl bg-mist p-5">Bài này có thêm thông tin cá nhân nên phần đó không đăng ở đây. Nếu cần tra cứu, xin gọi trường theo số <a href={school.phoneHref} class="link">{school.phone}</a>.</p>
         )}
         <Attachments files={a.attachments} />
         {gallery.length > 0 && (
           <section aria-labelledby={gallery.length > 1 ? 'anh' : undefined}>
-            {gallery.length > 1 && <h2 id="anh" class="mb-4 text-2xl">{gallery.length} ảnh</h2>}
+            {gallery.length > 1 && <h2 id="anh" class="mb-4 text-xl">{gallery.length} ảnh</h2>}
             <Gallery images={gallery} offset={zoomable - gallery.length} total={zoomable} />
           </section>
         )}
@@ -84,25 +90,25 @@ const neighbours = [
         </div>
       </div>
       {more.length > 0 && (
-        <aside aria-labelledby="cung-chu-de" class="border-t-2 border-ink pt-5 lg:self-start">
-          <h2 id="cung-chu-de" class="text-2xl">Cùng chủ đề</h2>
-          <ul class="mt-2 divide-y divide-line">
-            {more.map((b) => <li class="py-5"><ArticleCard article={b} variant="row" showTopic={false} /></li>)}
+        <aside aria-labelledby="cung-chu-de" class="lg:self-start">
+          <h2 id="cung-chu-de" class="text-xl">Cùng chủ đề</h2>
+          <ul class="mt-4 grid gap-4">
+            {more.map((b) => <li><ArticleCard article={b} variant="row" showTopic={false} /></li>)}
           </ul>
-          <a href={url(topicPath(topicOf(a)))} class="link inline-block py-2.5">Tất cả tin {topic.label}</a>
+          <a href={url(topicPath(topicOf(a)))} class="link mt-3 inline-flex min-h-11 items-center">Tất cả tin {topic.label}</a>
         </aside>
       )}
     </div>
   </article>
   {neighbours.length > 0 && (
-    <nav aria-label="Bài trước và bài sau" class="wrap mt-16">
-      <ul class="grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line max-md:divide-y max-md:divide-line">
+    <nav aria-label="Bài trước và bài sau" class="border-t border-line bg-soft">
+      <ul class="wrap grid gap-4 py-10 md:grid-cols-2 md:gap-6 md:py-14">
         {neighbours.map((n) => (
-          <li class:list={['group relative py-6', n.rel === 'prev' ? 'md:col-start-2 md:pl-8 md:text-right' : 'md:pr-8']}>
+          <li class:list={['card card-link group relative p-5 md:p-6', n.rel === 'prev' && 'md:col-start-2 md:text-right']}>
             <p class:list={['flex items-center gap-2 text-sm text-muted', n.rel === 'prev' && 'md:justify-end']}>
               {n.rel === 'next' && <ArrowLeft size={18} aria-hidden="true" />}{n.label}{n.rel === 'prev' && <ArrowRight size={18} aria-hidden="true" />}
             </p>
-            <a href={articleUrl(n.article)} rel={n.rel} class="stretched mt-1 block font-display text-xl font-bold leading-snug transition-colors [font-stretch:85%] group-hover:text-brand">{n.article.title}</a>
+            <a href={articleUrl(n.article)} rel={n.rel} class="stretched mt-1.5 block font-bold leading-snug transition-colors group-hover:text-brand">{n.article.title}</a>
           </li>
         ))}
       </ul>

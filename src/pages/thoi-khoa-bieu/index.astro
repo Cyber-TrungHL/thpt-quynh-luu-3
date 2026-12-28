@@ -22,18 +22,18 @@ const showsPhotos = current.some((c) => !c.article.attachments.length && c.photo
 <Base title="Thời khóa biểu" description="Thời khóa biểu mới nhất và các thời khóa biểu trước của Trường THPT Quỳnh Lưu 3, Nghệ An.">
   <PageHeader title="Thời khóa biểu" />
   {!newest && (
-    <div class="wrap pt-10">
+    <div class="wrap py-16 md:py-24">
       <h2 class="display-md">Chưa có thời khóa biểu nào</h2>
       <p class="mt-4 max-w-2xl text-lg text-muted">Học sinh và phụ huynh có thể hỏi giáo viên chủ nhiệm hoặc gọi trường theo số <a href={school.phoneHref} class="link whitespace-nowrap">{school.phone}</a>.</p>
     </div>
   )}
-  <div class:list={['wrap grid gap-3 pt-8 md:pt-12', current.length > 1 && 'lg:grid-cols-2']}>
+  <div class:list={['wrap grid gap-6 py-10 md:py-14', current.length > 1 && 'lg:grid-cols-2', !newest && 'hidden']}>
     {current.map(({ article: a, body, photos }) => (
       <section class="min-w-0">
-        <div class:list={['grid gap-x-16 gap-y-8 bg-sky p-6 text-indigo-deep sm:p-10 lg:p-14', current.length === 1 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end']}>
+        <div class:list={['band on-dark grid gap-x-16 gap-y-7 rounded-2xl p-6 sm:p-9 lg:p-11', current.length === 1 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center']}>
           <div>
-            <h2 class="text-[clamp(2rem,4.4vw,4rem)] leading-[1.1] text-indigo"><a href={articleUrl(a)} class="decoration-2 underline-offset-8 hover:underline">{a.title}</a></h2>
-            {a.date && <p class="mt-4 text-lg">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
+            <h2 class="display-lg"><a href={articleUrl(a)} class="decoration-2 underline-offset-8 transition-colors hover:text-gold hover:underline">{a.title}</a></h2>
+            {a.date && <p class="mt-3 font-medium text-gold">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
           </div>
           {a.attachments.length > 0 && (
             <ul class="space-y-6">
@@ -42,7 +42,7 @@ const showsPhotos = current.some((c) => !c.article.attachments.length && c.photo
                   <p class="font-medium [overflow-wrap:anywhere]">{f.name}</p>
                   <div class="mt-3 flex flex-wrap gap-3">
                     <a href={url(f.url)} download class="btn btn-primary"><Download size={20} aria-hidden="true" />Tải về ({fileKind(f)})<span class="sr-only"> tệp {f.name}</span></a>
-                    {viewerUrl(f) && <a href={viewerUrl(f)} target="_blank" rel="noopener" class="btn border-[1.5px] border-indigo hover:bg-indigo hover:text-white"><Eye size={20} aria-hidden="true" />Xem trên trình duyệt<span class="sr-only"> tệp {f.name} (mở tab mới)</span></a>}
+                    {viewerUrl(f) && <a href={viewerUrl(f)} target="_blank" rel="noopener" class="btn btn-light"><Eye size={20} aria-hidden="true" />Xem trên trình duyệt<span class="sr-only"> tệp {f.name} (mở tab mới)</span></a>}
                   </div>
                 </li>
               ))}
@@ -59,17 +59,18 @@ const showsPhotos = current.some((c) => !c.article.attachments.length && c.photo
     ))}
   </div>
   {older.length > 0 && (
-    <section class="wrap mt-16 md:mt-24">
-      <h2 class="display-md">Các thời khóa biểu trước</h2>
+    <section aria-labelledby="truoc-day" class="bg-soft">
+     <div class="wrap py-14 md:py-20">
+      <h2 id="truoc-day" class="display-lg">Các thời khóa biểu trước</h2>
       {years.map((year) => (
-        <div class="mt-8 grid gap-x-12 gap-y-2 border-t-2 border-ink pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-          <h3 class="text-xl">{year ? `Năm học ${year.replace('-', '–')}` : 'Chưa rõ năm học'}</h3>
-          <ul class="divide-y divide-line">
+        <div class="mt-7 grid gap-x-10 gap-y-3 lg:grid-cols-[13rem_minmax(0,1fr)]">
+          <h3 class="text-lg lg:pt-4.5">{year ? `Năm học ${year.replace('-', '–')}` : 'Chưa rõ năm học'}</h3>
+          <ul class="card divide-y divide-line px-4 sm:px-6">
             {older.filter((a) => schoolYear(a) === year).map((a) => (
               <li class="grid items-center gap-x-6 py-2 sm:grid-cols-[1fr_auto]">
                 <div>
-                  <a href={articleUrl(a)} class="flex min-h-11 items-center font-semibold hover:text-brand hover:underline">{a.title}</a>
-                  {a.date && <p class="-mt-1.5 pb-1 text-sm text-muted">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
+                  <a href={articleUrl(a)} class="block py-[.6875rem] font-semibold leading-snug hover:text-brand hover:underline">{a.title}</a>
+                  {a.date && <p class="-mt-2 pb-2 text-sm text-muted">Đăng ngày <time datetime={a.date}>{formatDate(a.date)}</time></p>}
                 </div>
                 {a.attachments.length > 0 && (
                   <ul class="flex flex-wrap gap-x-5 [overflow-wrap:anywhere]">
@@ -81,6 +82,7 @@ const showsPhotos = current.some((c) => !c.article.attachments.length && c.photo
           </ul>
         </div>
       ))}
+     </div>
     </section>
   )}
   {showsPhotos && <Lightbox />}

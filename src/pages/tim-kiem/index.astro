@@ -4,48 +4,50 @@ import SearchField from '@/components/news/SearchField.astro';
 import Base from '@/layouts/Base.astro';
 import { topics } from '@/lib/articles';
 import { topicPath } from '@/lib/news';
-import { nav, school, url } from '@/lib/site';
+import { pages, school, url } from '@/lib/site';
 ---
 <Base title="Tìm kiếm" description="Tìm tin tức, thông báo và thời khóa biểu của Trường THPT Quỳnh Lưu 3.">
   <PageHeader title="Tìm kiếm" />
-  <div class="wrap grid gap-x-16 gap-y-12 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
-    <div class="min-w-0">
-      <SearchField label="Nhập từ khóa, có dấu hoặc không dấu">
-        <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <label for="chu-de" class="font-medium">Chủ đề</label>
-          <select id="chu-de" name="chu-de" class="min-h-12 border border-ink bg-white px-3">
-            <option value="">Tất cả</option>
-            {Object.entries(topics).map(([slug, t]) => <option value={slug}>{t.label}</option>)}
-          </select>
+  <div class="bg-soft">
+    <div class="wrap grid gap-x-12 gap-y-12 pb-16 pt-8 md:pb-24 md:pt-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div class="min-w-0">
+        <SearchField label="Nhập từ khóa, có dấu hoặc không dấu">
+          <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <label for="chu-de" class="font-medium">Chủ đề</label>
+            <select id="chu-de" name="chu-de" class="min-h-11 rounded-lg border border-[#8295ad] bg-white px-3">
+              <option value="">Tất cả</option>
+              {Object.entries(topics).map(([slug, t]) => <option value={slug}>{t.label}</option>)}
+            </select>
+          </div>
+        </SearchField>
+        <noscript><p class="mt-6 rounded-xl bg-mist p-5">Trình duyệt đang tắt JavaScript nên chưa tìm được. Có thể xem <a href={url('/tin-tuc')} class="link">tất cả tin</a>.</p></noscript>
+        <p id="search-status" aria-live="polite" class="mt-7 min-h-7 font-medium"></p>
+        <ol id="search-results" class="mt-3 grid gap-4"></ol>
+        <button type="button" id="search-more" hidden class="btn btn-outline mt-8">Xem thêm kết quả</button>
+        <div id="search-empty" hidden class="mt-2 max-w-2xl text-muted">
+          <p>Thử dùng ít từ hơn, kiểm tra lại chính tả hoặc chọn chủ đề “Tất cả”. Nếu vẫn chưa thấy, gọi trường theo số <a href={school.phoneHref} class="link whitespace-nowrap">{school.phone}</a>.</p>
         </div>
-      </SearchField>
-      <noscript><p class="mt-6 bg-mist p-5">Trình duyệt đang tắt JavaScript nên chưa tìm được. Có thể xem <a href={url('/tin-tuc')} class="link">tất cả tin</a>.</p></noscript>
-      <p id="search-status" aria-live="polite" class="mt-8 min-h-7 text-lg"></p>
-      <ol id="search-results" class="mt-2 divide-y divide-line"></ol>
-      <button type="button" id="search-more" hidden class="btn btn-outline mt-8">Xem thêm kết quả</button>
-      <div id="search-empty" hidden class="mt-2 max-w-2xl text-muted">
-        <p>Thử dùng ít từ hơn, kiểm tra lại chính tả hoặc chọn chủ đề “Tất cả”. Nếu vẫn chưa thấy, gọi trường theo số <a href={school.phoneHref} class="link whitespace-nowrap">{school.phone}</a>.</p>
       </div>
+      <nav aria-labelledby="muc-chinh" class="card p-5 md:p-6 lg:self-start">
+        <h2 id="muc-chinh" class="text-lg">Xem theo mục</h2>
+        <ul class="mt-2">
+          {[...Object.entries(topics).map(([slug, t]) => ({ label: t.label, href: topicPath(slug) })), ...pages.filter((p) => p.href !== '/' && !p.href.startsWith('/tin-tuc'))].map((l) => (
+            <li><a href={url(l.href)} class="flex min-h-11 items-center hover:text-brand hover:underline">{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
-    <nav aria-labelledby="muc-chinh" class="border-t-2 border-ink pt-5 lg:self-start">
-      <h2 id="muc-chinh" class="text-xl">Xem theo mục</h2>
-      <ul class="mt-2">
-        {[...Object.entries(topics).map(([slug, t]) => ({ label: t.label, href: topicPath(slug) })), ...nav.filter((n) => !n.children && !n.href.startsWith('/tin-tuc'))].map((l) => (
-          <li><a href={url(l.href)} class="flex min-h-11 items-center hover:text-brand hover:underline">{l.label}</a></li>
-        ))}
-      </ul>
-    </nav>
   </div>
   <template id="search-result">
-    <li class="group relative py-6">
-      <h2 class="text-[1.375rem] transition-colors group-hover:text-brand"><a class="stretched"></a></h2>
-      <p data-excerpt class="mt-2 max-w-3xl text-muted"></p>
+    <li class="card card-link group relative p-5">
+      <h2 class="text-lg leading-snug transition-colors group-hover:text-brand"><a class="stretched"></a></h2>
+      <p data-excerpt class="mt-1.5 line-clamp-3 max-w-3xl text-[.9375rem] text-muted"></p>
       <p data-meta class="mt-2 text-sm text-muted"></p>
     </li>
   </template>
 </Base>
 <style is:global>
-  #search-results mark { background: var(--color-sky); color: var(--color-ink); }
+  #search-results mark { border-radius: .2em; background: color-mix(in srgb, var(--color-gold) 65%, white); color: var(--color-ink); }
 </style>
 <script>
   import { foldWords } from '@/lib/text';

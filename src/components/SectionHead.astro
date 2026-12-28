@@ -1,0 +1,14 @@
+---
+/* Heading row of a section: optional red label, title, one line of text, and a link on the right. */
+import { url } from '@/lib/site';
+interface Props { id: string; title: string; eyebrow?: string; text?: string; link?: { label: string; href: string }; caps?: boolean; class?: string }
+const { id, title, eyebrow, text, link, caps = false, class: cls } = Astro.props;
+---
+<div class:list={['flex flex-wrap items-end justify-between gap-x-8 gap-y-2', cls]}>
+  <div>
+    {eyebrow && <p class="eyebrow mb-1">{eyebrow}</p>}
+    <h2 id={id} class:list={['display-lg', caps && 'uppercase']}>{title}</h2>
+    {text && <p class="mt-1.5 text-muted">{text}</p>}
+  </div>
+  {link && <a href={url(link.href)} class="link inline-flex min-h-11 items-center">{link.label}</a>}
+</div>

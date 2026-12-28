@@ -1,71 +1,89 @@
 ---
-import { ChevronDown, Menu, Search, X } from '@lucide/astro';
+import { CalendarDays, ChevronDown, MapPin, Menu, MonitorPlay, Phone, Search, X } from '@lucide/astro';
+import FacebookIcon from '@/components/FacebookIcon.astro';
 import { nav, school, url } from '@/lib/site';
 const path = Astro.url.pathname.replace(/\/$/, '');
 const same = (href: string) => path === url(href).replace(/\/$/, '');
-// The most specific menu entry wins, so "Tuyển sinh" does not also light up "Tin tức".
+// The most specific menu entry wins, so "Tuyển sinh" does not also light up "Tin tức". The home page only matches itself.
 const all = nav.flatMap((n) => [n, ...(n.children ?? [])]);
-const best = all.filter((n) => same(n.href) || path.startsWith(url(n.href))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+const best = all.filter((n) => same(n.href) || (n.href !== '/' && path.startsWith(url(n.href)))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 const active = (item: (typeof nav)[number]) => [item, ...(item.children ?? [])].some((n) => n.href === best);
-const top = 'relative flex h-18 items-center gap-1 px-3.5 font-medium transition-colors hover:text-brand after:absolute after:inset-x-3.5 after:bottom-0 after:h-1';
+const top = 'relative flex h-13 items-center gap-1 px-4 text-[.9375rem] font-semibold transition-colors hover:text-brand after:absolute after:inset-x-1 after:bottom-0 after:h-[3px] after:rounded-t';
+const on = 'text-brand after:bg-brand';
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-white">
-  <div class="wrap flex h-18 items-center justify-between gap-4">
-    <a href={url('/')} class="flex items-center gap-3">
-      <img src={url('/media/brand/logo-192.webp')} alt="" width="48" height="48" class="h-12 w-12" />
-      <span class="font-display text-xl font-extrabold tracking-tight [font-stretch:85%]">THPT Quỳnh Lưu 3</span>
-    </a>
-    <div class="flex items-center">
-      <nav aria-label="Menu chính" class="hidden lg:block">
-        <ul class="flex items-center">
-          {nav.map((item) => (
-            <li class="group/nav relative" data-dropdown={item.children ? '' : undefined}>
-              {item.children ? (
-                <button type="button" aria-expanded="false" class:list={[top, active(item) && 'after:bg-brand']}>
-                  {item.label}<ChevronDown size={16} aria-hidden="true" class="transition-transform group-data-[open]/nav:rotate-180" />
-                </button>
-              ) : (
-                <a href={url(item.href)} aria-current={same(item.href) ? 'page' : undefined} class:list={[top, active(item) && 'after:bg-brand']}>{item.label}</a>
-              )}
-              {item.children && (
-                <ul class="on-dark invisible absolute left-0 top-full min-w-64 bg-indigo-deep py-3 text-white opacity-0 transition-[opacity,visibility] duration-150 group-data-[open]/nav:visible group-data-[open]/nav:opacity-100">
-                  {item.children.map((c) => (
-                    <li><a href={url(c.href)} aria-current={same(c.href) ? 'page' : undefined} class="block px-5 py-2.5 hover:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:text-sun">{c.label}</a></li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <a href={url('/tim-kiem')} class="grid h-12 w-12 place-items-center transition-colors hover:text-brand" aria-label="Tìm kiếm"><Search size={22} aria-hidden="true" /></a>
-      <button type="button" id="menu-open" class="-mr-3 grid h-12 w-12 place-items-center lg:hidden" aria-label="Mở menu" aria-haspopup="dialog"><Menu size={26} aria-hidden="true" /></button>
+{/* On large screens the first two rows scroll away and only the menu row stays: 2.5rem + 5rem. */}
+<header class="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--color-line)] lg:-top-30">
+  <div class="on-dark hidden bg-navy text-sm text-white lg:block">
+    <div class="wrap flex h-10 items-center justify-between gap-6">
+      <p class="flex items-center gap-2"><MapPin size={16} aria-hidden="true" />{school.name}, {school.address.charAt(0).toLowerCase() + school.address.slice(1)}</p>
+      <ul class="flex h-full items-center gap-5">
+        <li><a href={school.phoneHref} class="flex h-10 items-center gap-2 hover:text-gold"><Phone size={16} aria-hidden="true" /><span class="sr-only">Gọi trường: </span>{school.phone}</a></li>
+        <li><a href={school.facebook} class="grid h-10 w-8 place-items-center hover:text-gold" aria-label="Facebook Đoàn trường"><FacebookIcon size={17} /></a></li>
+        <li><a href={url('/tim-kiem')} class="-mr-2 grid h-10 w-8 place-items-center hover:text-gold" aria-label="Tìm kiếm"><Search size={17} aria-hidden="true" /></a></li>
+      </ul>
     </div>
   </div>
-</header>
-<dialog id="menu" aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-sky p-0 text-indigo-deep">
-  <div class="wrap flex h-18 items-center justify-between">
-    <p class="font-display text-xl font-extrabold tracking-tight [font-stretch:85%]">{school.short}</p>
-    <button type="button" id="menu-close" class="-mr-3 grid h-12 w-12 place-items-center" aria-label="Đóng menu"><X size={26} aria-hidden="true" /></button>
+  <div class="wrap flex h-18 items-center justify-between gap-4 lg:h-20">
+    <a href={url('/')} class="flex items-center gap-3">
+      <img src={url('/media/brand/logo-192.webp')} alt="" width="56" height="56" class="size-12 lg:size-14" />
+      <span class="leading-tight"><span class="block text-sm font-semibold lg:text-[.9375rem]">Trường THPT</span><span class="block text-xl font-bold tracking-tight lg:text-[1.375rem]">Quỳnh Lưu 3</span></span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a href={url('/thoi-khoa-bieu')} class="btn btn-outline max-lg:hidden"><CalendarDays size={18} aria-hidden="true" />Thời khóa biểu</a>
+      <a href={school.elearning} class="btn btn-primary max-lg:hidden"><MonitorPlay size={18} aria-hidden="true" />E-learning</a>
+      <a href={url('/tim-kiem')} class="-mr-3 grid size-12 place-items-center transition-colors hover:text-brand lg:hidden" aria-label="Tìm kiếm"><Search size={22} aria-hidden="true" /></a>
+      <button type="button" id="menu-open" class="-mr-3 grid size-12 place-items-center lg:hidden" aria-label="Mở menu" aria-haspopup="dialog"><Menu size={26} aria-hidden="true" /></button>
+    </div>
   </div>
-  <nav aria-label="Menu trên điện thoại" class="wrap pb-12 pt-2">
-    <ul>
+  <nav aria-label="Menu chính" class="hidden border-t border-line lg:block">
+    <ul class="wrap flex items-center justify-center">
       {nav.map((item) => (
-        <li class="border-t border-indigo-deep/35">
+        <li class="group/nav relative" data-dropdown={item.children ? '' : undefined}>
           {item.children ? (
-            <>
-              <p class="pt-4 font-display text-3xl font-bold [font-stretch:80%]">{item.label}</p>
-              <ul class="grid grid-cols-2 gap-x-4 pb-3 pt-1">
-                {item.children.map((c) => <li><a href={url(c.href)} aria-current={same(c.href) ? 'page' : undefined} class="flex min-h-11 items-center aria-[current=page]:font-bold aria-[current=page]:underline">{c.label}</a></li>)}
-              </ul>
-            </>
+            <button type="button" aria-expanded="false" class:list={[top, active(item) && on]}>
+              {item.label}<ChevronDown size={16} aria-hidden="true" class="transition-transform group-data-[open]/nav:rotate-180" />
+            </button>
           ) : (
-            <a href={url(item.href)} aria-current={same(item.href) ? 'page' : undefined} class="block py-4 font-display text-3xl font-bold [font-stretch:80%] aria-[current=page]:underline">{item.label}</a>
+            <a href={url(item.href)} aria-current={same(item.href) ? 'page' : undefined} class:list={[top, active(item) && on]}>{item.label}</a>
+          )}
+          {item.children && (
+            <ul class="card invisible absolute left-0 top-full min-w-60 p-2 opacity-0 transition-[opacity,visibility] duration-150 group-data-[open]/nav:visible group-data-[open]/nav:opacity-100">
+              {item.children.map((c) => (
+                <li><a href={url(c.href)} aria-current={same(c.href) ? 'page' : undefined} class="block rounded-lg px-4 py-2.5 text-[.9375rem] font-medium transition-colors hover:bg-mist hover:text-brand aria-[current=page]:font-semibold aria-[current=page]:text-brand">{c.label}</a></li>
+              ))}
+            </ul>
           )}
         </li>
       ))}
     </ul>
-    <p class="border-t border-indigo-deep/35 pt-5"><a href={school.phoneHref} class="inline-flex min-h-11 items-center font-semibold">Gọi trường: {school.phone}</a></p>
+  </nav>
+</header>
+<dialog id="menu" aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-white p-0 text-ink">
+  <div class="wrap flex h-18 items-center justify-between border-b border-line">
+    <p class="text-lg font-bold">{school.short}</p>
+    <button type="button" id="menu-close" class="-mr-3 grid size-12 place-items-center" aria-label="Đóng menu"><X size={26} aria-hidden="true" /></button>
+  </div>
+  <nav aria-label="Menu trên điện thoại" class="wrap pb-12 pt-2">
+    <ul class="divide-y divide-line">
+      {nav.map((item) => (
+        <li>
+          {item.children ? (
+            <>
+              <p class="pt-3.5 text-lg font-bold">{item.label}</p>
+              <ul class="grid grid-cols-2 gap-x-4 pb-3 pt-1">
+                {item.children.map((c) => <li><a href={url(c.href)} aria-current={same(c.href) ? 'page' : undefined} class="flex min-h-11 items-center text-muted aria-[current=page]:font-semibold aria-[current=page]:text-brand">{c.label}</a></li>)}
+              </ul>
+            </>
+          ) : (
+            <a href={url(item.href)} aria-current={same(item.href) ? 'page' : undefined} class="flex min-h-14 items-center text-lg font-bold aria-[current=page]:text-brand">{item.label}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="mt-5 grid gap-3">
+      <a href={school.elearning} class="btn btn-primary"><MonitorPlay size={18} aria-hidden="true" />E-learning</a>
+      <a href={school.phoneHref} class="btn btn-outline"><Phone size={18} aria-hidden="true" />Gọi trường: {school.phone}</a>
+    </div>
   </nav>
 </dialog>
 <script>

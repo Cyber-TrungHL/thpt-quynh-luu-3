@@ -5,7 +5,7 @@ import Picture from '@/components/Picture.astro';
 interface Props { media: Media; caption: string; mounted?: boolean; class?: string }
 const { media, caption, mounted = false, class: cls } = Astro.props;
 ---
-<figure class:list={['w-full', cls]} style={`max-width: calc(${media.w}px${mounted ? ' + 1.25rem' : ''})`}>
-  <Picture media={media} class={`h-auto w-full ${mounted ? 'bg-white p-2.5' : ''}`} />
+<figure class:list={['w-full', cls]} style={`max-width: calc(${media.w}px${mounted ? ' + 1.125rem' : ''})`}>
+  <Picture media={media} class={`h-auto w-full rounded-xl ${mounted ? 'border border-line bg-white p-2 shadow-card' : ''}`} />
   <figcaption class:list={['mt-2.5 max-w-sm text-pretty text-sm', !mounted && 'text-muted']}>{caption}</figcaption>
 </figure>

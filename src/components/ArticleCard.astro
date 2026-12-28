@@ -1,22 +1,35 @@
 ---
+import { CalendarDays } from '@lucide/astro';
 import { articleUrl, formatDate, topicOf, topics, type Article } from '@/lib/articles';
+import { url } from '@/lib/site';
 import Picture from './Picture.astro';
 interface Props { article: Article; variant?: 'standard' | 'row'; heading?: 'h2' | 'h3'; showTopic?: boolean; sizes?: string }
 const { article: a, variant = 'standard', heading: H = 'h3', showTopic = true, sizes = '(min-width: 1024px) 25rem, (min-width: 640px) 50vw, 100vw' } = Astro.props;
+const zoom = 'h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]';
 ---
-<article class:list={['group relative', variant === 'row' ? 'grid grid-cols-[1fr_7rem] gap-4 sm:grid-cols-[1fr_9rem]' : 'flex flex-col']}>
-  {a.cover && (
-    <div class:list={['overflow-hidden bg-mist', variant === 'row' ? 'order-2 aspect-[4/3] self-start' : 'mb-4 aspect-[3/2]']}>
-      <Picture media={a.cover} alt="" sizes={variant === 'row' ? '9rem' : sizes} class="h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" />
+{variant === 'row' ? (
+  <article class="card card-link group relative flex h-full items-center gap-4 p-4">
+    <div class="min-w-0 flex-1">
+      {a.date && <p class="text-[.8125rem] text-muted"><time datetime={a.date}>{formatDate(a.date)}</time></p>}
+      <H class="mt-0.5 line-clamp-3 text-base leading-snug tracking-normal transition-colors group-hover:text-brand"><a href={articleUrl(a)} class="stretched">{a.title}</a></H>
+      {showTopic && <p class="mt-1 text-[.8125rem] text-muted">{topics[topicOf(a)].label}</p>}
     </div>
-  )}
-  <div class:list={[variant === 'row' && !a.cover && 'col-span-2']}>
-    <H class:list={['transition-colors group-hover:text-brand', variant === 'row' ? 'text-lg leading-[1.25]' : 'text-[1.375rem] leading-[1.2]']}>
-      <a href={articleUrl(a)} class="stretched">{a.title}</a>
-    </H>
-    {variant === 'standard' && a.excerpt && <p class="mt-2 line-clamp-2 text-muted">{a.excerpt}</p>}
-    <p class="mt-2 text-sm text-muted">
-      {a.date && <time datetime={a.date}>{formatDate(a.date)}</time>}{a.date && showTopic && ' – '}{showTopic && topics[topicOf(a)].label}
-    </p>
-  </div>
-</article>
+    {a.cover && <div class="aspect-square w-22 shrink-0 overflow-hidden rounded-lg bg-mist"><Picture media={a.cover} alt="" sizes="6rem" class={zoom} /></div>}
+  </article>
+) : (
+  <article class="card card-link group relative flex h-full flex-col overflow-hidden">
+    <div class="aspect-[3/2] overflow-hidden bg-mist">
+      {a.cover
+        ? <Picture media={a.cover} alt="" sizes={sizes} class={zoom} />
+        : <div class="grid h-full place-items-center bg-gradient-to-br from-mist to-sky"><img src={url('/media/brand/logo-192.webp')} alt="" width="96" height="96" loading="lazy" class="size-24 opacity-90" /></div>}
+    </div>
+    <div class="flex flex-1 flex-col p-5">
+      <H class="line-clamp-3 text-lg leading-snug transition-colors group-hover:text-brand"><a href={articleUrl(a)} class="stretched">{a.title}</a></H>
+      {a.excerpt && <p class="mt-2 line-clamp-2 text-[.9375rem] text-muted">{a.excerpt}</p>}
+      <div class="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-4 text-[.8125rem] text-muted">
+        {a.date && <p class="flex items-center gap-1.5"><CalendarDays size={15} aria-hidden="true" /><time datetime={a.date}>{formatDate(a.date)}</time></p>}
+        {showTopic && <p class="tag">{topics[topicOf(a)].label}</p>}
+      </div>
+    </div>
+  </article>
+)}

@@ -37,204 +37,228 @@ const sizes = history.structured.sizeByYear.map(({ year, classes, pupils }) => {
 });
 const most = Math.max(...sizes.map((s) => s.count));
 
-// The negative margin lines the digits up with the text below: at this size their own side space shows.
-const giant = '-ml-[.035em] font-display font-extrabold leading-[.8] tracking-[-0.05em] [font-stretch:70%] text-[clamp(8rem,54vw,17rem)] md:text-[clamp(12rem,27vw,25rem)]';
-const large = 'font-display font-extrabold leading-[.85] tracking-[-0.04em] [font-stretch:70%] text-[clamp(5.5rem,11vw,10rem)]';
-const spread = 'grid gap-x-6 gap-y-8 md:grid-cols-12 md:items-end';
+/* One vertical line runs through all sections: a rail column, then the year, then the content. */
+const row = 'grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-5 md:grid-cols-[1.25rem_9rem_minmax(0,1fr)] md:gap-x-6 lg:grid-cols-[1.25rem_11rem_minmax(0,1fr)] lg:gap-x-8';
+// The circle sits on the rail, level with the middle of the year.
+const mark = 'relative font-bold leading-none tracking-tight before:absolute before:top-1/2 before:-left-10 before:size-5 before:-translate-y-1/2 before:rounded-full before:border-[3px] md:before:-left-11 lg:before:-left-13';
+const big = [mark, 'text-4xl md:text-5xl'];
+const small = [mark, 'text-3xl md:text-4xl'];
+const light = 'text-navy before:border-navy before:bg-white';
+const dark = 'text-gold before:border-gold before:bg-navy';
+const anchor = '-scroll-mt-6 lg:-scroll-mt-11';
+const entry = 'card p-4 sm:p-6';
+const withPhoto = 'grid items-center gap-5 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-8';
+const yearCell = 'pt-12 md:pt-16';
+const text = 'min-w-0 pt-4 max-md:col-start-2 md:pt-17';
+const body = [text, 'pb-12 md:pb-16'];
 ---
 <Base title="Lịch sử nhà trường" description="Lịch sử Trường THPT Quỳnh Lưu 3 từ phân hiệu tại xã Quỳnh Bảng năm 1974 đến nay, với ảnh tư liệu và quy mô trường qua các năm." image={gate.src}>
   <PageHeader title="Lịch sử nhà trường" intro="Từ phân hiệu ở xã Quỳnh Bảng năm 1974 đến ngôi trường 42 lớp, 2.032 học sinh trong năm học 2025–2026.">
-    <nav aria-label="Các mốc trong trang" class="py-3 md:-mx-2">
-      <ul class="grid grid-cols-6 items-center md:flex md:gap-x-2 lg:gap-x-5">
-        {chapters.map(([year, id]) => <li><a href={`#${id}`} class="flex min-h-11 items-center font-display text-xl font-bold md:px-2 md:text-2xl transition-colors [font-stretch:78%] hover:text-brand">{year}</a></li>)}
-        <li class="max-md:col-span-3"><a href="#quy-mo" class="flex min-h-11 items-center font-medium transition-colors hover:text-brand md:px-2">Quy mô trường</a></li>
-        <li class="max-md:col-span-3"><a href="#dia-diem" class="flex min-h-11 items-center font-medium transition-colors hover:text-brand md:px-2">Hai địa điểm</a></li>
+    <nav aria-label="Các mốc trong trang" class="pb-3 md:-mx-3">
+      <ul class="grid grid-cols-6 items-center md:flex">
+        {chapters.map(([year, id]) => <li><a href={`#${id}`} class="flex min-h-11 items-center font-bold tabular-nums transition-colors hover:text-brand md:px-3 md:text-lg">{year}</a></li>)}
+        <li class="max-md:col-span-3"><a href="#quy-mo" class="flex min-h-11 items-center font-medium transition-colors hover:text-brand md:px-3">Quy mô trường</a></li>
+        <li class="max-md:col-span-3"><a href="#dia-diem" class="flex min-h-11 items-center font-medium transition-colors hover:text-brand md:px-3">Hai địa điểm</a></li>
       </ul>
     </nav>
   </PageHeader>
 
-  <div class="bg-sky text-indigo-deep">
-    <section id="nam-1974" aria-labelledby="tieu-de-1974" class="-scroll-mt-6 wrap pt-12 md:pt-20">
-      <div class={spread}>
-        <p aria-hidden="true" class:list={[giant, 'text-indigo md:col-span-7']}>1974</p>
-        <div class="md:col-span-5">
-          <h2 id="tieu-de-1974" class="display-md"><span class="sr-only">1974: </span>Phân hiệu đầu tiên</h2>
-          <p class="mt-3 max-w-md text-lg">Tháng 10/1974, một phân hiệu của Trường THPT Quỳnh Lưu 2 mở tại xã Quỳnh Bảng. Phân hiệu hoạt động gần một năm thì trở thành trường riêng.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="nam-1975" aria-labelledby="tieu-de-1975" class="-scroll-mt-6 wrap pb-16 pt-16 md:pb-24 md:pt-28">
-      <div class={spread}>
-        <p aria-hidden="true" class:list={[giant, 'text-indigo md:col-span-7']}>1975</p>
-        <div class="md:col-span-5">
-          <h2 id="tieu-de-1975" class="display-md"><span class="sr-only">1975: </span>Thành lập trường</h2>
-          <p class="mt-3 max-w-md text-lg">Ngày 5/9/1975, UBND tỉnh Nghệ An ban hành Quyết định 936/QĐ-UBND thành lập Trường THPT Quỳnh Lưu 3. Trường chuyển về làng Văn Thống, xã Quỳnh Lương, trên một bãi cát trắng cạnh tỉnh lộ 537B.</p>
-          <p class="mt-3 max-w-md text-sm">Một số tài liệu khác của trường ghi cơ quan ban hành quyết định là UBND tỉnh Nghệ Tĩnh.</p>
-        </div>
-      </div>
-      <dl class="mt-12 grid grid-cols-2 gap-x-6 border-t-2 border-indigo md:mt-16 md:grid-cols-4">
-        {start.map(([n, label]) => (
-          <div class="flex flex-col-reverse justify-end py-5"><dt class="mt-2 text-lg">{label}</dt><dd class="font-display text-7xl font-extrabold leading-[.9] tracking-[-0.03em] text-indigo [font-stretch:72%] md:text-8xl">{n}</dd></div>
-        ))}
-      </dl>
-      <div class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12">
-        <Print media={photo('1975-20-11')} caption="Hoạt động kỷ niệm ngày 20/11/1975" mounted class="lg:col-span-4" />
-        <Print media={photo('nha-cap-4')} caption="Dãy phòng học cấp 4 mái ngói. Ảnh không ghi năm chụp." mounted class="sm:mt-24 lg:col-span-4 lg:col-start-5" />
-        <div class="sm:col-span-2 lg:col-span-3 lg:col-start-10 lg:self-end">
-          <p>Nhà trường được dựng lên nhờ đóng góp của bà con các xã trong vùng. Hiệu trưởng đầu tiên là thầy Hoàng Văn Tiếp.</p>
-          <h3 class="mt-6 border-t border-indigo pt-4 text-2xl">149 học sinh tốt nghiệp khóa đầu</h3>
-          <p class="mt-2">Năm học 1975–1976.</p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section id="nam-1985" aria-labelledby="tieu-de-1985" class="-scroll-mt-6 on-dark bg-indigo text-white">
-    <div class="wrap py-16 md:py-24">
-      <div class={spread}>
-        <p aria-hidden="true" class:list={[giant, 'text-sun md:col-span-7']}>1985</p>
-        <div class="md:col-span-5">
-          <h2 id="tieu-de-1985" class="display-md"><span class="sr-only">1985: </span>Mười năm đầu tiên</h2>
-          <p class="mt-3 max-w-md text-lg text-white/85">Trường tổ chức lễ kỷ niệm 10 năm thành lập trong năm học 1985–1986. Học sinh tập quân sự ngay trên bãi cát.</p>
-        </div>
-      </div>
-      <div class="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-12">
-        <Print media={photo('10-nam')} caption="Đại biểu huyện Quỳnh Lưu, các trường, thầy cô và học sinh dự lễ kỷ niệm 10 năm thành lập trường (1985–1986)" mounted class="lg:col-span-4" />
-        <Print media={photo('1985-luyen-tap')} caption="Luyện tập quân sự đầu năm học 1985–1986, môn võ tay không" mounted class="sm:mt-24 lg:col-span-4" />
-        <Print media={photo('1985-hoc-tot')} caption="Hội nghị Học tốt năm học 1985–1986" mounted class="lg:col-span-4 lg:mt-48" />
-        <Print media={photo('vuon-thuc-nghiem')} caption="Trong vườn thực nghiệm của trường. Ảnh không ghi năm chụp." mounted class="sm:mt-24 lg:col-span-4 lg:-mt-24" />
-        <div class="mt-6 sm:self-end lg:col-span-4">
-          <p aria-hidden="true" class:list={[large, 'lg:text-[clamp(10rem,14.5vw,13rem)]']}>1988</p>
-          <h3 class="mt-6 text-2xl"><span class="sr-only">1988: </span>22 lớp, hơn 1.100 học sinh</h3>
-          <p class="mt-2 text-white/85">Quy mô năm học 1988–1989.</p>
-        </div>
-        <Print media={photo('1988-hoi-thao')} caption="Lớp 11B hội thao trong đợt luyện tập quân sự 1988–1989" mounted class="sm:mt-6 sm:self-end lg:col-span-4 lg:mt-20" />
+  <section id="nam-1974" aria-labelledby="tieu-de-1974" class={anchor}>
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute bottom-0 left-1/2 top-15 w-0.5 -translate-x-1/2 bg-navy/20 md:top-20"></span></div>
+      <div class={yearCell}><p aria-hidden="true" class:list={[big, light]}>1974</p></div>
+      <div class={text}>
+        <h2 id="tieu-de-1974" class="display-md"><span class="sr-only">1974: </span>Phân hiệu đầu tiên</h2>
+        <p class="mt-3 max-w-2xl text-lg text-muted">Tháng 10/1974, một phân hiệu của Trường THPT Quỳnh Lưu 2 mở tại xã Quỳnh Bảng. Phân hiệu hoạt động gần một năm thì trở thành trường riêng.</p>
       </div>
     </div>
   </section>
 
-  <section id="nam-1991" aria-labelledby="tieu-de-1991" class="-scroll-mt-6 wrap py-16 md:py-28">
-    <div class={spread}>
-      <p aria-hidden="true" class:list={[giant, 'text-indigo md:col-span-7']}>1991</p>
-      <div class="md:col-span-5">
-        <h2 id="tieu-de-1991" class="display-md"><span class="sr-only">1991: </span>Giai đoạn khó khăn 1991–1993</h2>
-        <p class="mt-3 max-w-md text-lg text-muted">Trường giảm từ 20 lớp còn 10 lớp, từ gần 1.000 học sinh còn khoảng 380. Có 26 thầy cô giáo ở lại trường.</p>
-      </div>
-    </div>
-    <div class="mt-14 grid gap-x-6 gap-y-14 md:mt-20 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
-        <h3 class="text-2xl">Đến năm 2000, trường có 32 lớp</h3>
-        <p class="mt-1 text-muted">Mỗi ô là một lớp học.</p>
-        <ol class="mt-8 grid grid-cols-4 items-end gap-x-4 md:gap-x-8">
-          {classCount.map(({ label, n }) => (
-            <li>
-              <div aria-hidden="true" class="grid grid-cols-5 gap-[3px] [direction:rtl] md:gap-1">
-                {/* Blank cells come first, so that whole rows of five rest on the baseline. */}
-                {Array.from({ length: (5 - (n % 5)) % 5 }, () => <span class="aspect-square" />)}
-                {Array.from({ length: n }, () => <span class:list={['aspect-square', n === 10 ? 'bg-brand' : 'bg-indigo']} />)}
-              </div>
-              <p class="mt-3 border-t-2 border-ink whitespace-nowrap pt-3 font-display text-lg font-extrabold leading-tight tracking-tight [font-stretch:74%] sm:text-2xl md:text-4xl">{label}</p>
-              <p class="mt-1 md:text-lg">{n} lớp</p>
-            </li>
+  <section id="nam-1975" aria-labelledby="tieu-de-1975" class={anchor}>
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-navy/20"></span></div>
+      <div class={yearCell}><p aria-hidden="true" class:list={[big, light]}>1975</p></div>
+      <div class:list={body}>
+        <h2 id="tieu-de-1975" class="display-md"><span class="sr-only">1975: </span>Thành lập trường</h2>
+        <p class="mt-3 max-w-2xl text-lg text-muted">Ngày 5/9/1975, UBND tỉnh Nghệ An ban hành Quyết định 936/QĐ-UBND thành lập Trường THPT Quỳnh Lưu 3. Trường chuyển về làng Văn Thống, xã Quỳnh Lương, trên một bãi cát trắng cạnh tỉnh lộ 537B.</p>
+        <p class="mt-3 max-w-2xl text-sm text-muted">Một số tài liệu khác của trường ghi cơ quan ban hành quyết định là UBND tỉnh Nghệ Tĩnh.</p>
+        <dl class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {start.map(([n, label]) => (
+            <div class="card flex flex-col-reverse justify-end p-4 sm:p-5"><dt class="mt-1 text-muted max-sm:text-sm">{label}</dt><dd class="text-3xl font-bold leading-tight tracking-tight text-navy md:text-4xl">{n}</dd></div>
           ))}
-        </ol>
-      </div>
-      <Print media={photo('20-nam')} caption="Đại biểu và thầy cô chụp ảnh sau lễ kỷ niệm 20 năm thành lập trường" class="lg:col-span-4 lg:col-start-9" />
-    </div>
-  </section>
-
-  <section id="nam-2005" aria-labelledby="tieu-de-2005" class="-scroll-mt-6 bg-mist">
-    <div class="wrap py-16 md:py-24">
-      <div class={spread}>
-        <p aria-hidden="true" class:list={[giant, 'text-indigo md:col-span-7']}>2005</p>
-        <div class="md:col-span-5 lg:col-span-4 lg:col-start-9">
-          <h2 id="tieu-de-2005" class="display-md"><span class="sr-only">2005: </span>Kỷ niệm 30 năm thành lập</h2>
-          <Print media={photo('30-nam')} caption="Đồng chí Lê Văn Ngọ, Phó Giám đốc Sở GDĐT Nghệ An, trao bức trướng cho trường nhân dịp kỷ niệm 30 năm" class="mt-5" />
+        </dl>
+        <div class="mt-8 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Print media={photo('1975-20-11')} caption="Hoạt động kỷ niệm ngày 20/11/1975" mounted />
+          <Print media={photo('nha-cap-4')} caption="Dãy phòng học cấp 4 mái ngói. Ảnh không ghi năm chụp." mounted />
+          <div class="rounded-xl bg-mist p-5 sm:col-span-2 lg:col-span-1">
+            <p>Nhà trường được dựng lên nhờ đóng góp của bà con các xã trong vùng. Hiệu trưởng đầu tiên là thầy Hoàng Văn Tiếp.</p>
+            <h3 class="mt-4 border-t border-navy/15 pt-4 text-lg">149 học sinh tốt nghiệp khóa đầu</h3>
+            <p class="mt-1 text-muted">Năm học 1975–1976.</p>
+          </div>
         </div>
       </div>
-      <ol class="mt-14 border-b border-indigo/30 md:mt-20">
-        {later.map((m) => (
-          <li class="grid gap-x-6 gap-y-5 border-t border-indigo/30 py-8 md:grid-cols-12 md:py-10">
-            <p aria-hidden="true" class:list={[large, 'text-indigo md:col-span-5 lg:col-span-4']}>{m.year}</p>
-            <div class="md:col-span-7 lg:col-span-4">
-              <h3 class="text-2xl"><span class="sr-only">{m.year}: </span>{m.title}</h3>
-              {m.text && <p class="mt-2 max-w-sm text-muted">{m.text}</p>}
-              {m.year === 2016 && <p class="mt-3"><a href={url('/thanh-tich')} class="link inline-block py-2">Xem thành tích của trường</a></p>}
-            </div>
-            {m.photo && <Print media={photo(m.photo)} caption={m.caption} class="md:col-span-7 md:col-start-6 lg:col-span-4 lg:col-start-9" />}
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
-  <section id="nam-2025" aria-labelledby="tieu-de-2025" class="-scroll-mt-6 pt-16 md:pt-28">
-    <div class:list={['wrap', spread]}>
-      <p aria-hidden="true" class:list={[giant, 'text-indigo md:col-span-7']}>2025</p>
-      <div class="md:col-span-5">
-        <h2 id="tieu-de-2025" class="display-md"><span class="sr-only">2025: </span>Năm thứ 50</h2>
-        <p class="mt-3 max-w-md text-lg text-muted">Trường có 42 lớp với 2.032 học sinh trong năm học 2025–2026.</p>
+  <section id="nam-1985" aria-labelledby="tieu-de-1985" class:list={[anchor, 'band on-dark']}>
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white/30"></span></div>
+      <div class={yearCell}><p aria-hidden="true" class:list={[big, dark]}>1985</p></div>
+      <div class:list={[text, 'pb-4']}>
+        <h2 id="tieu-de-1985" class="display-md"><span class="sr-only">1985: </span>Mười năm đầu tiên</h2>
+        <p class="mt-3 max-w-2xl text-lg text-white/90">Trường tổ chức lễ kỷ niệm 10 năm thành lập trong năm học 1985–1986. Học sinh tập quân sự ngay trên bãi cát.</p>
+        <div class="mt-8 grid items-start gap-6 sm:grid-cols-2 xl:gap-8">
+          <Print media={photo('10-nam')} caption="Đại biểu huyện Quỳnh Lưu, các trường, thầy cô và học sinh dự lễ kỷ niệm 10 năm thành lập trường (1985–1986)" mounted />
+          <Print media={photo('1985-luyen-tap')} caption="Luyện tập quân sự đầu năm học 1985–1986, môn võ tay không" mounted />
+          <Print media={photo('1985-hoc-tot')} caption="Hội nghị Học tốt năm học 1985–1986" mounted />
+          <Print media={photo('vuon-thuc-nghiem')} caption="Trong vườn thực nghiệm của trường. Ảnh không ghi năm chụp." mounted />
+        </div>
       </div>
     </div>
-    <div class="mt-12 md:mt-16 md:pl-[max(clamp(1rem,4vw,3rem),calc((100vw-88rem)/2+3rem))]">
-      <Picture media={gate} sizes="(min-width: 1440px) 1105px, 100vw" class="ml-auto h-auto w-full max-w-[1105px]" />
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white/30"></span></div>
+      <div class="pt-8"><p aria-hidden="true" class:list={[small, dark]}>1988</p></div>
+      <div class="grid min-w-0 items-start gap-6 pb-12 pt-3 max-md:col-start-2 sm:grid-cols-2 md:pb-16 md:pt-8 xl:gap-8">
+        <div>
+          <h3 class="text-xl"><span class="sr-only">1988: </span>22 lớp, hơn 1.100 học sinh</h3>
+          <p class="mt-2 text-white/90">Quy mô năm học 1988–1989.</p>
+        </div>
+        <Print media={photo('1988-hoi-thao')} caption="Lớp 11B hội thao trong đợt luyện tập quân sự 1988–1989" mounted />
+      </div>
     </div>
-    <ol class="wrap mt-10 grid gap-x-6 gap-y-8 md:mt-14 md:grid-cols-3">
-      {recent.map((r) => (
-        <li class="border-t-2 border-ink pt-4">
-          <p class="font-display text-4xl font-extrabold tracking-tight text-indigo [font-stretch:74%]">{r.date}</p>
-          <h3 class="mt-3 text-xl">{r.title}</h3>
-          {r.text && <p class="mt-1.5 text-muted">{r.text}</p>}
+  </section>
+
+  <section id="nam-1991" aria-labelledby="tieu-de-1991" class={anchor}>
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-navy/20"></span></div>
+      <div class={yearCell}><p aria-hidden="true" class:list={[big, light]}>1991</p></div>
+      <div class:list={body}>
+        <h2 id="tieu-de-1991" class="display-md"><span class="sr-only">1991: </span>Giai đoạn khó khăn 1991–1993</h2>
+        <p class="mt-3 max-w-2xl text-lg text-muted">Trường giảm từ 20 lớp còn 10 lớp, từ gần 1.000 học sinh còn khoảng 380. Có 26 thầy cô giáo ở lại trường.</p>
+        <div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]">
+          <div class="card p-5 sm:p-7">
+            <h3 class="text-xl">Đến năm 2000, trường có 32 lớp</h3>
+            <p class="mt-1 text-muted">Mỗi ô là một lớp học.</p>
+            <ol class="mt-6 grid grid-cols-4 items-end gap-x-3 sm:gap-x-6">
+              {classCount.map(({ label, n }) => (
+                <li>
+                  <div aria-hidden="true" class="grid grid-cols-5 gap-[2px] [direction:rtl] sm:gap-1">
+                    {/* Blank cells come first, so that whole rows of five rest on the baseline. */}
+                    {Array.from({ length: (5 - (n % 5)) % 5 }, () => <span class="aspect-square" />)}
+                    {Array.from({ length: n }, () => <span class:list={['aspect-square rounded-[2px] sm:rounded-[3px]', n === 10 ? 'bg-brand' : 'bg-navy']} />)}
+                  </div>
+                  <p class="mt-3 whitespace-nowrap border-t border-line pt-2.5 text-[.8125rem] font-bold sm:text-lg">{label}</p>
+                  <p class="text-sm text-muted sm:text-base">{n} lớp</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <Print media={photo('20-nam')} caption="Đại biểu và thầy cô chụp ảnh sau lễ kỷ niệm 20 năm thành lập trường" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nam-2005" aria-labelledby="tieu-de-2005" class:list={[anchor, 'bg-mist']}>
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-navy/20"></span></div>
+      <div class="pt-12 md:pt-20"><p aria-hidden="true" class:list={[big, light]}>2005</p></div>
+      <div class="min-w-0 pt-4 max-md:col-start-2 md:pt-16">
+        <div class:list={[entry, withPhoto]}>
+          <h2 id="tieu-de-2005" class="display-md"><span class="sr-only">2005: </span>Kỷ niệm 30 năm thành lập</h2>
+          <Print media={photo('30-nam')} caption="Đồng chí Lê Văn Ngọ, Phó Giám đốc Sở GDĐT Nghệ An, trao bức trướng cho trường nhân dịp kỷ niệm 30 năm" class="lg:order-first" />
+        </div>
+      </div>
+    </div>
+    <ol class="wrap">
+      {later.map((m, i) => (
+        <li class={row}>
+          <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-navy/20"></span></div>
+          <div class="pt-8 md:pt-11"><p aria-hidden="true" class:list={[small, light]}>{m.year}</p></div>
+          <div class:list={['min-w-0 pt-3.5 max-md:col-start-2 md:pt-6', i === later.length - 1 && 'pb-12 md:pb-16']}>
+            <div class:list={[entry, m.photo && withPhoto]}>
+              <div>
+                <h3 class="text-xl"><span class="sr-only">{m.year}: </span>{m.title}</h3>
+                {m.text && <p class="mt-1.5 text-muted">{m.text}</p>}
+                {m.year === 2016 && <p class="-mb-2 mt-1"><a href={url('/thanh-tich')} class="link inline-block py-2.5">Xem thành tích của trường</a></p>}
+              </div>
+              {m.photo && <Print media={photo(m.photo)} caption={m.caption} class="lg:order-first" />}
+            </div>
+          </div>
         </li>
       ))}
     </ol>
   </section>
 
-  <section aria-labelledby="quy-mo" class="wrap mt-20 grid gap-x-6 gap-y-10 md:mt-32 lg:grid-cols-12">
-    <div class="lg:col-span-4">
-      <h2 id="quy-mo" class="display-lg">Quy mô qua các năm</h2>
-      <p class="mt-4 max-w-md text-lg text-muted">Trong các năm có số liệu, trường ít học sinh nhất vào năm 1992 và đông nhất vào năm học 2009–2010.</p>
-      <p class="mt-10 max-w-xs border-t border-line pt-5"><span class="block font-display text-7xl font-extrabold tracking-[-0.03em] [font-stretch:72%]">20.517</span> học sinh đã tốt nghiệp từ trường, tính đến năm 2025.</p>
+  <section id="nam-2025" aria-labelledby="tieu-de-2025" class={anchor}>
+    <div class:list={['wrap', row]}>
+      <div aria-hidden="true" class="relative max-md:row-span-2"><span class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-gradient-to-b from-navy/20 from-60% to-transparent"></span></div>
+      <div class={yearCell}><p aria-hidden="true" class:list={[big, light]}>2025</p></div>
+      <div class:list={body}>
+        <h2 id="tieu-de-2025" class="display-md"><span class="sr-only">2025: </span>Năm thứ 50</h2>
+        <p class="mt-3 max-w-2xl text-lg text-muted">Trường có 42 lớp với 2.032 học sinh trong năm học 2025–2026.</p>
+        <Picture media={gate} sizes="(min-width: 1280px) 60rem, 100vw" class="mt-8 h-auto w-full rounded-xl" />
+        <ol class="mt-6 grid gap-4 lg:grid-cols-3">
+          {recent.map((r) => (
+            <li class="card p-5">
+              <p class="text-xl font-bold tracking-tight text-brand">{r.date}</p>
+              <h3 class="mt-1.5 text-lg">{r.title}</h3>
+              {r.text && <p class="mt-1.5 text-[.9375rem] text-muted">{r.text}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
-    <table class="w-full self-start lg:col-span-7 lg:col-start-6">
-      <caption class="sr-only">Số học sinh và số lớp của trường qua các năm</caption>
-      <thead>
-        <tr class="border-b-2 border-ink text-left"><th scope="col" class="w-26 py-3 font-semibold md:w-36">Năm học</th><th scope="col" class="py-3 font-semibold">Học sinh</th><th scope="col" class="w-14 py-3 text-right font-semibold">Lớp</th></tr>
-      </thead>
-      <tbody>
-        {sizes.map((s) => (
-          <tr class="border-b border-line">
-            <th scope="row" class="whitespace-nowrap py-3 text-left font-normal tabular-nums">{s.year}</th>
-            <td class="py-3">
-              {s.count ? (
-                <div class="flex gap-x-3 gap-y-1 max-sm:flex-col-reverse sm:items-center">
-                  <span aria-hidden="true" class:list={['h-3 w-[calc(100%*var(--share))] shrink-0 sm:h-5 sm:w-[calc((100%-6.5rem)*var(--share))]', s.year === '1992' ? 'bg-brand' : 'bg-indigo']} style={`--share: ${(s.count / most).toFixed(3)}`} />
-                  <span class="whitespace-nowrap font-semibold tabular-nums">{s.pupils}</span>
-                </div>
-              ) : <span class="text-sm text-muted">Không có số liệu</span>}
-            </td>
-            <td class="py-3 text-right tabular-nums">{s.classes ?? <><span aria-hidden="true">–</span><span class="sr-only">Không có số liệu</span></>}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   </section>
 
-  <section aria-labelledby="dia-diem" class="wrap mt-20 md:mt-32">
+  <section aria-labelledby="quy-mo" class="bg-soft">
+    <div class="wrap grid items-start gap-x-12 gap-y-8 py-14 md:py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <div>
+        <h2 id="quy-mo" class="display-lg">Quy mô qua các năm</h2>
+        <p class="mt-3 max-w-md text-muted">Trong các năm có số liệu, trường ít học sinh nhất vào năm 1992 và đông nhất vào năm học 2009–2010.</p>
+        <p class="card mt-6 p-5 text-muted sm:max-w-sm"><span class="block text-4xl font-bold leading-tight tracking-tight text-navy">20.517</span> học sinh đã tốt nghiệp từ trường, tính đến năm 2025.</p>
+      </div>
+      <div class="card overflow-hidden">
+        <table class="w-full">
+          <caption class="sr-only">Số học sinh và số lớp của trường qua các năm</caption>
+          <thead>
+            <tr class="border-b border-line bg-mist text-left text-[.9375rem]"><th scope="col" class="w-32 py-3 pl-4 font-semibold sm:pl-6 md:w-40">Năm học</th><th scope="col" class="py-3 font-semibold">Học sinh</th><th scope="col" class="w-16 py-3 pr-4 text-right font-semibold sm:w-20 sm:pr-6">Lớp</th></tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {sizes.map((s) => (
+              <tr>
+                <th scope="row" class="whitespace-nowrap py-3 pl-4 text-left font-normal tabular-nums sm:pl-6">{s.year}</th>
+                <td class="py-3">
+                  {s.count ? (
+                    <div class="flex gap-x-3 gap-y-1 max-sm:flex-col-reverse sm:items-center">
+                      <span aria-hidden="true" class:list={['h-2.5 w-[calc(100%*var(--share))] shrink-0 rounded-full sm:h-3 sm:w-[calc((100%-6.75rem)*var(--share))]', s.year === '1992' ? 'bg-brand' : 'bg-blue']} style={`--share: ${(s.count / most).toFixed(3)}`} />
+                      <span class="whitespace-nowrap font-semibold tabular-nums">{s.pupils}</span>
+                    </div>
+                  ) : <span class="text-sm text-muted">Không có số liệu</span>}
+                </td>
+                <td class="py-3 pr-4 text-right tabular-nums sm:pr-6">{s.classes ?? <><span aria-hidden="true">–</span><span class="sr-only">Không có số liệu</span></>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dia-diem" class="wrap py-14 md:py-20">
     <h2 id="dia-diem" class="display-lg">Hai địa điểm của trường</h2>
-    <ol class="mt-8 border-b border-line md:mt-10">
-      <li class="grid gap-x-6 gap-y-2 border-t-2 border-ink py-7 md:grid-cols-12 md:items-baseline">
-        <h3 class="display-lg text-indigo md:col-span-6">Xã Quỳnh Bảng</h3>
-        <p class="text-lg md:col-span-6"><strong class="font-semibold">Từ tháng 10/1974 đến tháng 9/1975.</strong> <span class="text-muted">Phân hiệu của Trường THPT Quỳnh Lưu 2.</span></p>
+    <ol class="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-6">
+      <li class="card p-6 md:p-7">
+        <h3 class="display-md text-navy">Xã Quỳnh Bảng</h3>
+        <p class="mt-2"><strong class="font-semibold">Từ tháng 10/1974 đến tháng 9/1975.</strong> <span class="text-muted">Phân hiệu của Trường THPT Quỳnh Lưu 2.</span></p>
       </li>
-      <li class="grid gap-x-6 gap-y-2 border-t border-line py-7 md:grid-cols-12 md:items-baseline">
-        <h3 class="display-lg text-indigo md:col-span-6">Xã Quỳnh Lương</h3>
-        <p class="text-lg md:col-span-6"><strong class="font-semibold">Từ tháng 9/1975 đến nay.</strong> <span class="text-muted">Làng Văn Thống, cạnh tỉnh lộ 537B.</span></p>
+      <li class="card p-6 md:p-7">
+        <h3 class="display-md text-navy">Xã Quỳnh Lương</h3>
+        <p class="mt-2"><strong class="font-semibold">Từ tháng 9/1975 đến nay.</strong> <span class="text-muted">Làng Văn Thống, cạnh tỉnh lộ 537B.</span></p>
       </li>
     </ol>
-    <p class="mt-5 text-lg">Hai xã này trước thuộc huyện Quỳnh Lưu, nay thuộc xã Quỳnh Anh, tỉnh Nghệ An.</p>
-    <div class="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+    <p class="mt-5">Hai xã này trước thuộc huyện Quỳnh Lưu, nay thuộc xã Quỳnh Anh, tỉnh Nghệ An.</p>
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-line pt-6">
       <p class="text-sm text-muted">Theo Kỷ yếu 50 năm của trường (2025) và các bài trường đã đăng.</p>
       <a href={url('/hieu-truong')} class="btn btn-dark">Các đời hiệu trưởng</a>
     </div>

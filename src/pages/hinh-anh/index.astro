@@ -36,22 +36,23 @@ const first = list[0]!;
 ---
 <Base title="Thư viện ảnh" description="Ảnh các hoạt động, lễ khai giảng, hội thi và thể thao của Trường THPT Quỳnh Lưu 3, xếp theo năm học." image={first.src}>
   <PageHeader title="Thư viện ảnh" intro={`${list.length} ảnh trường và Đoàn trường đã đăng, xếp theo năm học. Bấm vào ảnh để xem lớn và mở bài đăng đi kèm.`}>
-    <nav aria-label="Năm học" class="border-b border-line">
+    <nav aria-label="Năm học">
       <ul class="flex flex-wrap gap-x-6 lg:gap-x-9">
         {years.map((y) => <li><a href={`#${y.id}`} class="flex min-h-12 items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-brand sm:min-h-14">{y.label}<span class="font-normal text-muted">({y.count})</span></a></li>)}
       </ul>
     </nav>
   </PageHeader>
-  {years.map((y) => (
-    <section aria-labelledby={y.id} class="wrap pt-10 md:pt-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] lg:gap-x-10">
-      <h2 id={y.id} class="scroll-mt-24 self-start text-[clamp(3rem,15vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-indigo [font-stretch:72%] lg:sticky lg:top-26 lg:text-[clamp(3.5rem,6.4vw,6.25rem)]"><span class="sr-only">Năm học </span>{y.label.split('–')[0]}–<br class="max-lg:hidden" />{y.label.split('–')[1]}</h2>
-      <div class="mt-5 space-y-12 lg:mt-2 lg:space-y-16">
+  {years.map((y, i) => (
+    <section aria-labelledby={y.id} class:list={[i % 2 ? 'bg-soft' : 'bg-white']}>
+     <div class="wrap py-12 md:py-16 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-10">
+      <h2 id={y.id} class="scroll-mt-6 self-start text-3xl text-navy lg:sticky lg:top-20 lg:text-4xl"><span class="sr-only">Năm học </span>{y.label.split('–')[0]}–<br class="max-lg:hidden" />{y.label.split('–')[1]}</h2>
+      <div class="mt-5 space-y-10 lg:mt-1 lg:space-y-12">
         {y.albums.map((album) => (
           <section>
-            <h3 class="border-b-2 border-ink pb-3 text-2xl">{album.title}</h3>
+            <h3 class="text-xl">{album.title}</h3>
             <ul class="rows mt-3">
               {album.cells.map(({ photo, link, style, sizes }) => (
-                <li class="bg-mist" style={style}>
+                <li class="overflow-hidden rounded-lg bg-mist" style={style}>
                   <a href={url(photo.src)} data-lightbox data-w={photo.w} data-h={photo.h} data-caption={photo.alt} data-more={link.href} data-more-text={link.href && link.text} class="group block overflow-hidden focus-visible:-outline-offset-4">
                     <span class="sr-only">Phóng to ảnh: </span>
                     <Picture media={photo} sizes={sizes} eager={photo === first} class="h-auto w-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]" />
@@ -62,12 +63,13 @@ const first = list[0]!;
           </section>
         ))}
       </div>
+     </div>
     </section>
   ))}
   <Lightbox />
 </Base>
 <style>
-  .rows { --gap: 6px; display: flex; flex-wrap: wrap; gap: var(--gap); }
+  .rows { --gap: 8px; display: flex; flex-wrap: wrap; gap: var(--gap); }
   .rows > li { width: var(--s); }
   @media (min-width: 40rem) { .rows > li { width: var(--m); } }
   @media (min-width: 64rem) { .rows > li { width: var(--l); } }
@@ -80,7 +82,7 @@ const first = list[0]!;
   const line = document.createElement('p');
   line.className = 'min-h-14 px-4 pb-4 text-center';
   const link = document.createElement('a');
-  link.className = 'inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4 hover:text-sun';
+  link.className = 'inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4 hover:text-gold';
   line.append(link);
   dialog.querySelector('[data-caption]')!.after(line);
   const update = () => {

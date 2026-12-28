@@ -1,4 +1,5 @@
 ---
+import { CalendarDays } from '@lucide/astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Picture from '@/components/Picture.astro';
@@ -20,28 +21,35 @@ const title = page === 1 ? 'Tin tức' : `Tin tức, trang ${page}`;
 ---
 <Base title={title} description="Tin tức, thông báo và hình ảnh hoạt động của Trường THPT Quỳnh Lưu 3, Nghệ An." image={lead?.cover?.src}>
   <PageHeader title={title} crumbs={page === 1 ? [] : [{ label: 'Tin tức', href: '/tin-tuc' }]}><TopicNav /></PageHeader>
-  <div class="wrap pt-8 md:pt-12">
-    {items.length === 0 && <EmptyNews />}
-    {lead && (
-      <div class="mb-16 grid gap-x-12 gap-y-10 lg:mb-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <article class="group relative">
-          {lead.cover && (
-            <div class="aspect-[3/2] overflow-hidden bg-mist lg:aspect-[16/10]">
-              <Picture media={lead.cover} alt="" eager sizes="(min-width: 1024px) 60vw, 100vw" class="h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" />
+  <div class="bg-soft">
+    <div class="wrap pb-16 pt-8 md:pb-24 md:pt-12">
+      {items.length === 0 && <EmptyNews />}
+      {lead && (
+        <div class="mb-8 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <article class="card card-link group relative flex flex-col overflow-hidden">
+            {lead.cover && (
+              <div class="aspect-[3/2] overflow-hidden bg-mist">
+                <Picture media={lead.cover} alt="" eager sizes="(min-width: 1024px) 45rem, 100vw" class="h-full w-full object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" />
+              </div>
+            )}
+            <div class="flex flex-1 flex-col p-5 md:p-6">
+              <h2 class="display-md transition-colors group-hover:text-brand"><a href={articleUrl(lead)} class="stretched">{lead.title}</a></h2>
+              {lead.excerpt && <p class="mt-2.5 line-clamp-3 text-muted">{lead.excerpt}</p>}
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5 text-sm text-muted">
+                {lead.date && <p class="flex items-center gap-1.5"><CalendarDays size={16} aria-hidden="true" /><time datetime={lead.date}>{formatDate(lead.date)}</time></p>}
+                <p class="tag">{topics[topicOf(lead)].label}</p>
+              </div>
             </div>
+          </article>
+          {rows.length > 0 && (
+            <ul class="grid gap-4 lg:auto-rows-fr">
+              {rows.map((a) => <li><ArticleCard article={a} variant="row" heading="h2" /></li>)}
+            </ul>
           )}
-          <h2 class="mt-5 max-w-4xl text-[clamp(1.75rem,3.4vw,3.25rem)] leading-[1.12] transition-colors group-hover:text-brand"><a href={articleUrl(lead)} class="stretched">{lead.title}</a></h2>
-          {lead.excerpt && <p class="mt-4 max-w-2xl text-lg text-muted">{lead.excerpt}</p>}
-          <p class="mt-3 text-sm text-muted">{lead.date && <><time datetime={lead.date}>{formatDate(lead.date)}</time> – </>}{topics[topicOf(lead)].label}</p>
-        </article>
-        {rows.length > 0 && (
-          <ul class="divide-y divide-line border-t border-line lg:grid lg:auto-rows-fr lg:border-t-2 lg:border-ink">
-            {rows.map((a) => <li class="py-5"><ArticleCard article={a} variant="row" heading="h2" /></li>)}
-          </ul>
-        )}
-      </div>
-    )}
-    <CardGrid articles={rest} />
-    <Pagination base="/tin-tuc" page={page} pages={pageCount(articles.length, FIRST_PAGE_SIZE)} />
+        </div>
+      )}
+      <CardGrid articles={rest} />
+      <Pagination base="/tin-tuc" page={page} pages={pageCount(articles.length, FIRST_PAGE_SIZE)} />
+    </div>
   </div>
 </Base>

@@ -2,70 +2,83 @@
 
 @theme {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Archivo Variable', 'Be Vietnam Pro', ui-sans-serif, sans-serif;
-  --font-read: 'Source Serif 4 Variable', Georgia, serif;
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 
-  /* Taken from the school logo: sky disc, indigo ring and pen, red book, yellow rice ears. */
-  --color-ink: #1b1340;
-  --color-muted: #55516f;
-  --color-sky: #78c4f0;
-  --color-indigo: #28166b;
-  --color-indigo-deep: #1a0d4a;
-  --color-brand: #d3201b;
-  --color-brand-deep: #a51511;
-  --color-sun: #f5de18;
+  /* The logo's sky, blue and red, in the deeper tones of the approved mockup. */
+  --color-ink: #10243f;
+  --color-muted: #52607a;
+  --color-navy: #1b365e;
+  --color-navy-deep: #14294a;
+  --color-blue: #2465b4;
+  --color-sky: #dcebfb;
+  --color-brand: #bc2836;
+  --color-brand-deep: #981d29;
+  --color-gold: #f0d27a;
   --color-paper: #ffffff;
-  --color-mist: #eaf5fd;
-  --color-line: #cdd8e8;
+  --color-soft: #f7f9fc;
+  --color-mist: #edf5fe;
+  --color-line: #dde6f0;
 
-  --container-page: 88rem;
+  --shadow-card: 0 1px 2px rgb(16 36 63 / .05), 0 4px 16px rgb(16 36 63 / .05);
+  --shadow-lift: 0 2px 4px rgb(16 36 63 / .06), 0 14px 34px rgb(16 36 63 / .13);
+  --container-page: 80rem;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @layer base {
   html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  /* Vietnamese headlines are long and stack two accents, so: narrow letters, but never line-height below 1.1. */
-  h1, h2, h3 { font-family: var(--font-display); font-stretch: 85%; font-weight: 750; line-height: 1.14; letter-spacing: -0.012em; text-wrap: balance; }
+  /* Vietnamese capitals stack two accents (Ữ, Ể), so heading line-height never goes below 1.2. */
+  h1, h2, h3 { font-weight: 700; line-height: 1.28; letter-spacing: -0.012em; text-wrap: balance; }
   p { text-wrap: pretty; }
   a, button, summary, label[for], select { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
-  ::selection { background: var(--color-brand); color: #fff; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: .25rem; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-gold); }
+  ::selection { background: var(--color-navy); color: #fff; }
 }
 
-@utility wrap { width: 100%; max-width: var(--container-page); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
-@utility display-xl { font-size: clamp(2.75rem, 8.2vw, 8rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; font-stretch: 78%; }
-@utility display-lg { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.1; letter-spacing: -0.022em; font-stretch: 80%; }
-@utility display-md { font-size: clamp(1.625rem, 2.8vw, 2.5rem); line-height: 1.16; }
+@utility wrap { width: 100%; max-width: var(--container-page); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+@utility display-xl { font-size: clamp(2.125rem, 4.7vw, 3.75rem); line-height: 1.2; letter-spacing: -0.022em; }
+@utility display-lg { font-size: clamp(1.625rem, 2.9vw, 2.375rem); line-height: 1.26; letter-spacing: -0.016em; }
+@utility display-md { font-size: clamp(1.3125rem, 1.9vw, 1.625rem); line-height: 1.32; }
 
 @layer components {
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .625rem 1.375rem; font-weight: 600; transition: background-color .18s, color .18s, border-color .18s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.875rem; padding: .5rem 1.25rem; border: 1px solid transparent; border-radius: .5rem; font-size: .9375rem; font-weight: 600; transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s; }
   .btn-primary { background: var(--color-brand); color: #fff; }
   .btn-primary:hover { background: var(--color-brand-deep); }
-  .btn-dark { background: var(--color-indigo); color: #fff; }
-  .btn-dark:hover { background: var(--color-indigo-deep); }
-  .btn-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
-  .btn-outline:hover { background: var(--color-ink); color: #fff; }
-  .btn-light { border: 1.5px solid #fff; color: #fff; }
-  .btn-light:hover { background: #fff; color: var(--color-ink); }
-  .link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-brand); text-decoration-thickness: 2px; text-underline-offset: .3em; transition: color .18s; }
-  .link:hover { color: var(--color-brand); }
-  /* Whole card is clickable through its title link; put `relative` on the card. */
-  .stretched::after { content: ''; position: absolute; inset: 0; }
+  .btn-dark { background: var(--color-navy); color: #fff; }
+  .btn-dark:hover { background: var(--color-navy-deep); }
+  .btn-outline { background: #fff; border-color: #c3d1e2; color: var(--color-navy); }
+  .btn-outline:hover { border-color: var(--color-navy); background: var(--color-mist); }
+  .btn-light { border-color: rgb(255 255 255 / .55); color: #fff; }
+  .btn-light:hover { background: #fff; border-color: #fff; color: var(--color-navy); }
 
-  .prose { font-family: var(--font-read); font-size: 1.1875rem; line-height: 1.75; max-width: 42rem; overflow-wrap: break-word; }
-  .prose > * + * { margin-top: 1.15em; }
-  .prose h2 { font-size: 1.75rem; margin-top: 1.8em; }
-  .prose h3 { font-size: 1.35rem; margin-top: 1.5em; }
+  .link { font-weight: 600; color: var(--color-brand); text-underline-offset: .25em; transition: color .18s; }
+  .link:hover { color: var(--color-brand-deep); text-decoration: underline; }
+  /* A link inside a sentence must not rely on colour alone. */
+  p .link { text-decoration: underline; }
+  /* Whole card is clickable through its title link; put `relative` on the card. */
+  .stretched::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+
+  .card { background: #fff; border: 1px solid var(--color-line); border-radius: .875rem; box-shadow: var(--shadow-card); }
+  .card-link { transition: box-shadow .22s, border-color .22s; }
+  .card-link:hover { border-color: #bccde1; box-shadow: var(--shadow-lift); }
+  .eyebrow { font-size: .9375rem; font-weight: 600; line-height: 1.4; letter-spacing: .01em; text-transform: uppercase; color: var(--color-brand); }
+  .tag { display: inline-flex; align-items: center; border-radius: .375rem; background: var(--color-mist); padding: .125rem .625rem; font-size: .8125rem; font-weight: 600; color: #1d569c; }
+  .band { background: linear-gradient(100deg, #17325a 0%, #1b4881 48%, #2a6fc0 100%); color: #fff; }
+
+  .prose { font-size: 1.0625rem; line-height: 1.8; max-width: 46rem; overflow-wrap: break-word; }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose h2 { font-size: 1.5rem; margin-top: 1.7em; }
+  .prose h3 { font-size: 1.25rem; margin-top: 1.5em; }
   .prose ul { list-style: disc; padding-left: 1.4em; }
   .prose ol { list-style: decimal; padding-left: 1.4em; }
   .prose li + li { margin-top: .4em; }
-  .prose a { text-decoration: underline; text-decoration-color: var(--color-brand); text-underline-offset: .2em; }
-  .prose blockquote { font-size: 1.35rem; line-height: 1.5; font-style: italic; }
-  .prose img { width: 100%; height: auto; }
-  .prose figcaption { font-family: var(--font-sans); font-size: .875rem; color: var(--color-muted); margin-top: .5rem; }
-  .prose table { font-family: var(--font-sans); font-size: .9375rem; display: block; overflow-x: auto; border-collapse: collapse; }
+  .prose a { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
+  .prose blockquote { border-left: 3px solid var(--color-brand); padding-left: 1.125rem; font-size: 1.125rem; }
+  .prose img { width: 100%; height: auto; border-radius: .75rem; }
+  .prose figcaption { font-size: .875rem; color: var(--color-muted); margin-top: .5rem; }
+  .prose table { font-size: .9375rem; display: block; overflow-x: auto; border-collapse: collapse; }
   .prose th, .prose td { border: 1px solid var(--color-line); padding: .5rem .75rem; text-align: left; vertical-align: top; }
   .prose th { background: var(--color-mist); }
 }

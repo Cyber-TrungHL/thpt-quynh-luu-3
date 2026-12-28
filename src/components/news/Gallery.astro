@@ -14,12 +14,12 @@ const first = n < 3 || upright ? '' : [
   n % 3 === 1 ? 'sm:col-span-3 sm:aspect-[16/9]' : n % 3 === 2 ? 'sm:col-span-2 sm:aspect-auto' : '',
 ].join(' ');
 ---
-<ul class:list={['grid gap-1.5', cols]}>
+<ul class:list={['grid gap-2 sm:gap-3', cols]}>
   {images.map((m, i) => (
-    <li class:list={['relative overflow-hidden bg-mist', n > 1 && (upright ? 'aspect-[3/4]' : 'aspect-[4/3]'), i === 0 && first]}>
+    <li class:list={['relative overflow-hidden rounded-xl bg-mist', n > 1 && (upright ? 'aspect-[3/4]' : 'aspect-[4/3]'), i === 0 && first]}>
       <a href={url(m.src)} data-lightbox data-w={m.w} data-h={m.h} data-caption={m.alt || undefined} aria-label={`Phóng to ảnh ${offset + i + 1} trên ${total}${m.alt ? `: ${m.alt}` : ''}`}
         style={n === 1 && !wide ? `max-width:min(100%,${m.w}px)` : undefined}
-        class:list={['group block focus-visible:-outline-offset-4', n > 1 ? 'absolute inset-0' : !wide && 'max-w-2xl']}>
+        class:list={['group block overflow-hidden rounded-xl focus-visible:-outline-offset-4', n > 1 ? 'absolute inset-0' : !wide && 'max-w-2xl']}>
         <Picture media={m} alt="" sizes={wide ? '100vw' : i === 0 && n !== 2 ? '(min-width: 1024px) 50rem, 100vw' : '(min-width: 1024px) 18rem, 50vw'}
           class:list={['w-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]', n > 1 ? `h-full object-cover ${upright ? 'object-top' : 'object-[50%_35%]'}` : 'h-auto'].flat().filter(Boolean).join(' ')} />
       </a>

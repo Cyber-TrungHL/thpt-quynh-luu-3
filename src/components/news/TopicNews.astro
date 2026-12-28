@@ -17,9 +17,11 @@ const crumbs = [{ label: 'Tin tức', href: '/tin-tuc' }, ...(page === 1 ? [] : 
 ---
 <Base title={title} description={`${intro} Trường THPT Quỳnh Lưu 3, Nghệ An.`} image={items.find((a) => a.cover)?.cover?.src}>
   <PageHeader title={title} intro={page === 1 ? intro : undefined} crumbs={crumbs}><TopicNav current={topic} /></PageHeader>
-  <div class="wrap pt-8 md:pt-12">
-    {items.length === 0 && <EmptyNews topic={label} />}
-    <CardGrid articles={items} showTopic={false} />
-    <Pagination base={topicPath(topic)} page={page} pages={pageCount(list.length)} />
+  <div class="bg-soft">
+    <div class="wrap pb-16 pt-8 md:pb-24 md:pt-12">
+      {items.length === 0 && <EmptyNews topic={label} />}
+      <CardGrid articles={items} showTopic={false} />
+      <Pagination base={topicPath(topic)} page={page} pages={pageCount(list.length)} />
+    </div>
   </div>
 </Base>
